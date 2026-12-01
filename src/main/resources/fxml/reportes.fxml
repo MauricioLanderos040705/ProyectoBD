@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.escuela.controller.ReportesController" spacing="16" styleClass="modulo">
+    <VBox fx:id="contenido" spacing="16" VBox.vgrow="ALWAYS">
+        <HBox spacing="20" alignment="CENTER_LEFT">
+            <Label text="Reportes" styleClass="titulo"/>
+            <Button fx:id="botonActualizar" text="Actualizar catálogos" onAction="#recargar"/>
+        </HBox>
+        <TabPane fx:id="pestanasReportes" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <Tab text="Boleta">
+                <VBox spacing="12" style="-fx-padding: 16 0 0 0;">
+                    <FlowPane hgap="10" vgap="10">
+                        <Label text="Alumno"/>
+                        <ComboBox fx:id="comboAlumnoBoleta" promptText="Selecciona un alumno" prefWidth="340"/>
+                        <Label text="Periodo"/>
+                        <ComboBox fx:id="comboPeriodo" promptText="Selecciona un periodo" prefWidth="170"/>
+                        <Button fx:id="botonBoleta" text="Generar boleta" onAction="#generarBoleta"/>
+                    </FlowPane>
+                    <Label text="Una fila por parcial. El promedio es simple y usa solo los parciales capturados. Las celdas vacías indican calificaciones pendientes."
+                           wrapText="true"/>
+                    <Label fx:id="resumenBoleta" wrapText="true"/>
+                    <TableView fx:id="tablaBoleta" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No hay calificaciones o inscripciones para mostrar."/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="boletaGrupo" text="Grupo" prefWidth="70"/>
+                            <TableColumn fx:id="boletaMateria" text="Materia" prefWidth="400"/>
+                            <TableColumn fx:id="boletaParcial" text="Parcial" prefWidth="100"/>
+                            <TableColumn fx:id="boletaNota" text="Nota" prefWidth="120"/>
+                            <TableColumn fx:id="boletaPromedio" text="Promedio capturado" prefWidth="170"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            <Tab text="Lista de grupo">
+                <VBox spacing="12" style="-fx-padding: 16 0 0 0;">
+                    <FlowPane hgap="10" vgap="10">
+                        <Label text="Grupo"/>
+                        <ComboBox fx:id="comboGrupo" promptText="Selecciona un grupo" prefWidth="600"/>
+                        <Button fx:id="botonListaGrupo" text="Generar lista" onAction="#generarListaGrupo"/>
+                    </FlowPane>
+                    <Label fx:id="resumenGrupo" wrapText="true"/>
+                    <TableView fx:id="tablaGrupo" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No hay inscripciones para mostrar."/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="grupoInscripcion" text="Inscripción" prefWidth="80"/>
+                            <TableColumn fx:id="grupoAlumnoId" text="ID alumno" prefWidth="80"/>
+                            <TableColumn fx:id="grupoAlumno" text="Alumno" prefWidth="220"/>
+                            <TableColumn fx:id="grupoCorreo" text="Correo" prefWidth="240"/>
+                            <TableColumn fx:id="grupoCarrera" text="Carrera" prefWidth="240"/>
+                            <TableColumn fx:id="grupoFecha" text="Fecha inscripción" prefWidth="140"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            <Tab text="Pagos pendientes">
+                <VBox spacing="12" style="-fx-padding: 16 0 0 0;">
+                    <FlowPane hgap="10" vgap="10">
+                        <CheckBox fx:id="todosAlumnos" text="Todos los alumnos" selected="true"/>
+                        <ComboBox fx:id="comboAlumnoPagos" promptText="Selecciona un alumno" prefWidth="340"/>
+                        <Button fx:id="botonPendientes" text="Consultar pendientes" onAction="#generarPendientes"/>
+                    </FlowPane>
+                    <Label text="Cada concepto aplica una vez por alumno. El saldo usa el monto base actual menos todos sus pagos del concepto. Solo aparecen saldos mayores que cero."
+                           wrapText="true"/>
+                    <Label fx:id="resumenPendientes" wrapText="true"/>
+                    <TableView fx:id="tablaPendientes" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No hay saldos pendientes para mostrar."/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="pendienteAlumnoId" text="ID alumno" prefWidth="75"/>
+                            <TableColumn fx:id="pendienteAlumno" text="Alumno" prefWidth="220"/>
+                            <TableColumn fx:id="pendienteConceptoId" text="ID concepto" prefWidth="85"/>
+                            <TableColumn fx:id="pendienteConcepto" text="Concepto" prefWidth="220"/>
+                            <TableColumn fx:id="pendienteBase" text="Monto base" prefWidth="120"/>
+                            <TableColumn fx:id="pendientePagado" text="Pagado" prefWidth="120"/>
+                            <TableColumn fx:id="pendienteSaldo" text="Saldo" prefWidth="120"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </VBox>
+    <Label fx:id="estado" wrapText="true"/>
+</VBox>

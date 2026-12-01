@@ -137,8 +137,24 @@ La pantalla principal muestra los totales de alumnos, profesores, grupos, inscri
 
 Los totales se consultan al abrir la app. Pulsa `Actualizar totales` para refrescarlos después de trabajar en los módulos.
 
-Los botones de acceso rápido abren alumnos, profesores, carreras y materias, grupos y horarios, inscripciones, calificaciones y asistencias, pagos y catálogos.
+Los botones de acceso rápido abren alumnos, profesores, carreras y materias, grupos y horarios, inscripciones, calificaciones y asistencias, pagos, catálogos y reportes.
 
 Las consultas se ejecutan en segundo plano. El estado de actualización informa los errores de conexión y permite reintentar con el mismo botón.
 
 La verificación del dashboard está en `verificacion/VerificarDashboard.java` y se ejecuta con MySQL en GitHub Actions mediante `.github/workflows/verificar-dashboard.yml`.
+
+## Reportes
+
+Abre `Reportes` desde el dashboard. El módulo consulta MySQL y muestra los resultados en tres pestañas.
+
+- `Boleta` requiere alumno y periodo. Muestra grupo, materia, parcial, nota y promedio simple de los parciales capturados de cada inscripción. Una materia sin calificaciones aparece con celdas vacías. No se consideran como ceros los parciales pendientes ni se calcula un promedio final oficial.
+- `Lista de grupo` muestra únicamente sus alumnos inscritos, ordenados por apellidos y nombre, con ID, correo, carrera y fecha de inscripción. El encabezado identifica materia, periodo, profesor, aula y cantidad de inscritos.
+- `Pagos pendientes` permite consultar todos los alumnos o uno en particular. Cada concepto aplica una sola vez a cada alumno. El saldo es el monto base actual menos la suma de todos sus pagos para ese concepto. Solo aparecen saldos positivos. Un saldo cubierto o un excedente no se traslada a otro concepto.
+
+Esta regla de pagos no distingue meses, vencimientos ni periodos. Editar el monto base de un concepto cambia el saldo calculado. Los pagos ya registrados conservan su importe.
+
+Pulsa `Actualizar catálogos` para cargar cambios en alumnos, periodos y grupos. Esto reinicia los filtros y limpia los reportes. Después selecciona los filtros y vuelve a generar el reporte para consultar datos recientes. Cambiar un filtro limpia su tabla para evitar mostrar resultados del filtro anterior.
+
+Las consultas se ejecutan en segundo plano usando `TareasBD`. Los errores se muestran en el estado y permiten reintentar. Las consultas SQL se encuentran en `ReporteDAOImpl`.
+
+La verificación está en `verificacion/VerificarReportes.java` y se ejecuta con MySQL y JavaFX en GitHub Actions mediante `.github/workflows/verificar-reportes.yml`.

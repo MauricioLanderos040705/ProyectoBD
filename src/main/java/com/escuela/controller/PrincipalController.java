@@ -28,6 +28,7 @@ public class PrincipalController {
     private Stage ventanaEvaluaciones;
     private Stage ventanaPagos;
     private Stage ventanaCatalogos;
+    private Stage ventanaReportes;
 
     @FXML
     private Button botonConexion;
@@ -252,6 +253,30 @@ public class PrincipalController {
             ventanaCatalogos.show();
         } catch (IOException e) {
             estadoConexion.setText("No se pudo abrir el módulo de catálogos.");
+        }
+    }
+
+    @FXML
+    private void abrirReportes() {
+        if (ventanaReportes != null && ventanaReportes.isShowing()) {
+            ventanaReportes.toFront();
+            return;
+        }
+
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/reportes.fxml"));
+            Scene escena = new Scene(cargador.load(), 1200, 750);
+            escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
+
+            ventanaReportes = new Stage();
+            ventanaReportes.initOwner(botonConexion.getScene().getWindow());
+            ventanaReportes.setTitle("Reportes");
+            ventanaReportes.setMinWidth(1100);
+            ventanaReportes.setMinHeight(700);
+            ventanaReportes.setScene(escena);
+            ventanaReportes.show();
+        } catch (IOException e) {
+            estadoConexion.setText("No se pudo abrir el módulo de reportes.");
         }
     }
 

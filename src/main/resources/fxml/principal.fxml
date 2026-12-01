@@ -52,6 +52,7 @@
                 <Button fx:id="botonEvaluaciones" text="Calificaciones y asistencias" onAction="#abrirEvaluaciones"/>
                 <Button fx:id="botonPagos" text="Pagos" onAction="#abrirPagos"/>
                 <Button fx:id="botonCatalogos" text="Catálogos" onAction="#abrirCatalogos"/>
+                <Button fx:id="botonReportes" text="Reportes" onAction="#abrirReportes"/>
             </FlowPane>
             <Button fx:id="botonConexion" text="Probar conexión con MySQL" onAction="#probarConexion"/>
             <Label fx:id="estadoConexion" text="Conexión pendiente de comprobar." wrapText="true"/>
