@@ -41,7 +41,9 @@ public class TareasBD {
         tarea.setOnFailed(evento -> {
             ocupada = false;
             contenido.setDisable(false);
-            if (tarea.getException() instanceof SQLIntegrityConstraintViolationException) {
+            if (tarea.getException() instanceof IllegalArgumentException) {
+                estado.setText(tarea.getException().getMessage());
+            } else if (tarea.getException() instanceof SQLIntegrityConstraintViolationException) {
                 estado.setText("Revisa los datos relacionados. Ya existe un registro con esos datos o falta una relación.");
             } else {
                 estado.setText("No se pudo completar la operación. Revisa MySQL y vuelve a intentar.");

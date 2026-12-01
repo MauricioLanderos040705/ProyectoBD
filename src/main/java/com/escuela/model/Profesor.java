@@ -39,4 +39,9 @@ public class Profesor {
     public Departamento getDepartamento() {
         return departamento;
     }
+
+    @Override
+    public String toString() {
+        return nombre + " " + apellidos + " (#" + id + ")";
+    }
 }
