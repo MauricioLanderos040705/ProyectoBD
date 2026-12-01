@@ -40,7 +40,21 @@ jobs:
           docker exec -i "$MYSQL_CONTAINER" mysql -uroot --default-character-set=utf8mb4 < sql/datos_prueba.sql
           cp src/main/resources/config.example.properties src/main/resources/config.properties
       - name: Compilar
-        run: mvn --batch-mode --no-transfer-progress clean package org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile=target/classpath.txt
+        run: |
+          mvn --batch-mode --no-transfer-progress clean package
+          python3 - <<'PY'
+          from pathlib import Path
+
+          repositorio = Path.home() / ".m2" / "repository"
+          familias = ("org/openjfx", "com/mysql", "com/google/protobuf")
+          bibliotecas = []
+          for familia in familias:
+              for archivo in (repositorio / familia).rglob("*.jar"):
+                  bibliotecas.append(str(archivo))
+          if not bibliotecas:
+              raise RuntimeError("No se encontraron las dependencias del proyecto.")
+          Path("target/classpath.txt").write_text(":".join(sorted(bibliotecas)), encoding="utf-8")
+          PY
       - name: Verificar DAO, duplicados y formularios
         run: |
           mkdir -p target/verificacion
