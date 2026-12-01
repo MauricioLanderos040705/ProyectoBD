@@ -18,6 +18,7 @@ public class PrincipalController {
     private Stage ventanaProfesores;
     private Stage ventanaAcademico;
     private Stage ventanaGruposHorarios;
+    private Stage ventanaInscripciones;
 
     @FXML
     private Button botonConexion;
@@ -118,6 +119,30 @@ public class PrincipalController {
             ventanaGruposHorarios.show();
         } catch (IOException e) {
             estadoConexion.setText("No se pudo abrir el módulo de grupos y horarios.");
+        }
+    }
+
+    @FXML
+    private void abrirInscripciones() {
+        if (ventanaInscripciones != null && ventanaInscripciones.isShowing()) {
+            ventanaInscripciones.toFront();
+            return;
+        }
+
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/inscripciones.fxml"));
+            Scene escena = new Scene(cargador.load(), 1200, 750);
+            escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
+
+            ventanaInscripciones = new Stage();
+            ventanaInscripciones.initOwner(botonConexion.getScene().getWindow());
+            ventanaInscripciones.setTitle("Inscripciones");
+            ventanaInscripciones.setMinWidth(1100);
+            ventanaInscripciones.setMinHeight(700);
+            ventanaInscripciones.setScene(escena);
+            ventanaInscripciones.show();
+        } catch (IOException e) {
+            estadoConexion.setText("No se pudo abrir el módulo de inscripciones.");
         }
     }
 

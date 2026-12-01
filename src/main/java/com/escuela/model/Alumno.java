@@ -48,4 +48,9 @@ public class Alumno {
     public Carrera getCarrera() {
         return carrera;
     }
+
+    @Override
+    public String toString() {
+        return nombre + " " + apellidos + " (#" + id + ")";
+    }
 }

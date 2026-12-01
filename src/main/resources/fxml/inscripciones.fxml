@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.escuela.controller.InscripcionesController" spacing="16" styleClass="modulo">
+    <VBox fx:id="contenido" spacing="16" VBox.vgrow="ALWAYS">
+        <Label text="Inscripciones" styleClass="titulo"/>
+        <HBox spacing="10">
+            <TextField fx:id="campoBusqueda" promptText="ID, alumno, correo, grupo, materia o periodo"
+                       onAction="#buscar" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="botonBuscar" text="Buscar" onAction="#buscar"/>
+            <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#recargar"/>
+        </HBox>
+        <HBox spacing="24" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaInscripciones" HBox.hgrow="ALWAYS">
+                <placeholder><Label text="No hay inscripciones para mostrar."/></placeholder>
+                <columns>
+                    <TableColumn fx:id="columnaId" text="ID" prefWidth="45"/>
+                    <TableColumn fx:id="columnaAlumno" text="Alumno" prefWidth="230"/>
+                    <TableColumn fx:id="columnaGrupo" text="Grupo" prefWidth="55"/>
+                    <TableColumn fx:id="columnaMateria" text="Materia" prefWidth="180"/>
+                    <TableColumn fx:id="columnaPeriodo" text="Periodo" prefWidth="90"/>
+                    <TableColumn fx:id="columnaFecha" text="Fecha" prefWidth="100"/>
+                </columns>
+            </TableView>
+            <VBox spacing="8" prefWidth="310" minWidth="310">
+                <Label fx:id="tituloFormulario" text="Nueva inscripción" styleClass="subtitulo"/>
+                <Label text="Alumno"/>
+                <ComboBox fx:id="comboAlumno" promptText="Selecciona un alumno" maxWidth="Infinity"/>
+                <Label text="Grupo"/>
+                <ComboBox fx:id="comboGrupo" promptText="Selecciona un grupo" maxWidth="Infinity"/>
+                <Label text="Fecha"/>
+                <DatePicker fx:id="fechaInscripcion" maxWidth="Infinity"/>
+                <HBox spacing="8">
+                    <Button fx:id="botonGuardar" text="Guardar inscripción" onAction="#guardar"/>
+                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo"/>
+                </HBox>
+                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="310"/>
+            </VBox>
+        </HBox>
+    </VBox>
+    <Label fx:id="estado" wrapText="true"/>
+</VBox>
