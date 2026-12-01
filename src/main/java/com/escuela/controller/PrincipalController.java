@@ -20,6 +20,7 @@ public class PrincipalController {
     private Stage ventanaGruposHorarios;
     private Stage ventanaInscripciones;
     private Stage ventanaEvaluaciones;
+    private Stage ventanaPagos;
 
     @FXML
     private Button botonConexion;
@@ -168,6 +169,30 @@ public class PrincipalController {
             ventanaEvaluaciones.show();
         } catch (IOException e) {
             estadoConexion.setText("No se pudo abrir el módulo de calificaciones y asistencias.");
+        }
+    }
+
+    @FXML
+    private void abrirPagos() {
+        if (ventanaPagos != null && ventanaPagos.isShowing()) {
+            ventanaPagos.toFront();
+            return;
+        }
+
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/pagos.fxml"));
+            Scene escena = new Scene(cargador.load(), 1200, 750);
+            escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
+
+            ventanaPagos = new Stage();
+            ventanaPagos.initOwner(botonConexion.getScene().getWindow());
+            ventanaPagos.setTitle("Pagos");
+            ventanaPagos.setMinWidth(1100);
+            ventanaPagos.setMinHeight(700);
+            ventanaPagos.setScene(escena);
+            ventanaPagos.show();
+        } catch (IOException e) {
+            estadoConexion.setText("No se pudo abrir el módulo de pagos.");
         }
     }
 

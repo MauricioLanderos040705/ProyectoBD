@@ -10,7 +10,7 @@ public class App extends Application {
     @Override
     public void start(Stage ventana) throws Exception {
         FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/principal.fxml"));
-        Scene escena = new Scene(cargador.load(), 800, 600);
+        Scene escena = new Scene(cargador.load(), 800, 650);
         escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
 
         ventana.setTitle("Sistema Escolar");
