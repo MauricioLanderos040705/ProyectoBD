@@ -64,13 +64,7 @@ public class InscripcionDAOImpl implements InscripcionDAO {
             }
             try (ResultSet resultado = consulta.executeQuery()) {
                 while (resultado.next()) {
-                    Carrera carrera = new Carrera(resultado.getInt("carrera_id"),
-                            resultado.getString("carrera_nombre"), resultado.getInt("duracion_semestres"));
-                    Alumno alumno = new Alumno(resultado.getInt("alumno_id"), resultado.getString("alumno_nombre"),
-                            resultado.getString("alumno_apellidos"), resultado.getDate("fecha_nacimiento").toLocalDate(),
-                            resultado.getString("alumno_correo"), carrera);
-                    inscripciones.add(new Inscripcion(resultado.getInt("inscripcion_id"), alumno,
-                            GrupoDAOImpl.leerGrupo(resultado), resultado.getDate("fecha").toLocalDate()));
+                    inscripciones.add(leerInscripcion(resultado));
                 }
             }
         }
@@ -208,5 +202,16 @@ public class InscripcionDAOImpl implements InscripcionDAO {
                 }
             }
         }
+    }
+
+    // Se reutiliza en las consultas de calificaciones y asistencias.
+    static Inscripcion leerInscripcion(ResultSet resultado) throws SQLException {
+        Carrera carrera = new Carrera(resultado.getInt("carrera_id"),
+                resultado.getString("carrera_nombre"), resultado.getInt("duracion_semestres"));
+        Alumno alumno = new Alumno(resultado.getInt("alumno_id"), resultado.getString("alumno_nombre"),
+                resultado.getString("alumno_apellidos"), resultado.getDate("fecha_nacimiento").toLocalDate(),
+                resultado.getString("alumno_correo"), carrera);
+        return new Inscripcion(resultado.getInt("inscripcion_id"), alumno,
+                GrupoDAOImpl.leerGrupo(resultado), resultado.getDate("fecha").toLocalDate());
     }
 }
