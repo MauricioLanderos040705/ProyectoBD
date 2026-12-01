@@ -1,0 +1,56 @@
+name: Verificar inscripción en MySQL
+
+on:
+  push:
+    branches:
+      - codex/verificar-inscripcion-mysql
+
+permissions:
+  contents: read
+
+jobs:
+  inscripcion:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Crear el esquema y comprobar la inscripción
+        shell: bash
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+        run: |
+          mysql_prueba() {
+            docker exec -i "$MYSQL_CONTAINER" mysql --user=root --default-character-set=utf8mb4 "$@"
+          }
+
+          mysql_prueba --execute='SELECT VERSION() AS version_mysql'
+          mysql_prueba < sql/esquema.sql
+          mysql_prueba < sql/datos_prueba.sql
+
+          filas=$(mysql_prueba --batch --skip-column-names escuela <<'SQL'
+          SELECT COUNT(*)
+          FROM inscripciones i
+          JOIN alumnos a ON a.id = i.alumno_id
+          JOIN grupos g ON g.id = i.grupo_id
+          JOIN materias m ON m.id = g.materia_id
+          JOIN periodos p ON p.id = g.periodo_id
+          WHERE a.correo = 'sofia.rivera@example.com'
+            AND m.nombre = 'Bases de Datos'
+            AND p.nombre = '2026-2'
+            AND i.fecha = '2026-08-18';
+          SQL
+          )
+          test "$filas" = 1
+          echo "MySQL confirmó el alta del alumno, la creación del grupo y su inscripción."
