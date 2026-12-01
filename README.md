@@ -28,3 +28,14 @@ La ventana inicial permite probar la conexión con MySQL. Para compilar el proye
 - `src/main/resources` contiene FXML, CSS y la configuración.
 
 `ConexionBD.getConexion()` devuelve una conexión nueva. Los DAO deberán cerrarla con `try-with-resources`.
+
+## Alumnos
+
+Abre el módulo con el botón `Alumnos` de la ventana principal.
+
+- Busca por nombre, apellidos o correo. Una búsqueda vacía muestra todos los alumnos.
+- Completa el formulario y selecciona una carrera para guardar un alumno.
+- Selecciona una fila para editar sus datos y pulsa `Guardar cambios`.
+- Usa `Nuevo` para limpiar el formulario o `Actualizar listado` para recargar los datos.
+
+Las carreras se consultan desde MySQL. El script de datos de prueba incluye una carrera para comenzar.

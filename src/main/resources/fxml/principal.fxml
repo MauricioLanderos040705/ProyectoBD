@@ -9,6 +9,7 @@
       fx:controller="com.escuela.controller.PrincipalController"
       alignment="CENTER" spacing="20" styleClass="inicio">
     <Label text="Sistema Escolar" styleClass="titulo"/>
+    <Button fx:id="botonAlumnos" text="Alumnos" onAction="#abrirAlumnos"/>
     <Button fx:id="botonConexion" text="Probar conexión con MySQL" onAction="#probarConexion"/>
     <Label fx:id="estadoConexion" text="Conexión pendiente de comprobar." wrapText="true"/>
 </VBox>

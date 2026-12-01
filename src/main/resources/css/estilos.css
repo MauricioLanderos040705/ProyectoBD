@@ -24,3 +24,13 @@
 .button:hover {
     -fx-background-color: #1a3c58;
 }
+
+.modulo {
+    -fx-padding: 24;
+}
+
+.subtitulo {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 8 0;
+}
