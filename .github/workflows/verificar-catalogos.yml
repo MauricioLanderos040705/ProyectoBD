@@ -1,0 +1,62 @@
+name: Verificar catálogos
+
+on:
+  push:
+    branches:
+      - codex/verificar-catalogos
+
+permissions:
+  contents: read
+
+jobs:
+  catalogos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Preparar MySQL
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+        run: |
+          docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/esquema.sql
+          docker exec -i "$MYSQL_CONTAINER" mysql -uroot --default-character-set=utf8mb4 < sql/datos_prueba.sql
+          cp src/main/resources/config.example.properties src/main/resources/config.properties
+      - name: Compilar
+        run: |
+          mvn --batch-mode --no-transfer-progress clean package
+          python3 - <<'PY'
+          from pathlib import Path
+
+          repositorio = Path.home() / ".m2" / "repository"
+          familias = ("org/openjfx", "com/mysql", "com/google/protobuf")
+          bibliotecas = []
+          for familia in familias:
+              for archivo in (repositorio / familia).rglob("*.jar"):
+                  bibliotecas.append(str(archivo))
+          if not bibliotecas:
+              raise RuntimeError("No se encontraron las dependencias del proyecto.")
+          Path("target/classpath.txt").write_text(":".join(sorted(bibliotecas)), encoding="utf-8")
+          PY
+      - name: Verificar catálogos e integración
+        run: |
+          mkdir -p target/verificacion
+          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion .verificacion/VerificarCatalogos.java
+          xvfb-run -a java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarCatalogos

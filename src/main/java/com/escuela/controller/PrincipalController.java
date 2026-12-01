@@ -21,6 +21,7 @@ public class PrincipalController {
     private Stage ventanaInscripciones;
     private Stage ventanaEvaluaciones;
     private Stage ventanaPagos;
+    private Stage ventanaCatalogos;
 
     @FXML
     private Button botonConexion;
@@ -193,6 +194,30 @@ public class PrincipalController {
             ventanaPagos.show();
         } catch (IOException e) {
             estadoConexion.setText("No se pudo abrir el módulo de pagos.");
+        }
+    }
+
+    @FXML
+    private void abrirCatalogos() {
+        if (ventanaCatalogos != null && ventanaCatalogos.isShowing()) {
+            ventanaCatalogos.toFront();
+            return;
+        }
+
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/catalogos.fxml"));
+            Scene escena = new Scene(cargador.load(), 1200, 750);
+            escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
+
+            ventanaCatalogos = new Stage();
+            ventanaCatalogos.initOwner(botonConexion.getScene().getWindow());
+            ventanaCatalogos.setTitle("Catálogos");
+            ventanaCatalogos.setMinWidth(1100);
+            ventanaCatalogos.setMinHeight(700);
+            ventanaCatalogos.setScene(escena);
+            ventanaCatalogos.show();
+        } catch (IOException e) {
+            estadoConexion.setText("No se pudo abrir el módulo de catálogos.");
         }
     }
 

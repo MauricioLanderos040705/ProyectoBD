@@ -2,7 +2,7 @@ package com.escuela.model;
 
 public class Departamento {
 
-    private final int id;
+    private int id;
     private final String nombre;
 
     public Departamento(int id, String nombre) {
@@ -12,6 +12,10 @@ public class Departamento {
 
     public int getId() {
         return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNombre() {

@@ -2,7 +2,7 @@ package com.escuela.model;
 
 public class Aula {
 
-    private final int id;
+    private int id;
     private final String edificio;
     private final String numero;
     private final int capacidad;
@@ -16,6 +16,10 @@ public class Aula {
 
     public int getId() {
         return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getEdificio() {

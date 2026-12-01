@@ -2,20 +2,25 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/17"
-      xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.escuela.controller.PrincipalController"
-      alignment="CENTER" spacing="20" styleClass="inicio">
-    <Label text="Sistema Escolar" styleClass="titulo"/>
-    <Button fx:id="botonAlumnos" text="Alumnos" onAction="#abrirAlumnos"/>
-    <Button fx:id="botonProfesores" text="Profesores" onAction="#abrirProfesores"/>
-    <Button fx:id="botonAcademico" text="Carreras y materias" onAction="#abrirAcademico"/>
-    <Button fx:id="botonGruposHorarios" text="Grupos y horarios" onAction="#abrirGruposHorarios"/>
-    <Button fx:id="botonInscripciones" text="Inscripciones" onAction="#abrirInscripciones"/>
-    <Button fx:id="botonEvaluaciones" text="Calificaciones y asistencias" onAction="#abrirEvaluaciones"/>
-    <Button fx:id="botonPagos" text="Pagos" onAction="#abrirPagos"/>
-    <Button fx:id="botonConexion" text="Probar conexión con MySQL" onAction="#probarConexion"/>
-    <Label fx:id="estadoConexion" text="Conexión pendiente de comprobar." wrapText="true"/>
-</VBox>
+<ScrollPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.escuela.controller.PrincipalController"
+            fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER">
+    <content>
+        <VBox alignment="CENTER" spacing="20" styleClass="inicio">
+            <Label text="Sistema Escolar" styleClass="titulo"/>
+            <Button fx:id="botonAlumnos" text="Alumnos" onAction="#abrirAlumnos"/>
+            <Button fx:id="botonProfesores" text="Profesores" onAction="#abrirProfesores"/>
+            <Button fx:id="botonAcademico" text="Carreras y materias" onAction="#abrirAcademico"/>
+            <Button fx:id="botonGruposHorarios" text="Grupos y horarios" onAction="#abrirGruposHorarios"/>
+            <Button fx:id="botonInscripciones" text="Inscripciones" onAction="#abrirInscripciones"/>
+            <Button fx:id="botonEvaluaciones" text="Calificaciones y asistencias" onAction="#abrirEvaluaciones"/>
+            <Button fx:id="botonPagos" text="Pagos" onAction="#abrirPagos"/>
+            <Button fx:id="botonCatalogos" text="Catálogos" onAction="#abrirCatalogos"/>
+            <Button fx:id="botonConexion" text="Probar conexión con MySQL" onAction="#probarConexion"/>
+            <Label fx:id="estadoConexion" text="Conexión pendiente de comprobar." wrapText="true"/>
+        </VBox>
+    </content>
+</ScrollPane>
