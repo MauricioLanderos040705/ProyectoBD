@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.escuela.controller.AlumnosController"
+      spacing="16" styleClass="modulo">
+    <VBox fx:id="contenido" spacing="16" VBox.vgrow="ALWAYS">
+        <Label text="Alumnos" styleClass="titulo"/>
+        <HBox spacing="10">
+            <TextField fx:id="campoBusqueda" promptText="Buscar por nombre, apellidos o correo"
+                       onAction="#buscar" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="botonBuscar" text="Buscar" onAction="#buscar"/>
+            <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#cargarDatos"/>
+        </HBox>
+        <HBox spacing="24" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaAlumnos" HBox.hgrow="ALWAYS">
+                <placeholder>
+                    <Label text="No hay alumnos para mostrar."/>
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="columnaId" text="ID" prefWidth="45"/>
+                    <TableColumn fx:id="columnaNombre" text="Nombre" prefWidth="100"/>
+                    <TableColumn fx:id="columnaApellidos" text="Apellidos" prefWidth="120"/>
+                    <TableColumn fx:id="columnaFecha" text="Nacimiento" prefWidth="100"/>
+                    <TableColumn fx:id="columnaCorreo" text="Correo" prefWidth="175"/>
+                    <TableColumn fx:id="columnaCarrera" text="Carrera" prefWidth="170"/>
+                </columns>
+            </TableView>
+            <VBox spacing="8" prefWidth="290" minWidth="290">
+                <Label fx:id="tituloFormulario" text="Nuevo alumno" styleClass="subtitulo"/>
+                <Label text="Nombre"/>
+                <TextField fx:id="campoNombre"/>
+                <Label text="Apellidos"/>
+                <TextField fx:id="campoApellidos"/>
+                <Label text="Fecha de nacimiento"/>
+                <DatePicker fx:id="fechaNacimiento" maxWidth="Infinity"/>
+                <Label text="Correo"/>
+                <TextField fx:id="campoCorreo"/>
+                <Label text="Carrera"/>
+                <ComboBox fx:id="comboCarrera" promptText="Selecciona una carrera" maxWidth="Infinity"/>
+                <HBox spacing="8">
+                    <Button fx:id="botonGuardar" text="Guardar alumno" onAction="#guardar"/>
+                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo"/>
+                </HBox>
+                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="290"/>
+            </VBox>
+        </HBox>
+    </VBox>
+    <Label fx:id="estado" wrapText="true"/>
+</VBox>
