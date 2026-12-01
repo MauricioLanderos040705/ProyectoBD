@@ -1,6 +1,9 @@
 package com.escuela.controller;
 
+import com.escuela.dao.DashboardDAO;
+import com.escuela.dao.impl.DashboardDAOImpl;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.TareasBD;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -13,6 +16,9 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 
 public class PrincipalController {
+
+    private final DashboardDAO dashboardDAO = new DashboardDAOImpl();
+    private TareasBD tareasDashboard;
 
     private Stage ventanaAlumnos;
     private Stage ventanaProfesores;
@@ -28,6 +34,34 @@ public class PrincipalController {
 
     @FXML
     private Label estadoConexion;
+
+    @FXML private Button botonActualizar;
+    @FXML private Label totalAlumnos;
+    @FXML private Label totalProfesores;
+    @FXML private Label totalGrupos;
+    @FXML private Label totalInscripciones;
+    @FXML private Label totalPagos;
+    @FXML private Label importeRecibido;
+    @FXML private Label estadoDashboard;
+
+    @FXML
+    private void initialize() {
+        tareasDashboard = new TareasBD(botonActualizar, estadoDashboard);
+        actualizarTotales();
+    }
+
+    @FXML
+    private void actualizarTotales() {
+        tareasDashboard.ejecutar(() -> dashboardDAO.obtenerResumen(), resumen -> {
+            totalAlumnos.setText(String.valueOf(resumen.getAlumnos()));
+            totalProfesores.setText(String.valueOf(resumen.getProfesores()));
+            totalGrupos.setText(String.valueOf(resumen.getGrupos()));
+            totalInscripciones.setText(String.valueOf(resumen.getInscripciones()));
+            totalPagos.setText(String.valueOf(resumen.getPagos()));
+            importeRecibido.setText(resumen.getImporteRecibido().setScale(2).toPlainString());
+            estadoDashboard.setText("Totales actualizados.");
+        }, "Actualizando totales...");
+    }
 
     @FXML
     private void abrirAlumnos() {

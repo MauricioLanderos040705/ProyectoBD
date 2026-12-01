@@ -35,3 +35,17 @@
     -fx-font-weight: bold;
     -fx-padding: 0 0 8 0;
 }
+
+.tarjeta-total {
+    -fx-padding: 16;
+    -fx-background-color: white;
+    -fx-border-color: #dce3e9;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.valor-total {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #23415c;
+}

@@ -130,3 +130,15 @@ Los nombres de departamentos y periodos son únicos. Cada combinación de edific
 Selecciona una fila para editarla. Usa `Nuevo` para limpiar el formulario y `Actualizar listado` para recargar MySQL. En profesores, materias, grupos y pagos, usa su actualización de listado para cargar los cambios de estos catálogos.
 
 El monto base sirve como sugerencia para nuevos pagos. Los importes recibidos de los pagos existentes conservan su valor.
+
+## Dashboard
+
+La pantalla principal muestra los totales de alumnos, profesores, grupos, inscripciones y pagos registrados. También muestra el importe recibido acumulado, calculado con los montos guardados en pagos.
+
+Los totales se consultan al abrir la app. Pulsa `Actualizar totales` para refrescarlos después de trabajar en los módulos.
+
+Los botones de acceso rápido abren alumnos, profesores, carreras y materias, grupos y horarios, inscripciones, calificaciones y asistencias, pagos y catálogos.
+
+Las consultas se ejecutan en segundo plano. El estado de actualización informa los errores de conexión y permite reintentar con el mismo botón.
+
+La verificación del dashboard está en `verificacion/VerificarDashboard.java` y se ejecuta con MySQL en GitHub Actions mediante `.github/workflows/verificar-dashboard.yml`.
