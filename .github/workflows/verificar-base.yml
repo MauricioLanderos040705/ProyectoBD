@@ -1,0 +1,50 @@
+name: Verificar base Maven y JavaFX
+
+on:
+  push:
+    branches:
+      - codex/verificar-base-javafx
+
+permissions:
+  contents: read
+
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Preparar MySQL y configuración de prueba
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+        run: |
+          docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/esquema.sql
+          cp src/main/resources/config.example.properties src/main/resources/config.properties
+      - name: Compilar el proyecto
+        run: |
+          mvn --batch-mode --no-transfer-progress clean package org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile=target/classpath.txt
+          git check-ignore src/main/resources/config.properties
+      - name: Probar JDBC y la ventana inicial
+        run: |
+          mkdir -p target/verificacion
+          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion .verificacion/VerificarBase.java
+          mv target/classes/config.properties target/classes/config.temporal
+          xvfb-run -a java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarBase

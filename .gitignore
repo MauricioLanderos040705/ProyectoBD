@@ -1,0 +1,8 @@
+/target/
+/src/main/resources/config.properties
+
+# Archivos del editor y del sistema
+/.idea/
+*.iml
+/.vscode/
+.DS_Store

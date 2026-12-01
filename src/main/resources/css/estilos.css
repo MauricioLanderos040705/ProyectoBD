@@ -1,0 +1,26 @@
+.root {
+    -fx-font-family: "Arial";
+    -fx-font-size: 14px;
+    -fx-background-color: #f4f6f8;
+}
+
+.inicio {
+    -fx-padding: 30;
+}
+
+.titulo {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #23415c;
+}
+
+.button {
+    -fx-background-color: #234f73;
+    -fx-text-fill: white;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #1a3c58;
+}
