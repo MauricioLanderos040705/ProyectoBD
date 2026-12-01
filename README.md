@@ -39,3 +39,14 @@ Abre el módulo con el botón `Alumnos` de la ventana principal.
 - Usa `Nuevo` para limpiar el formulario o `Actualizar listado` para recargar los datos.
 
 Las carreras se consultan desde MySQL. El script de datos de prueba incluye una carrera para comenzar.
+
+## Profesores
+
+Abre el módulo con el botón `Profesores` de la ventana principal.
+
+- Busca por nombre, apellidos o correo. Una búsqueda vacía muestra todos los profesores.
+- Completa el formulario y selecciona un departamento para guardar un profesor.
+- Selecciona una fila para editar sus datos y pulsa `Guardar cambios`.
+- Usa `Nuevo` para limpiar el formulario o `Actualizar listado` para recargar los datos.
+
+Los departamentos se consultan desde MySQL. El script de datos de prueba incluye el departamento de Sistemas y un profesor para comenzar.

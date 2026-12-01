@@ -15,6 +15,7 @@ import javafx.scene.control.Label;
 public class PrincipalController {
 
     private Stage ventanaAlumnos;
+    private Stage ventanaProfesores;
 
     @FXML
     private Button botonConexion;
@@ -43,6 +44,30 @@ public class PrincipalController {
             ventanaAlumnos.show();
         } catch (IOException e) {
             estadoConexion.setText("No se pudo abrir el módulo de alumnos.");
+        }
+    }
+
+    @FXML
+    private void abrirProfesores() {
+        if (ventanaProfesores != null && ventanaProfesores.isShowing()) {
+            ventanaProfesores.toFront();
+            return;
+        }
+
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/profesores.fxml"));
+            Scene escena = new Scene(cargador.load(), 1100, 650);
+            escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
+
+            ventanaProfesores = new Stage();
+            ventanaProfesores.initOwner(botonConexion.getScene().getWindow());
+            ventanaProfesores.setTitle("Profesores");
+            ventanaProfesores.setMinWidth(1000);
+            ventanaProfesores.setMinHeight(620);
+            ventanaProfesores.setScene(escena);
+            ventanaProfesores.show();
+        } catch (IOException e) {
+            estadoConexion.setText("No se pudo abrir el módulo de profesores.");
         }
     }
 

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.escuela.controller.ProfesoresController"
+      spacing="16" styleClass="modulo">
+    <VBox fx:id="contenido" spacing="16" VBox.vgrow="ALWAYS">
+        <Label text="Profesores" styleClass="titulo"/>
+        <HBox spacing="10">
+            <TextField fx:id="campoBusqueda" promptText="Buscar por nombre, apellidos o correo"
+                       onAction="#buscar" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="botonBuscar" text="Buscar" onAction="#buscar"/>
+            <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#cargarDatos"/>
+        </HBox>
+        <HBox spacing="24" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaProfesores" HBox.hgrow="ALWAYS">
+                <placeholder>
+                    <Label text="No hay profesores para mostrar."/>
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="columnaId" text="ID" prefWidth="45"/>
+                    <TableColumn fx:id="columnaNombre" text="Nombre" prefWidth="100"/>
+                    <TableColumn fx:id="columnaApellidos" text="Apellidos" prefWidth="120"/>
+                    <TableColumn fx:id="columnaCorreo" text="Correo" prefWidth="175"/>
+                    <TableColumn fx:id="columnaDepartamento" text="Departamento" prefWidth="170"/>
+                </columns>
+            </TableView>
+            <VBox spacing="8" prefWidth="290" minWidth="290">
+                <Label fx:id="tituloFormulario" text="Nuevo profesor" styleClass="subtitulo"/>
+                <Label text="Nombre"/>
+                <TextField fx:id="campoNombre"/>
+                <Label text="Apellidos"/>
+                <TextField fx:id="campoApellidos"/>
+                <Label text="Correo"/>
+                <TextField fx:id="campoCorreo"/>
+                <Label text="Departamento"/>
+                <ComboBox fx:id="comboDepartamento" promptText="Selecciona un departamento" maxWidth="Infinity"/>
+                <HBox spacing="8">
+                    <Button fx:id="botonGuardar" text="Guardar profesor" onAction="#guardar"/>
+                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo"/>
+                </HBox>
+                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="290"/>
+            </VBox>
+        </HBox>
+    </VBox>
+    <Label fx:id="estado" wrapText="true"/>
+</VBox>
