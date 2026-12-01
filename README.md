@@ -64,3 +64,16 @@ Abre `Carreras y materias` desde la ventana principal.
 Los catálogos se recargan al cambiar de pestaña. Cada pareja de carrera y materia aparece una sola vez en el plan de estudios.
 
 Los valores numéricos siguen los tipos del esquema SQL. La duración y el semestre admiten enteros de 1 a 255, y los créditos de 0 a 255.
+
+## Grupos y horarios
+
+Abre `Grupos y horarios` desde la ventana principal.
+
+- En `Grupos`, busca por ID de grupo, materia, profesor, periodo o aula. Selecciona los cuatro catálogos e indica el cupo para dar de alta un grupo.
+- En `Horarios`, busca por ID de grupo o materia. Selecciona el grupo y el día, y escribe las horas en formato `HH:mm` o `HH:mm:ss`.
+- Selecciona una fila para editar todos sus datos. Usa `Nuevo` para limpiar el formulario y `Actualizar listado` para recargar MySQL.
+- Cada grupo admite varios bloques de horario. La hora final debe ser posterior a la inicial dentro del mismo día. Una misma combinación de grupo, día y hora inicial se registra una sola vez.
+
+El cupo debe ser un entero de 1 a 65535, respetar la capacidad del aula y alcanzar para los alumnos ya inscritos. El DAO valida estos datos dentro de una transacción.
+
+Los catálogos se recargan al cambiar de pestaña. Los datos de prueba incluyen una materia, un profesor, un periodo, un aula y un grupo para comenzar.

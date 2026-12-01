@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<TabPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+         fx:id="pestanas" fx:controller="com.escuela.controller.GruposHorariosController">
+    <tabs>
+        <Tab text="Grupos" closable="false">
+            <content><fx:include fx:id="grupos" source="grupos.fxml"/></content>
+        </Tab>
+        <Tab text="Horarios" closable="false">
+            <content><fx:include fx:id="horarios" source="horarios.fxml"/></content>
+        </Tab>
+    </tabs>
+</TabPane>

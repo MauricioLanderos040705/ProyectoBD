@@ -17,6 +17,7 @@ public class PrincipalController {
     private Stage ventanaAlumnos;
     private Stage ventanaProfesores;
     private Stage ventanaAcademico;
+    private Stage ventanaGruposHorarios;
 
     @FXML
     private Button botonConexion;
@@ -93,6 +94,30 @@ public class PrincipalController {
             ventanaAcademico.show();
         } catch (IOException e) {
             estadoConexion.setText("No se pudo abrir el módulo de carreras y materias.");
+        }
+    }
+
+    @FXML
+    private void abrirGruposHorarios() {
+        if (ventanaGruposHorarios != null && ventanaGruposHorarios.isShowing()) {
+            ventanaGruposHorarios.toFront();
+            return;
+        }
+
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/grupos_horarios.fxml"));
+            Scene escena = new Scene(cargador.load(), 1200, 750);
+            escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
+
+            ventanaGruposHorarios = new Stage();
+            ventanaGruposHorarios.initOwner(botonConexion.getScene().getWindow());
+            ventanaGruposHorarios.setTitle("Grupos y horarios");
+            ventanaGruposHorarios.setMinWidth(1100);
+            ventanaGruposHorarios.setMinHeight(700);
+            ventanaGruposHorarios.setScene(escena);
+            ventanaGruposHorarios.show();
+        } catch (IOException e) {
+            estadoConexion.setText("No se pudo abrir el módulo de grupos y horarios.");
         }
     }
 
