@@ -1,0 +1,30 @@
+# Sistema Escolar
+
+Proyecto final de Base de Datos. Aplicación de escritorio con Java 17, JavaFX, Maven y MySQL por JDBC.
+
+## Preparación
+
+1. Instala JDK 17 o posterior, Maven y MySQL 8.0.16 o posterior.
+2. Ejecuta `sql/esquema.sql` para crear la base `escuela`.
+3. Para cargar los datos ficticios, ejecuta `sql/datos_prueba.sql` una vez en una base de pruebas.
+4. Copia `src/main/resources/config.example.properties` como `src/main/resources/config.properties`.
+5. Ajusta `db.url`, `db.usuario` y `db.password` con los datos de tu MySQL.
+
+`config.properties` está excluido de Git porque contiene las credenciales.
+
+## Ejecución
+
+Desde la carpeta del proyecto, ejecuta `mvn clean javafx:run`.
+
+La ventana inicial permite probar la conexión con MySQL. Para compilar el proyecto, ejecuta `mvn clean package`.
+
+## Organización
+
+- `model` contiene las entidades.
+- `dao` y `dao/impl` contienen las interfaces y las implementaciones JDBC.
+- `service` contiene las reglas de negocio.
+- `controller` contiene los controladores de las vistas.
+- `util` contiene `ConexionBD` y las utilidades.
+- `src/main/resources` contiene FXML, CSS y la configuración.
+
+`ConexionBD.getConexion()` devuelve una conexión nueva. Los DAO deberán cerrarla con `try-with-resources`.
