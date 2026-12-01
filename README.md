@@ -77,3 +77,16 @@ Abre `Grupos y horarios` desde la ventana principal.
 El cupo debe ser un entero de 1 a 65535, respetar la capacidad del aula y alcanzar para los alumnos ya inscritos. El DAO valida estos datos dentro de una transacción.
 
 Los catálogos se recargan al cambiar de pestaña. Los datos de prueba incluyen una materia, un profesor, un periodo, un aula y un grupo para comenzar.
+
+## Inscripciones
+
+Abre `Inscripciones` desde la ventana principal.
+
+- Busca por ID de inscripción o grupo, nombre o correo del alumno, materia o periodo.
+- Selecciona alumno, grupo y fecha para dar de alta una inscripción. El formulario propone la fecha de hoy.
+- Selecciona una fila para editar alumno, grupo o fecha. La edición conserva el ID de la inscripción.
+- Usa `Nuevo` para limpiar el formulario y `Actualizar listado` para recargar alumnos, grupos e inscripciones.
+
+El DAO valida duplicados y cupos dentro de la misma transacción que guarda los datos. Bloquea los grupos por orden de ID y, al editar, excluye la propia inscripción del conteo. Así se puede modificar una inscripción existente aunque su grupo esté lleno.
+
+Si la operación falla, se revierte la transacción y el formulario conserva los datos para corregirlos o reintentar.
