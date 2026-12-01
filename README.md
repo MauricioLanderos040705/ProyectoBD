@@ -115,3 +115,18 @@ Abre `Pagos` desde la ventana principal.
 Un alumno puede registrar varios pagos del mismo concepto. Los importes se manejan con `BigDecimal` y admiten hasta `99999999.99`, según el esquema SQL.
 
 El script de datos de prueba incluye dos conceptos con importes ficticios. Si ocurre un error de guardado, el formulario conserva los datos para reintentar.
+
+## Catálogos
+
+Abre `Catálogos` desde la ventana principal. Cada pestaña permite listar, buscar, dar de alta y editar registros conservando su ID.
+
+- `Departamentos` registra nombres de hasta 120 caracteres.
+- `Periodos` registra nombre, inicio y fin. La fecha final debe ser igual o posterior a la inicial. Puedes buscar fechas con `AAAA-MM-DD` o una parte de la fecha.
+- `Aulas` registra edificio, número y capacidad de 1 a 65535. La capacidad debe alcanzar para el cupo de cada grupo asignado. Esta validación se realiza dentro de una transacción.
+- `Conceptos de pago` registra descripción y monto base de 0 a 99999999.99 con hasta dos decimales.
+
+Los nombres de departamentos y periodos son únicos. Cada combinación de edificio y número identifica una sola aula.
+
+Selecciona una fila para editarla. Usa `Nuevo` para limpiar el formulario y `Actualizar listado` para recargar MySQL. En profesores, materias, grupos y pagos, usa su actualización de listado para cargar los cambios de estos catálogos.
+
+El monto base sirve como sugerencia para nuevos pagos. Los importes recibidos de los pagos existentes conservan su valor.

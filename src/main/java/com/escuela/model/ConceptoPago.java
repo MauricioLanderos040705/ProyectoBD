@@ -4,7 +4,7 @@ import java.math.BigDecimal;
 
 public class ConceptoPago {
 
-    private final int id;
+    private int id;
     private final String descripcion;
     private final BigDecimal montoBase;
 
@@ -16,6 +16,10 @@ public class ConceptoPago {
 
     public int getId() {
         return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getDescripcion() {

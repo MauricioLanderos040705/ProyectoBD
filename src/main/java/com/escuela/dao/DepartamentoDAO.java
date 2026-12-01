@@ -7,4 +7,10 @@ import java.util.List;
 public interface DepartamentoDAO {
 
     List<Departamento> listar() throws SQLException;
+
+    List<Departamento> buscar(String texto) throws SQLException;
+
+    void guardar(Departamento departamento) throws SQLException;
+
+    void actualizar(Departamento departamento) throws SQLException;
 }

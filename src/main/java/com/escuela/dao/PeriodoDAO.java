@@ -7,4 +7,10 @@ import java.util.List;
 public interface PeriodoDAO {
 
     List<Periodo> listar() throws SQLException;
+
+    List<Periodo> buscar(String texto) throws SQLException;
+
+    void guardar(Periodo periodo) throws SQLException;
+
+    void actualizar(Periodo periodo) throws SQLException;
 }

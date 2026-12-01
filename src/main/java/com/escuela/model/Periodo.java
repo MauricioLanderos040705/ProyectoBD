@@ -4,7 +4,7 @@ import java.time.LocalDate;
 
 public class Periodo {
 
-    private final int id;
+    private int id;
     private final String nombre;
     private final LocalDate inicio;
     private final LocalDate fin;
@@ -18,6 +18,10 @@ public class Periodo {
 
     public int getId() {
         return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
     }
 
     public String getNombre() {
