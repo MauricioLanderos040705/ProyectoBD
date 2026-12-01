@@ -7,6 +7,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,16 +15,61 @@ public class CarreraDAOImpl implements CarreraDAO {
 
     @Override
     public List<Carrera> listar() throws SQLException {
-        List<Carrera> carreras = new ArrayList<>();
-        String sql = "SELECT id, nombre FROM carreras ORDER BY nombre";
+        return buscar("");
+    }
 
+    @Override
+    public List<Carrera> buscar(String texto) throws SQLException {
+        List<Carrera> carreras = new ArrayList<>();
+        String filtro = texto == null ? "" : texto.trim();
+        String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
+        String sql = """
+                SELECT id, nombre, duracion_semestres
+                FROM carreras
+                WHERE nombre LIKE ? ESCAPE '!'
+                ORDER BY nombre, id
+                """;
         try (Connection conexion = ConexionBD.getConexion();
-             PreparedStatement consulta = conexion.prepareStatement(sql);
-             ResultSet resultado = consulta.executeQuery()) {
-            while (resultado.next()) {
-                carreras.add(new Carrera(resultado.getInt("id"), resultado.getString("nombre")));
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setString(1, patron);
+            try (ResultSet resultado = consulta.executeQuery()) {
+                while (resultado.next()) {
+                    carreras.add(new Carrera(resultado.getInt("id"), resultado.getString("nombre"),
+                            resultado.getInt("duracion_semestres")));
+                }
             }
         }
         return carreras;
+    }
+
+    @Override
+    public void guardar(Carrera carrera) throws SQLException {
+        String sql = "INSERT INTO carreras (nombre, duracion_semestres) VALUES (?, ?)";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            consulta.setString(1, carrera.getNombre());
+            consulta.setInt(2, carrera.getDuracionSemestres());
+            consulta.executeUpdate();
+            try (ResultSet claves = consulta.getGeneratedKeys()) {
+                if (!claves.next()) {
+                    throw new SQLException("No se pudo recuperar el identificador de la carrera.");
+                }
+                carrera.setId(claves.getInt(1));
+            }
+        }
+    }
+
+    @Override
+    public void actualizar(Carrera carrera) throws SQLException {
+        String sql = "UPDATE carreras SET nombre = ?, duracion_semestres = ? WHERE id = ?";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setString(1, carrera.getNombre());
+            consulta.setInt(2, carrera.getDuracionSemestres());
+            consulta.setInt(3, carrera.getId());
+            if (consulta.executeUpdate() == 0) {
+                throw new SQLException("La carrera ya no existe. Actualiza el listado.");
+            }
+        }
     }
 }

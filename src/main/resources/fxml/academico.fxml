@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+
+<TabPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+         fx:id="pestanas" fx:controller="com.escuela.controller.AcademicoController">
+    <tabs>
+        <Tab text="Carreras" closable="false">
+            <content><fx:include fx:id="carreras" source="carreras.fxml"/></content>
+        </Tab>
+        <Tab text="Materias" closable="false">
+            <content><fx:include fx:id="materias" source="materias.fxml"/></content>
+        </Tab>
+        <Tab text="Plan de estudios" closable="false">
+            <content><fx:include fx:id="plan" source="plan_estudios.fxml"/></content>
+        </Tab>
+    </tabs>
+</TabPane>

@@ -16,6 +16,7 @@ public class PrincipalController {
 
     private Stage ventanaAlumnos;
     private Stage ventanaProfesores;
+    private Stage ventanaAcademico;
 
     @FXML
     private Button botonConexion;
@@ -68,6 +69,30 @@ public class PrincipalController {
             ventanaProfesores.show();
         } catch (IOException e) {
             estadoConexion.setText("No se pudo abrir el módulo de profesores.");
+        }
+    }
+
+    @FXML
+    private void abrirAcademico() {
+        if (ventanaAcademico != null && ventanaAcademico.isShowing()) {
+            ventanaAcademico.toFront();
+            return;
+        }
+
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/academico.fxml"));
+            Scene escena = new Scene(cargador.load(), 1100, 700);
+            escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
+
+            ventanaAcademico = new Stage();
+            ventanaAcademico.initOwner(botonConexion.getScene().getWindow());
+            ventanaAcademico.setTitle("Carreras y materias");
+            ventanaAcademico.setMinWidth(1000);
+            ventanaAcademico.setMinHeight(650);
+            ventanaAcademico.setScene(escena);
+            ventanaAcademico.show();
+        } catch (IOException e) {
+            estadoConexion.setText("No se pudo abrir el módulo de carreras y materias.");
         }
     }
 
