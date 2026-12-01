@@ -23,6 +23,12 @@ INSERT INTO aulas (edificio, numero, capacidad)
 VALUES ('A', '101', 30);
 SET @aula_id = LAST_INSERT_ID();
 
+-- Importes ficticios para probar el módulo de pagos.
+
+INSERT INTO conceptos_pago (descripcion, monto_base)
+VALUES ('Inscripción', 1500.00),
+       ('Colegiatura', 1200.00);
+
 -- Alta del alumno y datos para crear el grupo
 
 INSERT INTO alumnos (nombre, apellidos, fecha_nacimiento, correo, carrera_id)

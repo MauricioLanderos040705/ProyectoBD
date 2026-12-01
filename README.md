@@ -101,3 +101,17 @@ Abre `Calificaciones y asistencias` desde la ventana principal.
 - Selecciona una fila para editar todos sus datos conservando su ID. Usa `Nuevo` para limpiar el formulario o `Actualizar listado` para recargar MySQL.
 
 Cada inscripción tiene una sola calificación por parcial y una sola asistencia por fecha. Los duplicados se rechazan al crear o editar, y el formulario conserva los datos cuando ocurre un error.
+
+## Pagos
+
+Abre `Pagos` desde la ventana principal.
+
+- Busca por ID del pago, nombre o correo del alumno, concepto o fecha. Para fechas usa `AAAA-MM-DD` o una parte, como `2026-12`.
+- Selecciona alumno y concepto. El formulario propone el monto base del concepto y permite ajustarlo al importe recibido.
+- Captura un monto positivo con hasta dos decimales y una fecha. El formulario propone la fecha de hoy.
+- Selecciona una fila para editar alumno, concepto, monto o fecha conservando el ID del pago.
+- Usa `Nuevo` para limpiar el formulario y `Actualizar listado` para recargar MySQL.
+
+Un alumno puede registrar varios pagos del mismo concepto. Los importes se manejan con `BigDecimal` y admiten hasta `99999999.99`, según el esquema SQL.
+
+El script de datos de prueba incluye dos conceptos con importes ficticios. Si ocurre un error de guardado, el formulario conserva los datos para reintentar.

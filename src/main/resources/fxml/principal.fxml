@@ -15,6 +15,7 @@
     <Button fx:id="botonGruposHorarios" text="Grupos y horarios" onAction="#abrirGruposHorarios"/>
     <Button fx:id="botonInscripciones" text="Inscripciones" onAction="#abrirInscripciones"/>
     <Button fx:id="botonEvaluaciones" text="Calificaciones y asistencias" onAction="#abrirEvaluaciones"/>
+    <Button fx:id="botonPagos" text="Pagos" onAction="#abrirPagos"/>
     <Button fx:id="botonConexion" text="Probar conexión con MySQL" onAction="#probarConexion"/>
     <Label fx:id="estadoConexion" text="Conexión pendiente de comprobar." wrapText="true"/>
 </VBox>
