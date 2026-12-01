@@ -90,3 +90,14 @@ Abre `Inscripciones` desde la ventana principal.
 El DAO valida duplicados y cupos dentro de la misma transacción que guarda los datos. Bloquea los grupos por orden de ID y, al editar, excluye la propia inscripción del conteo. Así se puede modificar una inscripción existente aunque su grupo esté lleno.
 
 Si la operación falla, se revierte la transacción y el formulario conserva los datos para corregirlos o reintentar.
+
+## Calificaciones y asistencias
+
+Abre `Calificaciones y asistencias` desde la ventana principal.
+
+- En `Calificaciones`, selecciona una inscripción, indica el parcial y captura una nota de 0 a 10 con hasta dos decimales. El parcial admite enteros de 1 a 255 según el esquema SQL.
+- En `Asistencias`, selecciona una inscripción y una fecha. Marca `Presente` para asistencia o desmárcalo para registrar ausencia. El formulario propone la fecha actual y presente al crear un registro.
+- Busca por ID del registro, inscripción o grupo, nombre o correo del alumno, materia o periodo.
+- Selecciona una fila para editar todos sus datos conservando su ID. Usa `Nuevo` para limpiar el formulario o `Actualizar listado` para recargar MySQL.
+
+Cada inscripción tiene una sola calificación por parcial y una sola asistencia por fecha. Los duplicados se rechazan al crear o editar, y el formulario conserva los datos cuando ocurre un error.

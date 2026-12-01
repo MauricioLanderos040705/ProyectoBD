@@ -35,4 +35,10 @@ public class Inscripcion {
     public LocalDate getFecha() {
         return fecha;
     }
+
+    @Override
+    public String toString() {
+        return "Inscripción " + id + " - " + alumno.getNombre() + " " + alumno.getApellidos()
+                + " / Grupo " + grupo.getId();
+    }
 }

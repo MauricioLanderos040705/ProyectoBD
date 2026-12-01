@@ -1,0 +1,48 @@
+name: Verificar calificaciones y asistencias
+
+on:
+  push:
+    branches:
+      - codex/verificar-evaluaciones
+
+permissions:
+  contents: read
+
+jobs:
+  evaluaciones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Preparar MySQL
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+        run: |
+          docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/esquema.sql
+          docker exec -i "$MYSQL_CONTAINER" mysql -uroot --default-character-set=utf8mb4 < sql/datos_prueba.sql
+          cp src/main/resources/config.example.properties src/main/resources/config.properties
+      - name: Compilar
+        run: mvn --batch-mode --no-transfer-progress clean package org.apache.maven.plugins:maven-dependency-plugin:3.8.1:build-classpath -Dmdep.outputFile=target/classpath.txt
+      - name: Verificar DAO, duplicados y formularios
+        run: |
+          mkdir -p target/verificacion
+          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion .verificacion/VerificarEvaluaciones.java
+          xvfb-run -a java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarEvaluaciones

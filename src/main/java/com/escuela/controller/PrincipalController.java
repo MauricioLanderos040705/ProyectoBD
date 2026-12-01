@@ -19,6 +19,7 @@ public class PrincipalController {
     private Stage ventanaAcademico;
     private Stage ventanaGruposHorarios;
     private Stage ventanaInscripciones;
+    private Stage ventanaEvaluaciones;
 
     @FXML
     private Button botonConexion;
@@ -143,6 +144,30 @@ public class PrincipalController {
             ventanaInscripciones.show();
         } catch (IOException e) {
             estadoConexion.setText("No se pudo abrir el módulo de inscripciones.");
+        }
+    }
+
+    @FXML
+    private void abrirEvaluaciones() {
+        if (ventanaEvaluaciones != null && ventanaEvaluaciones.isShowing()) {
+            ventanaEvaluaciones.toFront();
+            return;
+        }
+
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/evaluaciones.fxml"));
+            Scene escena = new Scene(cargador.load(), 1200, 750);
+            escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
+
+            ventanaEvaluaciones = new Stage();
+            ventanaEvaluaciones.initOwner(botonConexion.getScene().getWindow());
+            ventanaEvaluaciones.setTitle("Calificaciones y asistencias");
+            ventanaEvaluaciones.setMinWidth(1100);
+            ventanaEvaluaciones.setMinHeight(700);
+            ventanaEvaluaciones.setScene(escena);
+            ventanaEvaluaciones.show();
+        } catch (IOException e) {
+            estadoConexion.setText("No se pudo abrir el módulo de calificaciones y asistencias.");
         }
     }
 

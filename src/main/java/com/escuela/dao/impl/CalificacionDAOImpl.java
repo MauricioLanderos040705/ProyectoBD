@@ -1,0 +1,139 @@
+package com.escuela.dao.impl;
+
+import com.escuela.dao.CalificacionDAO;
+import com.escuela.model.Calificacion;
+import com.escuela.util.ConexionBD;
+import java.math.BigDecimal;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
+import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+public class CalificacionDAOImpl implements CalificacionDAO {
+
+    @Override
+    public List<Calificacion> listar() throws SQLException {
+        return buscar("");
+    }
+
+    @Override
+    public List<Calificacion> buscar(String texto) throws SQLException {
+        List<Calificacion> calificaciones = new ArrayList<>();
+        String filtro = texto == null ? "" : texto.trim();
+        String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
+        String sql = """
+                SELECT cal.id AS calificacion_id, cal.parcial, cal.nota,
+                       i.id AS inscripcion_id, i.fecha,
+                       al.id AS alumno_id, al.nombre AS alumno_nombre, al.apellidos AS alumno_apellidos,
+                       al.fecha_nacimiento, al.correo AS alumno_correo,
+                       c.id AS carrera_id, c.nombre AS carrera_nombre, c.duracion_semestres,
+                       g.id AS grupo_id, g.cupo,
+                       m.id AS materia_id, m.nombre AS materia_nombre, m.creditos,
+                       dm.id AS materia_departamento_id, dm.nombre AS materia_departamento_nombre,
+                       p.id AS profesor_id, p.nombre AS profesor_nombre, p.apellidos, p.correo,
+                       dp.id AS profesor_departamento_id, dp.nombre AS profesor_departamento_nombre,
+                       pe.id AS periodo_id, pe.nombre AS periodo_nombre, pe.inicio, pe.fin,
+                       a.id AS aula_id, a.edificio, a.numero, a.capacidad
+                FROM calificaciones cal
+                JOIN inscripciones i ON i.id = cal.inscripcion_id
+                JOIN alumnos al ON al.id = i.alumno_id
+                JOIN carreras c ON c.id = al.carrera_id
+                JOIN grupos g ON g.id = i.grupo_id
+                JOIN materias m ON m.id = g.materia_id
+                JOIN departamentos dm ON dm.id = m.departamento_id
+                JOIN profesores p ON p.id = g.profesor_id
+                JOIN departamentos dp ON dp.id = p.departamento_id
+                JOIN periodos pe ON pe.id = g.periodo_id
+                JOIN aulas a ON a.id = g.aula_id
+                WHERE CAST(cal.id AS CHAR) = ? OR CAST(i.id AS CHAR) = ? OR CAST(g.id AS CHAR) = ?
+                   OR CONCAT(al.nombre, ' ', al.apellidos) LIKE ? ESCAPE '!'
+                   OR al.correo LIKE ? ESCAPE '!'
+                   OR m.nombre LIKE ? ESCAPE '!'
+                   OR pe.nombre LIKE ? ESCAPE '!'
+                ORDER BY cal.id DESC
+                """;
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setString(1, filtro);
+            consulta.setString(2, filtro);
+            consulta.setString(3, filtro);
+            for (int parametro = 4; parametro <= 7; parametro++) {
+                consulta.setString(parametro, patron);
+            }
+            try (ResultSet resultado = consulta.executeQuery()) {
+                while (resultado.next()) {
+                    calificaciones.add(new Calificacion(resultado.getInt("calificacion_id"), InscripcionDAOImpl.leerInscripcion(resultado),
+                            resultado.getInt("parcial"), resultado.getBigDecimal("nota")));
+                }
+            }
+        }
+        return calificaciones;
+    }
+
+    @Override
+    public void guardar(Calificacion calificacion) throws SQLException {
+        validar(calificacion);
+        String sql = "INSERT INTO calificaciones (inscripcion_id, parcial, nota) VALUES (?, ?, ?)";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            prepararDatos(consulta, calificacion);
+            consulta.executeUpdate();
+            try (ResultSet claves = consulta.getGeneratedKeys()) {
+                if (!claves.next()) {
+                    throw new SQLException("No se pudo recuperar el identificador del registro.");
+                }
+                calificacion.setId(claves.getInt(1));
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            if (e.getErrorCode() == 1062) {
+                throw new IllegalArgumentException("Ya existe una calificación para esa inscripción y parcial.", e);
+            }
+            throw e;
+        }
+    }
+
+    @Override
+    public void actualizar(Calificacion calificacion) throws SQLException {
+        validar(calificacion);
+        String sql = "UPDATE calificaciones SET inscripcion_id = ?, parcial = ?, nota = ? WHERE id = ?";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            prepararDatos(consulta, calificacion);
+            consulta.setInt(4, calificacion.getId());
+            if (consulta.executeUpdate() == 0) {
+                throw new IllegalArgumentException("El registro ya no existe. Actualiza el listado.");
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            if (e.getErrorCode() == 1062) {
+                throw new IllegalArgumentException("Ya existe una calificación para esa inscripción y parcial.", e);
+            }
+            throw e;
+        }
+    }
+
+    private void validar(Calificacion calificacion) {
+        if (calificacion.getInscripcion() == null || calificacion.getInscripcion().getId() < 1) {
+            throw new IllegalArgumentException("Selecciona una inscripción.");
+        }
+        if (calificacion.getParcial() < 1 || calificacion.getParcial() > 255) {
+            throw new IllegalArgumentException("El parcial debe estar entre 1 y 255.");
+        }
+        BigDecimal nota = calificacion.getNota();
+        if (nota == null || nota.compareTo(BigDecimal.ZERO) < 0 || nota.compareTo(BigDecimal.TEN) > 0) {
+            throw new IllegalArgumentException("La nota debe estar entre 0 y 10.");
+        }
+        if (nota.stripTrailingZeros().scale() > 2) {
+            throw new IllegalArgumentException("La nota admite hasta dos decimales.");
+        }
+    }
+
+    private void prepararDatos(PreparedStatement consulta, Calificacion calificacion) throws SQLException {
+        consulta.setInt(1, calificacion.getInscripcion().getId());
+        consulta.setInt(2, calificacion.getParcial());
+        consulta.setBigDecimal(3, calificacion.getNota());
+    }
+}
