@@ -11,6 +11,7 @@
     <Label text="Sistema Escolar" styleClass="titulo"/>
     <Button fx:id="botonAlumnos" text="Alumnos" onAction="#abrirAlumnos"/>
     <Button fx:id="botonProfesores" text="Profesores" onAction="#abrirProfesores"/>
+    <Button fx:id="botonAcademico" text="Carreras y materias" onAction="#abrirAcademico"/>
     <Button fx:id="botonConexion" text="Probar conexión con MySQL" onAction="#probarConexion"/>
     <Label fx:id="estadoConexion" text="Conexión pendiente de comprobar." wrapText="true"/>
 </VBox>

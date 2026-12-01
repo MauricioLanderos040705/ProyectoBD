@@ -50,3 +50,17 @@ Abre el módulo con el botón `Profesores` de la ventana principal.
 - Usa `Nuevo` para limpiar el formulario o `Actualizar listado` para recargar los datos.
 
 Los departamentos se consultan desde MySQL. El script de datos de prueba incluye el departamento de Sistemas y un profesor para comenzar.
+
+## Carreras, materias y plan de estudios
+
+Abre `Carreras y materias` desde la ventana principal.
+
+- En `Carreras`, busca por nombre y registra o edita el nombre y la duración en semestres.
+- En `Materias`, busca por nombre o departamento y registra o edita el nombre, los créditos y el departamento.
+- En `Plan de estudios`, busca por carrera o materia y asigna materias a una carrera indicando el semestre.
+- Selecciona una fila para editarla. En el plan también puedes cambiar la carrera o la materia de la asignación.
+- Usa `Nuevo` para limpiar el formulario. `Actualizar listado` recarga los datos de MySQL.
+
+Los catálogos se recargan al cambiar de pestaña. Cada pareja de carrera y materia aparece una sola vez en el plan de estudios.
+
+Los valores numéricos siguen los tipos del esquema SQL. La duración y el semestre admiten enteros de 1 a 255, y los créditos de 0 a 255.

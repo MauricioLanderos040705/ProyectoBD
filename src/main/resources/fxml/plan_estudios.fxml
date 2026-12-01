@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.escuela.controller.PlanEstudiosController" spacing="16" styleClass="modulo">
+    <VBox fx:id="contenido" spacing="16" VBox.vgrow="ALWAYS">
+        <Label text="Plan de estudios" styleClass="titulo"/>
+        <HBox spacing="10">
+            <TextField fx:id="campoBusqueda" promptText="Buscar por carrera o materia" onAction="#buscar" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="botonBuscar" text="Buscar" onAction="#buscar"/>
+            <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#recargar"/>
+        </HBox>
+        <HBox spacing="24" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaPlan" HBox.hgrow="ALWAYS">
+                <placeholder><Label text="No hay registros para mostrar."/></placeholder>
+                <columns>
+                    <TableColumn fx:id="columnaCarrera" text="Carrera" prefWidth="260"/>
+                    <TableColumn fx:id="columnaMateriaId" text="ID materia" prefWidth="70"/>
+                    <TableColumn fx:id="columnaMateria" text="Materia" prefWidth="240"/>
+                    <TableColumn fx:id="columnaSemestre" text="Semestre" prefWidth="80"/>
+                </columns>
+            </TableView>
+            <VBox spacing="8" prefWidth="300" minWidth="300">
+                <Label fx:id="tituloFormulario" text="Nueva asignación" styleClass="subtitulo"/>
+                <Label text="Carrera"/>
+                <ComboBox fx:id="comboCarrera" promptText="Selecciona una carrera" maxWidth="Infinity"/>
+                <Label text="Materia"/>
+                <ComboBox fx:id="comboMateria" promptText="Selecciona una materia" maxWidth="Infinity"/>
+                <Label text="Semestre"/>
+                <TextField fx:id="campoSemestre"/>
+                <HBox spacing="8">
+                    <Button fx:id="botonGuardar" text="Guardar asignación" onAction="#guardar"/>
+                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo"/>
+                </HBox>
+                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="300"/>
+            </VBox>
+        </HBox>
+    </VBox>
+    <Label fx:id="estado" wrapText="true"/>
+</VBox>
