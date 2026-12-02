@@ -13,6 +13,7 @@
             <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#recargar"/>
             <Button fx:id="botonEliminar" text="Eliminar seleccionado" onAction="#eliminar"/>
         </HBox>
+        <Label text="Con alumnos inscritos, conserva la materia y el periodo. Puedes editar profesor, aula y cupo respetando su capacidad." wrapText="true"/>
         <HBox spacing="24" VBox.vgrow="ALWAYS">
             <TableView fx:id="tablaGrupos" HBox.hgrow="ALWAYS">
                 <placeholder><Label text="No hay registros para mostrar."/></placeholder>

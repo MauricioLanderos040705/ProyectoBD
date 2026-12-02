@@ -113,6 +113,11 @@ public class InscripcionDAOImpl implements InscripcionDAO {
                     throw new IllegalArgumentException("La inscripción cambió. Actualiza el listado y vuelve a intentar.");
                 }
 
+                boolean cambioDeAlumnoOGrupo = nueva || validarCambioConHistorial(conexion, inscripcion);
+                if (cambioDeAlumnoOGrupo) {
+                    validarPlanCarrera(conexion, inscripcion.getAlumno().getId(), grupoDestino);
+                }
+
                 int idExcluido = nueva ? 0 : inscripcion.getId();
                 validarDuplicado(conexion, inscripcion, idExcluido);
                 validarCupo(conexion, grupoDestino, cupo, idExcluido);
@@ -149,6 +154,60 @@ public class InscripcionDAOImpl implements InscripcionDAO {
                     e.addSuppressed(errorRollback);
                 }
                 throw e;
+            }
+        }
+    }
+
+    private boolean validarCambioConHistorial(Connection conexion, Inscripcion inscripcion) throws SQLException {
+        // La inscripción ya está bloqueada por esta transacción.
+        String sql = """
+                SELECT alumno_id, grupo_id,
+                       EXISTS(SELECT 1 FROM calificaciones WHERE inscripcion_id = i.id) AS tiene_notas,
+                       EXISTS(SELECT 1 FROM asistencias WHERE inscripcion_id = i.id) AS tiene_asistencias
+                FROM inscripciones i WHERE id = ?
+                """;
+        try (PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, inscripcion.getId());
+            try (ResultSet resultado = consulta.executeQuery()) {
+                if (!resultado.next()) {
+                    throw new IllegalArgumentException("La inscripción ya no existe. Actualiza el listado.");
+                }
+                boolean cambio = resultado.getInt("alumno_id") != inscripcion.getAlumno().getId()
+                        || resultado.getInt("grupo_id") != inscripcion.getGrupo().getId();
+                if (cambio && (resultado.getBoolean("tiene_notas") || resultado.getBoolean("tiene_asistencias"))) {
+                    throw new IllegalArgumentException("La inscripción tiene calificaciones o asistencias. Solo puedes corregir la fecha.");
+                }
+                return cambio;
+            }
+        }
+    }
+
+    private void validarPlanCarrera(Connection conexion, int alumnoId, int grupoId) throws SQLException {
+        int carreraId;
+        // Se consulta la carrera actual, incluso si el formulario conservaba datos anteriores.
+        try (PreparedStatement consulta = conexion.prepareStatement("SELECT carrera_id FROM alumnos WHERE id = ? FOR SHARE")) {
+            consulta.setInt(1, alumnoId);
+            try (ResultSet resultado = consulta.executeQuery()) {
+                if (!resultado.next()) {
+                    throw new IllegalArgumentException("El alumno ya no existe. Actualiza el listado.");
+                }
+                carreraId = resultado.getInt("carrera_id");
+            }
+        }
+        String sql = """
+                SELECT pe.materia_id
+                FROM plan_estudios pe
+                JOIN grupos g ON g.materia_id = pe.materia_id
+                WHERE pe.carrera_id = ? AND g.id = ?
+                FOR SHARE
+                """;
+        try (PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, carreraId);
+            consulta.setInt(2, grupoId);
+            try (ResultSet resultado = consulta.executeQuery()) {
+                if (!resultado.next()) {
+                    throw new IllegalArgumentException("La materia del grupo no pertenece al plan de estudios de la carrera del alumno.");
+                }
             }
         }
     }

@@ -86,7 +86,7 @@ public class GrupoDAOImpl implements GrupoDAO {
             conexion.setAutoCommit(false);
             try {
                 if (!nuevo) {
-                    bloquearGrupo(conexion, grupo.getId());
+                    bloquearGrupo(conexion, grupo);
                 }
                 validarCupo(conexion, grupo, nuevo);
                 String sql = """
@@ -135,14 +135,27 @@ public class GrupoDAOImpl implements GrupoDAO {
         }
     }
 
-    private void bloquearGrupo(Connection conexion, int id) throws SQLException {
-        // Las inscripciones también deberán bloquear este grupo al validar el cupo.
-        String sql = "SELECT id FROM grupos WHERE id = ? FOR UPDATE";
+    private void bloquearGrupo(Connection conexion, Grupo grupo) throws SQLException {
+        boolean cambiaMateriaOPeriodo;
+        String sql = "SELECT materia_id, periodo_id FROM grupos WHERE id = ? FOR UPDATE";
         try (PreparedStatement consulta = conexion.prepareStatement(sql)) {
-            consulta.setInt(1, id);
+            consulta.setInt(1, grupo.getId());
             try (ResultSet resultado = consulta.executeQuery()) {
                 if (!resultado.next()) {
                     throw new SQLException("El grupo ya no existe. Actualiza el listado.");
+                }
+                cambiaMateriaOPeriodo = resultado.getInt("materia_id") != grupo.getMateria().getId()
+                        || resultado.getInt("periodo_id") != grupo.getPeriodo().getId();
+            }
+        }
+        if (cambiaMateriaOPeriodo) {
+            // Se consulta después de bloquear el grupo para respetar las inscripciones concurrentes.
+            try (PreparedStatement consulta = conexion.prepareStatement("SELECT id FROM inscripciones WHERE grupo_id = ? LIMIT 1")) {
+                consulta.setInt(1, grupo.getId());
+                try (ResultSet resultado = consulta.executeQuery()) {
+                    if (resultado.next()) {
+                        throw new IllegalArgumentException("El grupo tiene alumnos inscritos. Conserva su materia y periodo.");
+                    }
                 }
             }
         }

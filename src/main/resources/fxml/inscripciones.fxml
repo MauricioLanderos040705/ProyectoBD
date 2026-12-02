@@ -14,6 +14,7 @@
             <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#recargar"/>
             <Button fx:id="botonEliminar" text="Eliminar seleccionado" onAction="#eliminar"/>
         </HBox>
+        <Label text="La materia debe pertenecer al plan de la carrera. Con notas o asistencias, conserva alumno y grupo; puedes corregir la fecha." wrapText="true"/>
         <HBox spacing="24" VBox.vgrow="ALWAYS">
             <TableView fx:id="tablaInscripciones" HBox.hgrow="ALWAYS">
                 <placeholder><Label text="No hay inscripciones para mostrar."/></placeholder>

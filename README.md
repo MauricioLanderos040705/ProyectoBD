@@ -84,7 +84,7 @@ Abre `Inscripciones` desde la ventana principal.
 
 - Busca por ID de inscripción o grupo, nombre o correo del alumno, materia o periodo.
 - Selecciona alumno, grupo y fecha para dar de alta una inscripción. El formulario propone la fecha de hoy.
-- Selecciona una fila para editar alumno, grupo o fecha. La edición conserva el ID de la inscripción.
+- Selecciona una fila para editarla conservando su ID. Si ya tiene calificaciones o asistencias, puedes corregir la fecha. Los cambios de alumno o grupo se permiten cuando no existe ese historial y la materia pertenece al plan de la carrera.
 - Usa `Nuevo` para limpiar el formulario y `Actualizar listado` para recargar alumnos, grupos e inscripciones.
 
 El DAO valida duplicados y cupos dentro de la misma transacción que guarda los datos. Bloquea los grupos por orden de ID y, al editar, excluye la propia inscripción del conteo. Así se puede modificar una inscripción existente aunque su grupo esté lleno.
@@ -249,3 +249,30 @@ Pulsa `Actualizar` para cargar cambios de materias, grupos, horarios, inscripcio
 En una base existente, completa los planes desde el módulo administrativo de carreras y materias. Las vistas no agregan asignaciones automáticamente. Los datos de prueba nuevos ya asignan Bases de Datos al primer semestre de Sistemas.
 
 La verificación está en `verificacion/VerificarPortalAlumno.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-portal-alumno.yml`.
+
+## Pruebas integrales de administrador y alumno
+
+`verificacion/VerificarIntegracion.java` recorre los flujos con MySQL y las vistas JavaFX en `.github/workflows/verificar-integracion.yml`. Usa una base de pruebas nueva creada con el esquema actual, sin cargar datos de prueba. Crea los catálogos con los DAO y realiza las altas operativas y consultas mediante los controles JavaFX.
+
+La verificación cubre:
+
+- Creación inicial del administrador y altas de alumnos, grupo y cuenta de alumno.
+- Inscripción, duplicados, plan de carrera, rechazo por cupo y dos intentos concurrentes por el último lugar.
+- Cambio de grupo sin historial, corrección de fecha y protección de notas y asistencias al editar una inscripción.
+- Captura de cuatro parciales y asistencia, boleta por alumno y periodo y lista de grupo sin duplicar alumnos.
+- Alta, edición y eliminación de pagos con varios abonos y saldos exactos por concepto.
+- Totales del dashboard y coincidencia de las calificaciones entre boleta administrativa y portal.
+- Cierre de las ventanas al salir, privacidad entre alumnos y restablecimiento de contraseña.
+- Error y recuperación de MySQL, y bajas en el orden permitido por las relaciones hasta dejar los reportes vacíos.
+
+Las pruebas usan JDK 17, MySQL 8.4 y JavaFX en Linux con Xvfb. La prueba automatizada invoca los controles y comprueba los datos guardados. Para la revisión manual en IntelliJ puedes seguir el mismo recorrido con registros ficticios y comparar la boleta, el portal y los saldos después de cada cambio.
+
+### Reglas para conservar el historial
+
+Las nuevas inscripciones y los cambios de alumno o grupo comprueban en MySQL que la materia pertenezca al plan de la carrera actual del alumno. La validación forma parte de la misma transacción que revisa duplicados y cupos.
+
+Una inscripción con calificaciones o asistencias conserva su alumno y grupo. La fecha sigue siendo editable. Así no se transfieren las notas ni la asistencia de una persona o materia al corregir una inscripción.
+
+Un grupo con alumnos inscritos conserva su materia y periodo. Puedes actualizar profesor, aula y cupo con las validaciones existentes.
+
+Los datos anteriores no se reasignan ni se eliminan automáticamente. Las inscripciones anteriores fuera del plan siguen disponibles en los reportes administrativos. Para esta entrega basta actualizar el código; no se requiere otro script SQL.
