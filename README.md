@@ -1,278 +1,239 @@
 # Sistema Escolar
 
-Proyecto final de Base de Datos. Aplicación de escritorio con Java 17, JavaFX, Maven y MySQL por JDBC.
+Proyecto final de Base de Datos. Aplicación de escritorio para administrar alumnos, profesores, carreras, materias, grupos, horarios, inscripciones, calificaciones, asistencias y pagos.
 
-## Preparación
+Está desarrollada con Java 17, JavaFX, Maven y MySQL por JDBC, usando MVC y DAO. La base tiene **16 tablas y 3 vistas SQL**. Hay dos roles: **administrador** y **alumno**.
 
-1. Instala JDK 17 o posterior, Maven y MySQL 8.0.16 o posterior.
-2. Ejecuta `sql/esquema.sql` para crear la base `escuela`.
-3. Para cargar los datos ficticios, ejecuta `sql/datos_prueba.sql` una vez en una base de pruebas.
-4. Copia `src/main/resources/config.example.properties` como `src/main/resources/config.properties`.
-5. Ajusta `db.url`, `db.usuario` y `db.password` con los datos de tu MySQL.
+## 1. Requisitos
 
-`config.properties` está excluido de Git porque contiene las credenciales.
+- [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) con soporte para Java y Maven.
+- JDK 17, que es la versión usada en las verificaciones.
+- [MySQL Server](https://dev.mysql.com/downloads/mysql/) 8.4; elige esa versión en el selector de descarga. El esquema también admite MySQL 8.0.16 o posterior.
+- [MySQL Workbench](https://dev.mysql.com/downloads/workbench/) para conectarte al servidor y ejecutar los scripts.
+- Git para clonar el repositorio desde IntelliJ.
 
-## Ejecución
+Instala el servidor y Workbench. Durante la configuración del servidor, conserva el usuario, la contraseña y el puerto elegidos: los usarás en Workbench y en la app. Mantén MySQL Server encendido mientras usas la aplicación.
 
-Desde la carpeta del proyecto, ejecuta `mvn clean javafx:run`.
+## 2. Abrir el proyecto en IntelliJ
 
-La ventana inicial solicita el usuario y la contraseña. Para compilar el proyecto, ejecuta `mvn clean package`.
+1. En la pantalla inicial de IntelliJ, selecciona **Get from VCS / Clone Repository**.
+2. Usa esta dirección y selecciona una carpeta local:
 
-## Organización
+   ```text
+   https://github.com/MauricioLanderos040705/ProyectoBD.git
+   ```
 
-- `model` contiene las entidades.
-- `dao` y `dao/impl` contienen las interfaces y las implementaciones JDBC.
-- `service` contiene las reglas de negocio.
-- `controller` contiene los controladores de las vistas.
-- `util` contiene `ConexionBD` y las utilidades.
-- `src/main/resources` contiene FXML, CSS y la configuración.
+3. Trabaja en la rama `main`. Si ya tienes el repositorio, actualízalo con **Pull**.
+4. Abre el proyecto como Maven. Si hace falta, usa **File → Open**, selecciona [pom.xml](pom.xml) y elige **Open as Project**.
+5. En **File → Project Structure → Project SDK**, selecciona JDK 17. El selector permite descargarlo si aún no está instalado.
+6. Espera a que Maven termine de sincronizar y descargar las dependencias.
 
-`ConexionBD.getConexion()` devuelve una conexión nueva. Los DAO deberán cerrarla con `try-with-resources`.
+IntelliJ incluye Maven. En **Settings → Build, Execution, Deployment → Build Tools → Maven** puedes usar **Bundled Maven**. En **Maven → Runner → JRE**, selecciona el mismo JDK 17.
 
-## Alumnos
+JavaFX y el conector JDBC ya están definidos en `pom.xml`; Maven descarga esas dependencias. Consulta la [documentación de Maven en IntelliJ](https://www.jetbrains.com/help/idea/maven-support.html) y la [configuración del Runner](https://www.jetbrains.com/help/idea/maven-runner.html) si necesitas ubicar estas opciones.
 
-Abre el módulo con el botón `Alumnos` de la ventana principal.
+## 3. Preparar MySQL y ejecutar los scripts
 
-- Busca por nombre, apellidos o correo. Una búsqueda vacía muestra todos los alumnos.
-- Completa el formulario y selecciona una carrera para guardar un alumno.
-- Selecciona una fila para editar sus datos y pulsa `Guardar cambios`.
-- Usa `Nuevo` para limpiar el formulario o `Actualizar listado` para recargar los datos.
+1. Abre Workbench y conéctate a tu MySQL, normalmente en `localhost`, puerto `3306`.
+2. Abre el archivo SQL con **File → Open SQL Script** o el botón para abrir scripts.
+3. Ejecuta el archivo completo con el botón de ejecución del script, con todo el contenido seleccionado o sin una selección parcial.
+4. Revisa **Action Output** y continúa con el siguiente archivo cuando termine correctamente.
+5. Actualiza el panel **SCHEMAS** para ver la base `escuela`.
 
-Las carreras se consultan desde MySQL. El script de datos de prueba incluye una carrera para comenzar.
+Cada archivo incluye `USE escuela`. Ejecuta también las líneas `DELIMITER` cuando formen parte del script. Workbench distingue entre ejecutar el script y ejecutar únicamente la instrucción donde está el cursor. [Referencia de Workbench](https://dev.mysql.com/doc/workbench/en/wb-sql-editor-toolbar.html).
 
-## Profesores
+Elige el procedimiento que corresponda a tu base.
 
-Abre el módulo con el botón `Profesores` de la ventana principal.
+### A. Instalación nueva
 
-- Busca por nombre, apellidos o correo. Una búsqueda vacía muestra todos los profesores.
-- Completa el formulario y selecciona un departamento para guardar un profesor.
-- Selecciona una fila para editar sus datos y pulsa `Guardar cambios`.
-- Usa `Nuevo` para limpiar el formulario o `Actualizar listado` para recargar los datos.
+| Orden | Archivo | Uso |
+| --- | --- | --- |
+| 1 | [sql/esquema.sql](sql/esquema.sql) | Crea `escuela`, las 16 tablas, los usuarios, las calificaciones de 0 a 100 y las tres vistas. |
+| 2, opcional | [sql/datos_prueba.sql](sql/datos_prueba.sql) | Agrega datos ficticios para comenzar. Ejecútalo una sola vez en una base de pruebas nueva. |
 
-Los departamentos se consultan desde MySQL. El script de datos de prueba incluye el departamento de Sistemas y un profesor para comenzar.
+El esquema actual ya incluye las actualizaciones. Puedes comenzar con una base vacía y capturar los datos desde la app.
 
-## Carreras, materias y plan de estudios
+Los datos de prueba incluyen a Sofía Rivera Luna, al profesor Daniel Torres Vega, una carrera, una materia en su plan, un grupo, una inscripción y dos conceptos de pago. Las cuentas de acceso, horarios, notas, asistencias y pagos recibidos se capturan desde la aplicación.
 
-Abre `Carreras y materias` desde la ventana principal.
+### B. Actualizar una base que ya utilizabas
 
-- En `Carreras`, busca por nombre y registra o edita el nombre y la duración en semestres.
-- En `Materias`, busca por nombre o departamento y registra o edita el nombre, los créditos y el departamento.
-- En `Plan de estudios`, busca por carrera o materia y asigna materias a una carrera indicando el semestre.
-- Selecciona una fila para editarla. En el plan también puedes cambiar la carrera o la materia de la asignación.
-- Usa `Nuevo` para limpiar el formulario. `Actualizar listado` recarga los datos de MySQL.
+Cierra la app y actualiza `main` en IntelliJ. Ejecuta estos archivos completos, en este orden:
 
-Los catálogos se recargan al cambiar de pestaña. Cada pareja de carrera y materia aparece una sola vez en el plan de estudios.
+| Orden | Archivo | Uso |
+| --- | --- | --- |
+| 1 | [sql/actualizacion_usuarios.sql](sql/actualizacion_usuarios.sql) | Agrega la tabla de usuarios conservando los registros escolares. |
+| 2 | [sql/actualizacion_calificaciones.sql](sql/actualizacion_calificaciones.sql) | Adapta las notas anteriores a cuatro parciales de 0 a 100. |
+| 3 | [sql/vistas_alumno.sql](sql/vistas_alumno.sql) | Crea o reemplaza las consultas del portal y de la boleta. |
 
-Los valores numéricos siguen los tipos del esquema SQL. La duración y el semestre admiten enteros de 1 a 255, y los créditos de 0 a 255.
+Estos scripts admiten repetición sobre el esquema del proyecto. La actualización de calificaciones detecta si la escala ya está aplicada y conserva las notas actuales. `datos_prueba.sql` se reserva para cargar ejemplos una sola vez en una base de pruebas.
 
-## Grupos y horarios
+La conversión de notas antiguas multiplica por diez: `8.50 → 85.00` y `10.00 → 100.00`. Conserva IDs e inscripciones. Si encuentra parciales fuera del rango 1 a 4, se detiene para que los revises. Puedes identificarlos con:
 
-Abre `Grupos y horarios` desde la ventana principal.
+```sql
+SELECT id, inscripcion_id, parcial, nota
+FROM calificaciones
+WHERE parcial NOT BETWEEN 1 AND 4;
+```
 
-- En `Grupos`, busca por ID de grupo, materia, profesor, periodo o aula. Selecciona los cuatro catálogos e indica el cupo para dar de alta un grupo.
-- En `Horarios`, busca por ID de grupo o materia. Selecciona el grupo y el día, y escribe las horas en formato `HH:mm` o `HH:mm:ss`.
-- Selecciona una fila para editar todos sus datos. Usa `Nuevo` para limpiar el formulario y `Actualizar listado` para recargar MySQL.
-- Cada grupo admite varios bloques de horario. La hora final debe ser posterior a la inicial dentro del mismo día. Una misma combinación de grupo, día y hora inicial se registra una sola vez.
+Corrige esos registros y vuelve a ejecutar el script. La actualización requiere permisos para crear un procedimiento temporal y modificar la tabla; el script de vistas requiere permisos para crear vistas.
 
-El cupo debe ser un entero de 1 a 65535, respetar la capacidad del aula y alcanzar para los alumnos ya inscritos. El DAO valida estos datos dentro de una transacción.
+## 4. Configurar la conexión
 
-Los catálogos se recargan al cambiar de pestaña. Los datos de prueba incluyen una materia, un profesor, un periodo, un aula y un grupo para comenzar.
+En IntelliJ, dentro de `src/main/resources`:
 
-## Inscripciones
+1. Copia [config.example.properties](src/main/resources/config.example.properties).
+2. Renombra la copia a `config.properties`, en la misma carpeta.
+3. Ajusta los datos de tu servidor y guarda:
 
-Abre `Inscripciones` desde la ventana principal.
+```properties
+db.url=jdbc:mysql://localhost:3306/escuela?connectTimeout=5000&socketTimeout=10000
+db.usuario=root
+db.password=TU_CONTRASEÑA_MYSQL
+```
 
-- Busca por ID de inscripción o grupo, nombre o correo del alumno, materia o periodo.
-- Selecciona alumno, grupo y fecha para dar de alta una inscripción. El formulario propone la fecha de hoy.
-- Selecciona una fila para editarla conservando su ID. Si ya tiene calificaciones o asistencias, puedes corregir la fecha. Los cambios de alumno o grupo se permiten cuando no existe ese historial y la materia pertenece al plan de la carrera.
-- Usa `Nuevo` para limpiar el formulario y `Actualizar listado` para recargar alumnos, grupos e inscripciones.
+Sustituye el usuario y la contraseña por los de tu instalación. Si tu cuenta tiene contraseña vacía, deja `db.password=`. Si usas otro puerto, ajusta la URL.
 
-El DAO valida duplicados y cupos dentro de la misma transacción que guarda los datos. Bloquea los grupos por orden de ID y, al editar, excluye la propia inscripción del conteo. Así se puede modificar una inscripción existente aunque su grupo esté lleno.
+Esta cuenta de MySQL se utiliza para la conexión JDBC. Las cuentas `admin` y de alumnos se crean dentro de la app. `config.properties` está excluido de Git porque contiene las credenciales.
 
-Si la operación falla, se revierte la transacción y el formulario conserva los datos para corregirlos o reintentar.
+## 5. Ejecutar desde IntelliJ
 
-## Calificaciones y asistencias
+1. Abre el panel **Maven**. Puedes mostrarlo desde **View → Tool Windows → Maven**.
+2. Expande **Plugins → javafx**.
+3. Haz doble clic en **javafx:run**.
+4. Espera a que se abra el acceso al Sistema Escolar.
 
-Abre `Calificaciones y asistencias` desde la ventana principal.
+Para compilar el proyecto desde el IDE, utiliza **Lifecycle → package** en el panel Maven.
 
-- En `Calificaciones`, selecciona una inscripción y uno de los cuatro parciales. Captura una nota de 0 a 100 con hasta dos decimales.
-- En `Asistencias`, selecciona una inscripción y una fecha. Marca `Presente` para asistencia o desmárcalo para registrar ausencia. El formulario propone la fecha actual y presente al crear un registro.
-- Busca por ID del registro, inscripción o grupo, nombre o correo del alumno, materia o periodo.
-- Selecciona una fila para editar todos sus datos conservando su ID. Usa `Nuevo` para limpiar el formulario o `Actualizar listado` para recargar MySQL.
+También puedes ejecutarlo desde una terminal con Maven instalado, ubicado en la carpeta que contiene `pom.xml`:
 
-Cada inscripción tiene una sola calificación por parcial y una sola asistencia por fecha. Los duplicados se rechazan al crear o editar, y el formulario conserva los datos cuando ocurre un error.
+```bash
+mvn clean javafx:run
+```
 
-## Pagos
+## 6. Primer acceso y cuentas
 
-Abre `Pagos` desde la ventana principal.
+Cuando no existen usuarios, aparece **Crear administrador**. El usuario será `admin`; escribe y confirma una contraseña de 8 a 128 caracteres. Después inicia sesión con esos datos.
 
-- Busca por ID del pago, nombre o correo del alumno, concepto o fecha. Para fechas usa `AAAA-MM-DD` o una parte, como `2026-12`.
-- Selecciona alumno y concepto. El formulario propone el monto base del concepto y permite ajustarlo al importe recibido.
-- Captura un monto positivo con hasta dos decimales y una fecha. El formulario propone la fecha de hoy.
-- Selecciona una fila para editar alumno, concepto, monto o fecha conservando el ID del pago.
-- Usa `Nuevo` para limpiar el formulario y `Actualizar listado` para recargar MySQL.
+Si ya creaste el administrador, utiliza su contraseña existente. La aplicación guarda las contraseñas mediante hash con sal.
 
-Un alumno puede registrar varios pagos del mismo concepto. Los importes se manejan con `BigDecimal` y admiten hasta `99999999.99`, según el esquema SQL.
+Para crear el acceso de un alumno:
 
-El script de datos de prueba incluye dos conceptos con importes ficticios. Si ocurre un error de guardado, el formulario conserva los datos para reintentar.
+1. Entra como administrador y registra al alumno con su carrera.
+2. Abre **Cuentas de alumnos**.
+3. Selecciona al alumno, escribe y confirma su contraseña y pulsa **Crear cuenta**.
+4. Indícale su ID de alumno y la contraseña asignada. Por ejemplo, el alumno con ID `25` entra con usuario `25`.
 
-## Catálogos
+Cada alumno tiene una sola cuenta. En ese módulo puedes buscarla, restablecer su contraseña o eliminarla con confirmación. Restablecer conserva el alumno vinculado y eliminar la cuenta conserva su registro escolar. La cuenta administrativa queda fuera de estas operaciones.
 
-Abre `Catálogos` desde la ventana principal. Cada pestaña permite listar, buscar, dar de alta y editar registros conservando su ID.
+## 7. Guía del administrador
 
-- `Departamentos` registra nombres de hasta 120 caracteres.
-- `Periodos` registra nombre, inicio y fin. La fecha final debe ser igual o posterior a la inicial. Puedes buscar fechas con `AAAA-MM-DD` o una parte de la fecha.
-- `Aulas` registra edificio, número y capacidad de 1 a 65535. La capacidad debe alcanzar para el cupo de cada grupo asignado. Esta validación se realiza dentro de una transacción.
-- `Conceptos de pago` registra descripción y monto base de 0 a 99999999.99 con hasta dos decimales.
+Este orden permite preparar una escuela desde una base vacía:
 
-Los nombres de departamentos y periodos son únicos. Cada combinación de edificio y número identifica una sola aula.
+| Paso | Módulo | Qué registrar o consultar |
+| --- | --- | --- |
+| 1 | Catálogos | Departamentos, periodos, aulas y conceptos de pago. |
+| 2 | Carreras y materias | Carreras, materias y su asignación al plan de estudios por semestre. |
+| 3 | Profesores y Alumnos | Profesor con departamento y alumno con carrera. |
+| 4 | Grupos y horarios | Materia, profesor, periodo, aula, cupo y bloques de horario. |
+| 5 | Inscripciones | Alumno, grupo y fecha. |
+| 6 | Cuentas de alumnos | Usuario generado con el ID y contraseña de acceso. |
+| 7 | Calificaciones y asistencias | Parciales, notas y presencia o ausencia por fecha. |
+| 8 | Pagos | Alumno, concepto, monto recibido y fecha. |
+| 9 | Reportes y dashboard | Revisar boletas, listas, saldos y totales. |
 
-Selecciona una fila para editarla. Usa `Nuevo` para limpiar el formulario y `Actualizar listado` para recargar MySQL. En profesores, materias, grupos y pagos, usa su actualización de listado para cargar los cambios de estos catálogos.
+### Operaciones de los módulos
 
-El monto base sirve como sugerencia para nuevos pagos. Los importes recibidos de los pagos existentes conservan su valor.
+- **Buscar** filtra los registros; una búsqueda vacía muestra el listado completo.
+- **Nuevo** limpia el formulario para dar de alta otro registro.
+- Selecciona una fila para editarla y pulsa **Guardar cambios**.
+- **Actualizar listado** recarga los datos y catálogos del módulo.
+- **Eliminar seleccionado** pide confirmación y respeta las relaciones entre tablas. El estado explica qué relación impide borrar.
+- **Cerrar sesión** vuelve al acceso y cierra las ventanas secundarias.
 
-## Dashboard
+En el plan de estudios, cada pareja de carrera y materia aparece una sola vez. Un horario usa un día de lunes a domingo y horas `HH:mm` o `HH:mm:ss`; la hora final debe ser posterior a la inicial.
 
-La pantalla principal muestra los totales de alumnos, profesores, grupos, inscripciones y pagos registrados. También muestra el importe recibido acumulado, calculado con los montos guardados en pagos.
+### Inscripciones e historial
 
-Los totales se consultan al abrir la app. Pulsa `Actualizar totales` para refrescarlos después de trabajar en los módulos.
+La materia del grupo debe pertenecer al plan de la carrera del alumno. Se validan cupos y duplicados dentro de una transacción. El cupo también debe respetar la capacidad del aula y la cantidad de inscritos.
 
-Los botones de acceso rápido abren alumnos, profesores, carreras y materias, grupos y horarios, inscripciones, calificaciones y asistencias, pagos, catálogos y reportes.
+Una inscripción con notas o asistencias conserva su alumno y grupo; puedes corregir la fecha. Cuando no tiene ese historial, se permiten cambios de alumno o grupo que cumplan las validaciones.
 
-Las consultas se ejecutan en segundo plano. El estado de actualización informa los errores de conexión y permite reintentar con el mismo botón.
+Un grupo con inscritos conserva su materia y periodo. Puedes editar profesor, aula y cupo con las validaciones existentes. Las eliminaciones conservan las restricciones de las llaves foráneas.
 
-La verificación del dashboard está en `verificacion/VerificarDashboard.java` y se ejecuta con MySQL en GitHub Actions mediante `.github/workflows/verificar-dashboard.yml`.
+### Calificaciones
 
-## Reportes
+Cada inscripción tiene **cuatro parciales**, del 1 al 4, y una nota de **0 a 100** por parcial, con hasta dos decimales.
 
-Abre `Reportes` desde el dashboard. El módulo consulta MySQL y muestra los resultados en tres pestañas.
+| Estado | Regla |
+| --- | --- |
+| Pendiente | Falta capturar al menos un parcial. |
+| Aprobada | Los cuatro parciales tienen al menos 70. |
+| Reprobada | Están los cuatro y alguno tiene menos de 70. |
 
-- `Boleta` requiere alumno y periodo. Muestra una fila por inscripción con grupo, materia, cuatro parciales, promedio de las notas capturadas y estado. Las notas pendientes quedan vacías. La materia se aprueba únicamente cuando sus cuatro parciales tienen al menos 70.
-- `Lista de grupo` muestra únicamente sus alumnos inscritos, ordenados por apellidos y nombre, con ID, correo, carrera y fecha de inscripción. El encabezado identifica materia, periodo, profesor, aula y cantidad de inscritos.
-- `Pagos pendientes` permite consultar todos los alumnos o uno en particular. Cada concepto aplica una sola vez a cada alumno. El saldo es el monto base actual menos la suma de todos sus pagos para ese concepto. Solo aparecen saldos positivos. Un saldo cubierto o un excedente no se traslada a otro concepto.
+El promedio simple usa las notas capturadas y se redondea a dos decimales. Por ejemplo, `100, 100, 100, 60` da promedio `90` y estado **Reprobada**. Una nota vacía está pendiente; una nota de cero cuenta como capturada.
 
-Esta regla de pagos no distingue meses, vencimientos ni periodos. Editar el monto base de un concepto cambia el saldo calculado. Los pagos ya registrados conservan su importe.
+### Pagos y reportes
 
-Pulsa `Actualizar catálogos` para cargar cambios en alumnos, periodos y grupos. Esto reinicia los filtros y limpia los reportes. Después selecciona los filtros y vuelve a generar el reporte para consultar datos recientes. Cambiar un filtro limpia su tabla para evitar mostrar resultados del filtro anterior.
+Un alumno puede tener varios abonos del mismo concepto. El monto base del concepto se propone al registrar un pago y puedes ajustarlo al importe recibido.
 
-Las consultas se ejecutan en segundo plano usando `TareasBD`. Los errores se muestran en el estado y permiten reintentar. Las consultas SQL se encuentran en `ReporteDAOImpl`.
+| Reporte | Filtro y contenido |
+| --- | --- |
+| Boleta | Alumno y periodo; materia, grupo, cuatro parciales, promedio y estado. |
+| Lista de grupo | Grupo; alumnos inscritos, correo, carrera y fecha de inscripción. |
+| Pagos pendientes | Todos los alumnos o uno; monto base, pagado y saldo por concepto. |
 
-La verificación está en `verificacion/VerificarReportes.java` y se ejecuta con MySQL y JavaFX en GitHub Actions mediante `.github/workflows/verificar-reportes.yml`.
+Para los pendientes, **cada concepto aplica una vez a cada alumno**. El saldo es el monto base actual menos la suma de sus pagos del concepto. Se muestran saldos positivos. Cada concepto se calcula por separado. Cambiar el monto base modifica el saldo calculado y conserva los importes de los pagos anteriores. Esta regla no calcula mensualidades ni vencimientos.
 
-## Eliminar registros
+En reportes, pulsa **Actualizar catálogos** para recargar alumnos, periodos y grupos; después elige los filtros y genera el reporte. Cambiar un filtro limpia su tabla. En el dashboard, pulsa **Actualizar totales** después de realizar operaciones.
 
-Los 15 módulos de captura incluyen `Eliminar seleccionado`. Selecciona una fila y confirma la eliminación. El botón permanece deshabilitado cuando no hay una selección y durante las consultas. Cancelar el diálogo conserva el registro.
+## 8. Guía del alumno
 
-La eliminación respeta las relaciones de MySQL. Si el registro está relacionado con otros, la operación se rechaza y el estado explica el motivo. Por ejemplo, un alumno con inscripciones o pagos, un grupo con inscripciones u horarios y una inscripción con calificaciones o asistencias no se pueden eliminar mientras existan esas relaciones.
+1. Entra con tu ID de alumno como usuario y la contraseña asignada por el administrador.
+2. Revisa tu nombre y carrera en la cabecera.
+3. Consulta las seis pestañas:
 
-No se eliminan registros relacionados en cascada. Después de una eliminación permitida, el formulario se limpia y se actualiza el listado conservando la búsqueda. Si ocurre un error, se conservan la selección y los datos del formulario.
+| Pestaña | Contenido |
+| --- | --- |
+| Materias | Materias del plan de tu carrera, con semestre, créditos y departamento. |
+| Profesores | Profesores que imparten grupos de las materias de tu carrera. |
+| Grupos | Grupos de tu carrera, con profesor, periodo, aula y cupo. |
+| Horarios | Días y horas registrados para esos grupos. |
+| Mis materias | Tus inscripciones en materias del plan actual de tu carrera. |
+| Mis calificaciones | Tus cuatro parciales, promedio y estado por materia inscrita. |
 
-En plan de estudios, la asignación se identifica por carrera y materia. Eliminar una asignación conserva la carrera y la materia.
+4. Pulsa **Actualizar** para consultar cambios.
+5. Usa **Cerrar sesión** al terminar.
 
-Los catálogos abiertos en otras ventanas se refrescan con su botón de actualización. Dashboard y reportes consultan los cambios al actualizar o volver a generar sus resultados.
+El portal es de consulta. La carrera se obtiene del registro actual en MySQL y las calificaciones corresponden a la sesión del alumno. Las materias compartidas aparecen en las carreras que las incluyen en su plan. Los grupos y horarios indican los periodos registrados.
 
-Esta entrega no requiere cambios en el esquema SQL. La verificación está en `verificacion/VerificarEliminaciones.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-eliminaciones.yml`.
+Si falta una materia o inscripción, pide al administrador que revise la carrera, el plan de estudios y la inscripción. Las inscripciones anteriores fuera del plan actual se conservan en los reportes administrativos. Para recuperar el acceso, el administrador puede restablecer tu contraseña.
 
-## Usuarios e inicio de sesión
+## 9. Problemas comunes
 
-La base ahora tiene 16 tablas. Si ya usabas la aplicación, ejecuta `sql/actualizacion_usuarios.sql` en tu base `escuela` antes de abrir esta versión. El script agrega la tabla de usuarios y conserva los registros escolares. Para una instalación nueva basta `sql/esquema.sql`, que ya incluye la tabla.
+| Situación | Qué revisar |
+| --- | --- |
+| No aparece el panel Maven | Abre `pom.xml` como proyecto Maven y sincronízalo. |
+| JavaFX no inicia | Usa el objetivo `javafx:run`, confirma JDK 17 en el proyecto y en Maven Runner y revisa la descarga de dependencias. |
+| No conecta con MySQL | Servidor encendido, puerto, base `escuela` y valores de `config.properties`. Comprueba la misma conexión desde Workbench. |
+| La app solicita un script SQL | Sigue el orden de actualización de una base existente. |
+| La conversión rechaza un parcial | Revisa los registros fuera del rango 1 a 4 y corrígelos antes de repetir el script. |
+| El portal muestra materias vacías | Asigna materias a la carrera en **Carreras y materias → Plan de estudios**. |
+| No aparecen materias cargadas | Revisa que el alumno esté inscrito y que la materia pertenezca a su plan actual. |
+| No se puede eliminar un registro | Revisa el mensaje sobre las relaciones que todavía lo utilizan. |
+| Los totales o listados están anteriores a un cambio | Usa el botón de actualización del módulo o vuelve a generar el reporte. |
 
-Cuando no existen usuarios, la pantalla de acceso permite crear el primer administrador. Su usuario es `admin` y tú defines y confirmas la contraseña. Después, la app muestra el inicio de sesión normal. No se incluye una contraseña de administrador predeterminada.
+## 10. Organización y verificaciones
 
-El administrador conserva el dashboard y los módulos actuales. En `Cuentas de alumnos` puede:
+- `model`: entidades y resultados de consultas.
+- `dao` y `dao/impl`: interfaces y consultas JDBC con `PreparedStatement`.
+- `service`: validaciones y autenticación.
+- `controller`: controladores JavaFX.
+- `util`: conexión, sesión, tareas y diálogos.
+- `src/main/resources`: FXML, CSS y configuración.
+- `sql`: esquema, actualizaciones y vistas.
 
-- Seleccionar un alumno registrado y crear su cuenta. El usuario se genera con el ID del alumno, por ejemplo `25`.
-- Buscar cuentas por ID del alumno o nombre.
-- Seleccionar una cuenta para restablecer su contraseña. El alumno vinculado se conserva.
-- Eliminar una cuenta con confirmación. Esto conserva al alumno y sus registros escolares.
+Las vistas son `v_materias_carrera`, `v_grupos_carrera` y `v_boleta_alumno`. Los DAO aplican los filtros de la sesión; la boleta administrativa y el portal comparten el cálculo de calificaciones. Los roles se validan dentro de la app y la conexión JDBC usa la cuenta configurada de MySQL.
 
-Cada alumno tiene una sola cuenta. La cuenta del administrador queda fuera de este listado y no puede eliminarse ni restablecerse desde las operaciones de alumnos. Para eliminar el registro escolar de un alumno, primero deben retirarse su cuenta y sus demás relaciones.
+Las pruebas están en [verificacion](verificacion) y sus ejecuciones en [GitHub Actions](https://github.com/MauricioLanderos040705/ProyectoBD/actions). Cubren dashboard, CRUD, relaciones, usuarios, reportes, calificaciones y portal.
 
-Las contraseñas admiten de 8 a 128 caracteres y se guardan con PBKDF2-HMAC-SHA256, 600000 iteraciones y una sal aleatoria por contraseña. Los listados no incluyen contraseñas ni sus hashes.
-
-El alumno entra con su ID y la contraseña que le asignó el administrador. Su portal muestra información de su carrera y sus propias inscripciones y calificaciones.
-
-Los controladores y DAO administrativos comprueban el rol. `Cerrar sesión` limpia la sesión, cierra las ventanas secundarias y vuelve al acceso. Los resultados de tareas iniciadas en una sesión anterior se descartan al cambiar de sesión.
-
-Los roles se aplican dentro de la aplicación. `config.properties` sigue usando una cuenta de MySQL para la conexión JDBC y debe conservarse en el equipo de administración.
-
-La verificación está en `verificacion/VerificarUsuarios.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-usuarios.yml`.
-
-## Cuatro parciales y escala de 0 a 100
-
-Cada inscripción admite los parciales 1, 2, 3 y 4, con una sola calificación por parcial. Las validaciones se aplican en Java y en MySQL. El formulario usa un selector de parcial.
-
-La boleta determina el estado de cada materia inscrita:
-
-- `Pendiente` mientras falte algún parcial, incluso si una nota capturada es menor de 70.
-- `Aprobada` cuando los cuatro parciales tienen al menos 70.
-- `Reprobada` cuando están los cuatro y alguno es menor de 70.
-
-El promedio simple se calcula con las notas capturadas y se redondea a dos decimales. No cambia la regla de aprobación. Por ejemplo, 100, 100, 100 y 60 da promedio 90 y estado Reprobada. Una nota de cero es una calificación capturada y se distingue de una nota pendiente.
-
-### Actualizar una base existente
-
-Cierra la app y ejecuta `sql/actualizacion_calificaciones.sql` completo en MySQL Workbench antes de usar esta versión. El script requiere permisos para crear procedimientos y modificar la tabla. Para instalaciones nuevas, `sql/esquema.sql` ya incluye la estructura actual.
-
-El script convierte las notas anteriores multiplicando por diez, por ejemplo 8.50 pasa a 85.00 y 10.00 a 100.00. Conserva los IDs, las inscripciones y las demás tablas. Repetirlo después de terminar conserva las notas actuales, incluso una nota nueva de 8.00 sobre 100.
-
-Si encuentra parciales fuera del rango 1 a 4, se detiene antes de modificar los datos. Puedes identificarlos con `SELECT * FROM calificaciones WHERE parcial NOT BETWEEN 1 AND 4;`, revisarlos y corregirlos antes de ejecutar de nuevo el script. No se eliminan ni se reasignan automáticamente.
-
-La conversión usa una columna auxiliar para conservar los originales hasta el cambio final. Si se interrumpe antes de ese cambio, puede ejecutarse de nuevo. Mantén la app cerrada durante la actualización.
-
-La aplicación informa cuando la tabla todavía usa la escala anterior e impide consultar o guardar calificaciones y boletas con escalas mezcladas.
-
-La verificación está en `verificacion/VerificarCalificaciones.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-calificaciones.yml`.
-
-## Vistas SQL y portal del alumno
-
-Con la app cerrada y las actualizaciones de usuarios y calificaciones aplicadas, ejecuta `sql/vistas_alumno.sql` completo en MySQL Workbench. Se puede repetir y conserva los registros escolares. Para una instalación nueva, `sql/esquema.sql` ya crea las tres vistas. La base conserva sus 16 tablas.
-
-- `v_materias_carrera` relaciona materias y semestres con el plan de cada carrera.
-- `v_grupos_carrera` relaciona esos planes con grupos, profesores, periodos y aulas.
-- `v_boleta_alumno` reúne cada inscripción con cuatro parciales, promedio y estado. La boleta administrativa y el portal comparten esta consulta.
-
-Al entrar como alumno se cargan seis pestañas de consulta:
-
-- `Materias` muestra todo su plan, incluyendo materias que todavía no tienen grupos.
-- `Profesores` muestra una sola vez a cada profesor que imparte grupos de las materias de su carrera.
-- `Grupos` y `Horarios` muestran la oferta de su carrera, identificando el periodo. Se incluyen los periodos registrados.
-- `Mis materias` muestra únicamente sus inscripciones en materias del plan actual de su carrera.
-- `Mis calificaciones` muestra esas mismas inscripciones con los cuatro parciales, promedio y estado. Las notas pendientes quedan vacías.
-
-El filtro utiliza la identidad de la sesión y consulta en MySQL la carrera actual del alumno. Una materia compartida aparece en las carreras que la incluyen en su plan. El departamento no determina la carrera. Las inscripciones fuera del plan actual quedan fuera del portal; el administrador conserva su consulta completa en reportes.
-
-El DAO comprueba que la cuenta siga vinculada al alumno y carga los datos con una conexión en una transacción de lectura. Los permisos administrativos permanecen restringidos. Las vistas se usan junto con los filtros del DAO; los roles de la app siguen siendo diferentes de la cuenta JDBC de MySQL.
-
-Pulsa `Actualizar` para cargar cambios de materias, grupos, horarios, inscripciones, carrera o notas. Al actualizar se limpian las tablas y, si ocurre un error, se informa el motivo y se permite reintentar. Cerrar sesión permanece disponible durante la carga.
-
-En una base existente, completa los planes desde el módulo administrativo de carreras y materias. Las vistas no agregan asignaciones automáticamente. Los datos de prueba nuevos ya asignan Bases de Datos al primer semestre de Sistemas.
-
-La verificación está en `verificacion/VerificarPortalAlumno.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-portal-alumno.yml`.
-
-## Pruebas integrales de administrador y alumno
-
-`verificacion/VerificarIntegracion.java` recorre los flujos con MySQL y las vistas JavaFX en `.github/workflows/verificar-integracion.yml`. Usa una base de pruebas nueva creada con el esquema actual, sin cargar datos de prueba. Crea los catálogos con los DAO y realiza las altas operativas y consultas mediante los controles JavaFX.
-
-La verificación cubre:
-
-- Creación inicial del administrador y altas de alumnos, grupo y cuenta de alumno.
-- Inscripción, duplicados, plan de carrera, rechazo por cupo y dos intentos concurrentes por el último lugar.
-- Cambio de grupo sin historial, corrección de fecha y protección de notas y asistencias al editar una inscripción.
-- Captura de cuatro parciales y asistencia, boleta por alumno y periodo y lista de grupo sin duplicar alumnos.
-- Alta, edición y eliminación de pagos con varios abonos y saldos exactos por concepto.
-- Totales del dashboard y coincidencia de las calificaciones entre boleta administrativa y portal.
-- Cierre de las ventanas al salir, privacidad entre alumnos y restablecimiento de contraseña.
-- Error y recuperación de MySQL, y bajas en el orden permitido por las relaciones hasta dejar los reportes vacíos.
-
-Las pruebas usan JDK 17, MySQL 8.4 y JavaFX en Linux con Xvfb. La prueba automatizada invoca los controles y comprueba los datos guardados. Para la revisión manual en IntelliJ puedes seguir el mismo recorrido con registros ficticios y comparar la boleta, el portal y los saldos después de cada cambio.
-
-### Reglas para conservar el historial
-
-Las nuevas inscripciones y los cambios de alumno o grupo comprueban en MySQL que la materia pertenezca al plan de la carrera actual del alumno. La validación forma parte de la misma transacción que revisa duplicados y cupos.
-
-Una inscripción con calificaciones o asistencias conserva su alumno y grupo. La fecha sigue siendo editable. Así no se transfieren las notas ni la asistencia de una persona o materia al corregir una inscripción.
-
-Un grupo con alumnos inscritos conserva su materia y periodo. Puedes actualizar profesor, aula y cupo con las validaciones existentes.
-
-Los datos anteriores no se reasignan ni se eliminan automáticamente. Las inscripciones anteriores fuera del plan siguen disponibles en los reportes administrativos. Para esta entrega basta actualizar el código; no se requiere otro script SQL.
+La [prueba integral](verificacion/VerificarIntegracion.java), definida en [verificar-integracion.yml](.github/workflows/verificar-integracion.yml), usa una base nueva sin datos de ejemplo. Crea catálogos con los DAO y realiza operaciones mediante controles JavaFX, comprobando inscripciones concurrentes, historial, abonos, reportes, roles, portal y bajas por relaciones. Se verifica con JDK 17, MySQL 8.4 y JavaFX en Linux con Xvfb.
