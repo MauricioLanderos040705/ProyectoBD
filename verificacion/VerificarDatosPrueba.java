@@ -134,7 +134,7 @@ public class VerificarDatosPrueba {
             esperarLogin();
             ingresar("admin", CLAVE_ADMIN);
             esperar(() -> enFx(() -> raiz().lookup("#botonAlumnos") != null
-                    && !raiz().lookup("#contenido").isDisabled()));
+                    && !boton("botonCerrarSesion").isDisabled()));
             enFx(() -> {
                 comprobar(raiz().lookup("#botonReportes") != null, "El administrador ve reportes.");
                 boton("botonCerrarSesion").fire();
