@@ -127,11 +127,11 @@ CREATE TABLE IF NOT EXISTS calificaciones (
     id INT AUTO_INCREMENT PRIMARY KEY,
     inscripcion_id INT NOT NULL,
     parcial TINYINT UNSIGNED NOT NULL,
-    nota DECIMAL(4, 2) NOT NULL,
+    nota DECIMAL(5, 2) NOT NULL,
     FOREIGN KEY (inscripcion_id) REFERENCES inscripciones (id),
     UNIQUE (inscripcion_id, parcial),
-    CHECK (parcial > 0),
-    CHECK (nota BETWEEN 0 AND 10)
+    CONSTRAINT chk_calificaciones_parcial CHECK (parcial BETWEEN 1 AND 4),
+    CONSTRAINT chk_calificaciones_nota CHECK (nota BETWEEN 0 AND 100)
 ) ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS asistencias (

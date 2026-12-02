@@ -8,6 +8,7 @@ import com.escuela.dao.impl.CalificacionDAOImpl;
 import com.escuela.dao.impl.InscripcionDAOImpl;
 import com.escuela.model.Calificacion;
 import com.escuela.model.Inscripcion;
+import com.escuela.service.CalificacionesService;
 import com.escuela.util.TareasBD;
 import com.escuela.util.Dialogos;
 import java.math.BigDecimal;
@@ -40,7 +41,7 @@ public class CalificacionesController {
     @FXML private TableColumn<Calificacion, BigDecimal> columnaNota;
     @FXML private TextField campoBusqueda;
     @FXML private ComboBox<Inscripcion> comboInscripcion;
-    @FXML private TextField campoParcial;
+    @FXML private ComboBox<Integer> comboParcial;
     @FXML private TextField campoNota;
     @FXML private Label tituloFormulario;
     @FXML private Label mensajeFormulario;
@@ -53,6 +54,7 @@ public class CalificacionesController {
         Sesion.exigirAdministrador();
         botonEliminar.disableProperty().bind(tablaCalificaciones.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
+        comboParcial.getItems().setAll(1, 2, 3, 4);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaInscripcion.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getInscripcion().getId()));
         columnaAlumno.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getInscripcion().getAlumno().toString()));
@@ -66,7 +68,7 @@ public class CalificacionesController {
                 calificacionId = calificacion.getId();
                 comboInscripcion.setValue(comboInscripcion.getItems().stream()
                         .filter(item -> item.getId() == calificacion.getInscripcion().getId()).findFirst().orElse(null));
-                campoParcial.setText(String.valueOf(calificacion.getParcial()));
+                comboParcial.setValue(calificacion.getParcial());
                 campoNota.setText(calificacion.getNota().toPlainString());
                 tituloFormulario.setText("Editar calificación #" + calificacionId);
                 botonGuardar.setText("Guardar cambios");
@@ -101,7 +103,7 @@ public class CalificacionesController {
         calificacionId = 0;
         tablaCalificaciones.getSelectionModel().clearSelection();
         comboInscripcion.getSelectionModel().clearSelection();
-        campoParcial.clear();
+        comboParcial.getSelectionModel().clearSelection();
         campoNota.clear();
         tituloFormulario.setText("Nueva calificación");
         botonGuardar.setText("Guardar calificación");
@@ -114,30 +116,22 @@ public class CalificacionesController {
             mensajeFormulario.setText("Selecciona una inscripción.");
             return;
         }
-        int parcial;
+        Integer parcial = comboParcial.getValue();
+        if (parcial == null) {
+            mensajeFormulario.setText("Selecciona un parcial del 1 al 4.");
+            return;
+        }
         BigDecimal nota;
-        try {
-            parcial = Integer.parseInt(campoParcial.getText().trim());
-        } catch (NumberFormatException e) {
-            mensajeFormulario.setText("El parcial debe ser un número entero.");
-            return;
-        }
-        if (parcial < 1 || parcial > 255) {
-            mensajeFormulario.setText("El parcial debe estar entre 1 y 255.");
-            return;
-        }
         try {
             nota = new BigDecimal(campoNota.getText().trim().replace(',', '.'));
         } catch (NumberFormatException e) {
             mensajeFormulario.setText("Escribe una nota numérica.");
             return;
         }
-        if (nota.compareTo(BigDecimal.ZERO) < 0 || nota.compareTo(BigDecimal.TEN) > 0) {
-            mensajeFormulario.setText("La nota debe estar entre 0 y 10.");
-            return;
-        }
-        if (nota.stripTrailingZeros().scale() > 2) {
-            mensajeFormulario.setText("La nota admite hasta dos decimales.");
+        try {
+            CalificacionesService.validar(parcial, nota);
+        } catch (IllegalArgumentException error) {
+            mensajeFormulario.setText(error.getMessage());
             return;
         }
 

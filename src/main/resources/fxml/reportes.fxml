@@ -20,17 +20,20 @@
                         <ComboBox fx:id="comboPeriodo" promptText="Selecciona un periodo" prefWidth="170"/>
                         <Button fx:id="botonBoleta" text="Generar boleta" onAction="#generarBoleta"/>
                     </FlowPane>
-                    <Label text="Una fila por parcial. El promedio es simple y usa solo los parciales capturados. Las celdas vacías indican calificaciones pendientes."
+                    <Label text="Cuatro parciales de 0 a 100. Aprobada si los cuatro tienen al menos 70. Pendiente si falta alguno. El promedio usa los parciales capturados; las celdas vacías indican notas pendientes."
                            wrapText="true"/>
                     <Label fx:id="resumenBoleta" wrapText="true"/>
                     <TableView fx:id="tablaBoleta" VBox.vgrow="ALWAYS">
                         <placeholder><Label text="No hay calificaciones o inscripciones para mostrar."/></placeholder>
                         <columns>
                             <TableColumn fx:id="boletaGrupo" text="Grupo" prefWidth="70"/>
-                            <TableColumn fx:id="boletaMateria" text="Materia" prefWidth="400"/>
-                            <TableColumn fx:id="boletaParcial" text="Parcial" prefWidth="100"/>
-                            <TableColumn fx:id="boletaNota" text="Nota" prefWidth="120"/>
-                            <TableColumn fx:id="boletaPromedio" text="Promedio capturado" prefWidth="170"/>
+                            <TableColumn fx:id="boletaMateria" text="Materia" prefWidth="260"/>
+                            <TableColumn fx:id="boletaParcial1" text="Parcial 1" prefWidth="85"/>
+                            <TableColumn fx:id="boletaParcial2" text="Parcial 2" prefWidth="85"/>
+                            <TableColumn fx:id="boletaParcial3" text="Parcial 3" prefWidth="85"/>
+                            <TableColumn fx:id="boletaParcial4" text="Parcial 4" prefWidth="85"/>
+                            <TableColumn fx:id="boletaPromedio" text="Promedio capturado" prefWidth="150"/>
+                            <TableColumn fx:id="boletaEstado" text="Estado" prefWidth="115"/>
                         </columns>
                     </TableView>
                 </VBox>

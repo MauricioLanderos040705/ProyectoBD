@@ -32,9 +32,10 @@
                 <Label text="Inscripción"/>
                 <ComboBox fx:id="comboInscripcion" promptText="Selecciona una inscripción" maxWidth="Infinity"/>
                 <Label text="Parcial"/>
-                <TextField fx:id="campoParcial"/>
-                <Label text="Nota de 0 a 10"/>
-                <TextField fx:id="campoNota" promptText="Ejemplo 8.50"/>
+                <ComboBox fx:id="comboParcial" promptText="Selecciona del 1 al 4" maxWidth="Infinity"/>
+                <Label text="Nota de 0 a 100"/>
+                <TextField fx:id="campoNota" promptText="Ejemplo 85.50"/>
+                <Label text="Para aprobar, los cuatro parciales deben tener al menos 70." wrapText="true"/>
                 <HBox spacing="8">
                     <Button fx:id="botonGuardar" text="Guardar calificación" onAction="#guardar"/>
                     <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo"/>

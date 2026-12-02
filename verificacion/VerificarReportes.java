@@ -32,8 +32,8 @@ public class VerificarReportes {
         }
 
         List<FilaBoleta> sinNotas = dao.obtenerBoleta(1, 1);
-        comprobar(sinNotas.size() == 1 && sinNotas.get(0).getParcial() == null
-                && sinNotas.get(0).getNota() == null && sinNotas.get(0).getPromedio() == null,
+        comprobar(sinNotas.size() == 1 && sinNotas.get(0).getParcial1() == null
+                && sinNotas.get(0).getParcial4() == null && sinNotas.get(0).getPromedio() == null,
                 "Una inscripción sin calificaciones debe aparecer sin inventar ceros.");
         comprobar(dao.obtenerPagosPendientes(1).size() == 2, "Deben incluirse conceptos sin pagos.");
         prepararDatos();
@@ -63,7 +63,7 @@ public class VerificarReportes {
                     """);
             consulta.executeUpdate("""
                     INSERT INTO calificaciones (inscripcion_id, parcial, nota)
-                    VALUES (1, 1, 8.00), (1, 2, 9.01), (2, 1, 7.00), (4, 1, 0.00)
+                    VALUES (1, 1, 80.00), (1, 2, 90.01), (2, 1, 70.00), (4, 1, 0.00)
                     """);
             consulta.executeUpdate("""
                     INSERT INTO conceptos_pago (descripcion, monto_base) VALUES ('Sin costo', 0.00)
@@ -79,20 +79,18 @@ public class VerificarReportes {
 
     private static void verificarConsultas() throws Exception {
         List<FilaBoleta> boleta = dao.obtenerBoleta(1, 1);
-        comprobar(boleta.size() == 3, "Dos parciales y una inscripción sin notas.");
-        comprobar(boleta.get(0).getGrupoId() == 1 && boleta.get(0).getParcial() == 1
-                && boleta.get(1).getParcial() == 2, "Orden de grupo y parcial.");
-        importe(boleta.get(0).getNota(), "8.00");
-        importe(boleta.get(1).getNota(), "9.01");
-        importe(boleta.get(0).getPromedio(), "8.51");
-        importe(boleta.get(1).getPromedio(), "8.51");
-        comprobar(boleta.get(2).getGrupoId() == 2 && boleta.get(2).getPromedio() == null,
-                "Cada inscripción tiene su propio promedio.");
+        comprobar(boleta.size() == 2, "Una fila por inscripción, incluso sin notas.");
+        comprobar(boleta.get(0).getGrupoId() == 1 && boleta.get(1).getGrupoId() == 2, "Orden por grupo.");
+        importe(boleta.get(0).getParcial1(), "80.00");
+        importe(boleta.get(0).getParcial2(), "90.01");
+        importe(boleta.get(0).getPromedio(), "85.01");
+        comprobar(boleta.get(0).getEstado().equals("Pendiente") && boleta.get(1).getPromedio() == null
+                && boleta.get(1).getParcial1() == null, "Cada inscripción conserva sus notas y estado.");
         List<FilaBoleta> otroPeriodo = dao.obtenerBoleta(1, 2);
         comprobar(otroPeriodo.size() == 1 && otroPeriodo.get(0).getGrupoId() == 3, "Filtro de periodo.");
-        importe(otroPeriodo.get(0).getNota(), "0.00");
+        importe(otroPeriodo.get(0).getParcial1(), "0.00");
         importe(otroPeriodo.get(0).getPromedio(), "0.00");
-        importe(dao.obtenerBoleta(2, 1).get(0).getPromedio(), "7.00");
+        importe(dao.obtenerBoleta(2, 1).get(0).getPromedio(), "70.00");
         comprobar(dao.obtenerBoleta(999, 1).isEmpty(), "Alumno sin inscripciones.");
 
         List<AlumnoGrupo> grupo = dao.obtenerListaGrupo(1);
@@ -144,10 +142,10 @@ public class VerificarReportes {
             });
             esperarEstado("Boleta generada.");
             enFx(() -> {
-                comprobar(tabla("tablaBoleta").getItems().size() == 3, "Filas de boleta en pantalla.");
+                comprobar(tabla("tablaBoleta").getItems().size() == 2, "Filas de boleta en pantalla.");
                 TableView<FilaBoleta> tabla = (TableView<FilaBoleta>) vista.lookup("#tablaBoleta");
-                importe((BigDecimal) tabla.getColumns().get(4).getCellData(0), "8.51");
-                comprobar(tabla.getColumns().get(2).getCellData(2) == null, "Una nota pendiente no se muestra como cero.");
+                importe((BigDecimal) tabla.getColumns().get(6).getCellData(0), "85.01");
+                comprobar(tabla.getColumns().get(2).getCellData(1) == null, "Una nota pendiente no se muestra como cero.");
                 seleccionarPeriodo(2);
                 comprobar(tabla.getItems().isEmpty(), "Cambiar periodo limpia el reporte anterior.");
                 boton("botonBoleta").fire();

@@ -95,7 +95,7 @@ Si la operación falla, se revierte la transacción y el formulario conserva los
 
 Abre `Calificaciones y asistencias` desde la ventana principal.
 
-- En `Calificaciones`, selecciona una inscripción, indica el parcial y captura una nota de 0 a 10 con hasta dos decimales. El parcial admite enteros de 1 a 255 según el esquema SQL.
+- En `Calificaciones`, selecciona una inscripción y uno de los cuatro parciales. Captura una nota de 0 a 100 con hasta dos decimales.
 - En `Asistencias`, selecciona una inscripción y una fecha. Marca `Presente` para asistencia o desmárcalo para registrar ausencia. El formulario propone la fecha actual y presente al crear un registro.
 - Busca por ID del registro, inscripción o grupo, nombre o correo del alumno, materia o periodo.
 - Selecciona una fila para editar todos sus datos conservando su ID. Usa `Nuevo` para limpiar el formulario o `Actualizar listado` para recargar MySQL.
@@ -147,7 +147,7 @@ La verificación del dashboard está en `verificacion/VerificarDashboard.java` y
 
 Abre `Reportes` desde el dashboard. El módulo consulta MySQL y muestra los resultados en tres pestañas.
 
-- `Boleta` requiere alumno y periodo. Muestra grupo, materia, parcial, nota y promedio simple de los parciales capturados de cada inscripción. Una materia sin calificaciones aparece con celdas vacías. No se consideran como ceros los parciales pendientes ni se calcula un promedio final oficial.
+- `Boleta` requiere alumno y periodo. Muestra una fila por inscripción con grupo, materia, cuatro parciales, promedio de las notas capturadas y estado. Las notas pendientes quedan vacías. La materia se aprueba únicamente cuando sus cuatro parciales tienen al menos 70.
 - `Lista de grupo` muestra únicamente sus alumnos inscritos, ordenados por apellidos y nombre, con ID, correo, carrera y fecha de inscripción. El encabezado identifica materia, periodo, profesor, aula y cantidad de inscritos.
 - `Pagos pendientes` permite consultar todos los alumnos o uno en particular. Cada concepto aplica una sola vez a cada alumno. El saldo es el monto base actual menos la suma de todos sus pagos para ese concepto. Solo aparecen saldos positivos. Un saldo cubierto o un excedente no se traslada a otro concepto.
 
@@ -197,3 +197,29 @@ Los controladores y DAO administrativos comprueban el rol. `Cerrar sesión` limp
 Los roles se aplican dentro de la aplicación. `config.properties` sigue usando una cuenta de MySQL para la conexión JDBC y debe conservarse en el equipo de administración.
 
 La verificación está en `verificacion/VerificarUsuarios.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-usuarios.yml`.
+
+## Cuatro parciales y escala de 0 a 100
+
+Cada inscripción admite los parciales 1, 2, 3 y 4, con una sola calificación por parcial. Las validaciones se aplican en Java y en MySQL. El formulario usa un selector de parcial.
+
+La boleta determina el estado de cada materia inscrita:
+
+- `Pendiente` mientras falte algún parcial, incluso si una nota capturada es menor de 70.
+- `Aprobada` cuando los cuatro parciales tienen al menos 70.
+- `Reprobada` cuando están los cuatro y alguno es menor de 70.
+
+El promedio simple se calcula con las notas capturadas y se redondea a dos decimales. No cambia la regla de aprobación. Por ejemplo, 100, 100, 100 y 60 da promedio 90 y estado Reprobada. Una nota de cero es una calificación capturada y se distingue de una nota pendiente.
+
+### Actualizar una base existente
+
+Cierra la app y ejecuta `sql/actualizacion_calificaciones.sql` completo en MySQL Workbench antes de usar esta versión. El script requiere permisos para crear procedimientos y modificar la tabla. Para instalaciones nuevas, `sql/esquema.sql` ya incluye la estructura actual.
+
+El script convierte las notas anteriores multiplicando por diez, por ejemplo 8.50 pasa a 85.00 y 10.00 a 100.00. Conserva los IDs, las inscripciones y las demás tablas. Repetirlo después de terminar conserva las notas actuales, incluso una nota nueva de 8.00 sobre 100.
+
+Si encuentra parciales fuera del rango 1 a 4, se detiene antes de modificar los datos. Puedes identificarlos con `SELECT * FROM calificaciones WHERE parcial NOT BETWEEN 1 AND 4;`, revisarlos y corregirlos antes de ejecutar de nuevo el script. No se eliminan ni se reasignan automáticamente.
+
+La conversión usa una columna auxiliar para conservar los originales hasta el cambio final. Si se interrumpe antes de ese cambio, puede ejecutarse de nuevo. Mantén la app cerrada durante la actualización.
+
+La aplicación informa cuando la tabla todavía usa la escala anterior e impide consultar o guardar calificaciones y boletas con escalas mezcladas.
+
+La verificación está en `verificacion/VerificarCalificaciones.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-calificaciones.yml`.

@@ -2,9 +2,9 @@ package com.escuela.dao.impl;
 
 import com.escuela.dao.CalificacionDAO;
 import com.escuela.model.Calificacion;
+import com.escuela.service.CalificacionesService;
 import com.escuela.util.ConexionBD;
 import com.escuela.util.Sesion;
-import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -61,6 +61,7 @@ public class CalificacionDAOImpl implements CalificacionDAO {
                 """;
         try (Connection conexion = ConexionBD.getConexion();
              PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            validarEsquema(conexion);
             consulta.setString(1, filtro);
             consulta.setString(2, filtro);
             consulta.setString(3, filtro);
@@ -84,6 +85,7 @@ public class CalificacionDAOImpl implements CalificacionDAO {
         String sql = "INSERT INTO calificaciones (inscripcion_id, parcial, nota) VALUES (?, ?, ?)";
         try (Connection conexion = ConexionBD.getConexion();
              PreparedStatement consulta = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            validarEsquema(conexion);
             prepararDatos(consulta, calificacion);
             consulta.executeUpdate();
             try (ResultSet claves = consulta.getGeneratedKeys()) {
@@ -107,6 +109,7 @@ public class CalificacionDAOImpl implements CalificacionDAO {
         String sql = "UPDATE calificaciones SET inscripcion_id = ?, parcial = ?, nota = ? WHERE id = ?";
         try (Connection conexion = ConexionBD.getConexion();
              PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            validarEsquema(conexion);
             prepararDatos(consulta, calificacion);
             consulta.setInt(4, calificacion.getId());
             if (consulta.executeUpdate() == 0) {
@@ -124,16 +127,7 @@ public class CalificacionDAOImpl implements CalificacionDAO {
         if (calificacion.getInscripcion() == null || calificacion.getInscripcion().getId() < 1) {
             throw new IllegalArgumentException("Selecciona una inscripción.");
         }
-        if (calificacion.getParcial() < 1 || calificacion.getParcial() > 255) {
-            throw new IllegalArgumentException("El parcial debe estar entre 1 y 255.");
-        }
-        BigDecimal nota = calificacion.getNota();
-        if (nota == null || nota.compareTo(BigDecimal.ZERO) < 0 || nota.compareTo(BigDecimal.TEN) > 0) {
-            throw new IllegalArgumentException("La nota debe estar entre 0 y 10.");
-        }
-        if (nota.stripTrailingZeros().scale() > 2) {
-            throw new IllegalArgumentException("La nota admite hasta dos decimales.");
-        }
+        CalificacionesService.validar(calificacion.getParcial(), calificacion.getNota());
     }
 
     private void prepararDatos(PreparedStatement consulta, Calificacion calificacion) throws SQLException {
@@ -151,9 +145,26 @@ public class CalificacionDAOImpl implements CalificacionDAO {
         String sql = "DELETE FROM calificaciones WHERE id = ?";
         try (Connection conexion = ConexionBD.getConexion();
              PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            validarEsquema(conexion);
             consulta.setInt(1, id);
             if (consulta.executeUpdate() == 0) {
                 throw new IllegalArgumentException("El registro ya no existe. Actualiza el listado.");
+            }
+        }
+    }
+
+    // Evita mezclar notas antiguas de 0 a 10 con la escala actual.
+    static void validarEsquema(Connection conexion) throws SQLException {
+        String sql = """
+                SELECT NUMERIC_PRECISION, NUMERIC_SCALE
+                FROM information_schema.COLUMNS
+                WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'calificaciones' AND COLUMN_NAME = 'nota'
+                """;
+        try (PreparedStatement consulta = conexion.prepareStatement(sql);
+             ResultSet resultado = consulta.executeQuery()) {
+            if (!resultado.next() || resultado.getInt("NUMERIC_PRECISION") != 5
+                    || resultado.getInt("NUMERIC_SCALE") != 2) {
+                throw new IllegalArgumentException("Ejecuta sql/actualizacion_calificaciones.sql antes de usar calificaciones o boletas.");
             }
         }
     }
