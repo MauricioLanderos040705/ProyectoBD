@@ -10,6 +10,7 @@ import com.escuela.model.Alumno;
 import com.escuela.model.ConceptoPago;
 import com.escuela.model.Pago;
 import com.escuela.util.TareasBD;
+import com.escuela.util.Dialogos;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
@@ -51,12 +52,14 @@ public class PagosController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     private record Catalogos(List<Alumno> alumnos, List<ConceptoPago> conceptos) {
     }
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaPagos.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaAlumno.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getAlumno().toString()));
@@ -174,5 +177,21 @@ public class PagosController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando pago...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Pago seleccionado = tablaPagos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Pago #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            pagoDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

@@ -13,4 +13,6 @@ public interface DepartamentoDAO {
     void guardar(Departamento departamento) throws SQLException;
 
     void actualizar(Departamento departamento) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

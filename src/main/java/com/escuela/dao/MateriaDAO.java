@@ -13,4 +13,6 @@ public interface MateriaDAO {
     void guardar(Materia materia) throws SQLException;
 
     void actualizar(Materia materia) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

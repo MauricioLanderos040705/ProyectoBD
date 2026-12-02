@@ -34,9 +34,11 @@ public class AulasController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaAulas.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaEdificio.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getEdificio()));
@@ -117,5 +119,21 @@ public class AulasController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando registro...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Aula seleccionado = tablaAulas.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Aula #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            aulaDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

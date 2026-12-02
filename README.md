@@ -158,3 +158,17 @@ Pulsa `Actualizar catálogos` para cargar cambios en alumnos, periodos y grupos.
 Las consultas se ejecutan en segundo plano usando `TareasBD`. Los errores se muestran en el estado y permiten reintentar. Las consultas SQL se encuentran en `ReporteDAOImpl`.
 
 La verificación está en `verificacion/VerificarReportes.java` y se ejecuta con MySQL y JavaFX en GitHub Actions mediante `.github/workflows/verificar-reportes.yml`.
+
+## Eliminar registros
+
+Los 15 módulos de captura incluyen `Eliminar seleccionado`. Selecciona una fila y confirma la eliminación. El botón permanece deshabilitado cuando no hay una selección y durante las consultas. Cancelar el diálogo conserva el registro.
+
+La eliminación respeta las relaciones de MySQL. Si el registro está relacionado con otros, la operación se rechaza y el estado explica el motivo. Por ejemplo, un alumno con inscripciones o pagos, un grupo con inscripciones u horarios y una inscripción con calificaciones o asistencias no se pueden eliminar mientras existan esas relaciones.
+
+No se eliminan registros relacionados en cascada. Después de una eliminación permitida, el formulario se limpia y se actualiza el listado conservando la búsqueda. Si ocurre un error, se conservan la selección y los datos del formulario.
+
+En plan de estudios, la asignación se identifica por carrera y materia. Eliminar una asignación conserva la carrera y la materia.
+
+Los catálogos abiertos en otras ventanas se refrescan con su botón de actualización. Dashboard y reportes consultan los cambios al actualizar o volver a generar sus resultados.
+
+Esta entrega no requiere cambios en el esquema SQL. La verificación está en `verificacion/VerificarEliminaciones.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-eliminaciones.yml`.

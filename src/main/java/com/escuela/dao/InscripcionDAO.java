@@ -13,4 +13,6 @@ public interface InscripcionDAO {
     void guardar(Inscripcion inscripcion) throws SQLException;
 
     void actualizar(Inscripcion inscripcion) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

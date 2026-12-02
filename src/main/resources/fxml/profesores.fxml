@@ -13,6 +13,7 @@
                        onAction="#buscar" HBox.hgrow="ALWAYS"/>
             <Button fx:id="botonBuscar" text="Buscar" onAction="#buscar"/>
             <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#cargarDatos"/>
+            <Button fx:id="botonEliminar" text="Eliminar seleccionado" onAction="#eliminar"/>
         </HBox>
         <HBox spacing="24" VBox.vgrow="ALWAYS">
             <TableView fx:id="tablaProfesores" HBox.hgrow="ALWAYS">

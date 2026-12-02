@@ -13,4 +13,6 @@ public interface PeriodoDAO {
     void guardar(Periodo periodo) throws SQLException;
 
     void actualizar(Periodo periodo) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

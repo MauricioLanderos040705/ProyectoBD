@@ -43,9 +43,11 @@ public class PlanEstudiosController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaPlan.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaCarrera.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getCarrera().getNombre()));
         columnaMateriaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getMateria().getId()));
@@ -140,5 +142,21 @@ public class PlanEstudiosController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando asignación...");
+    }
+
+    @FXML
+    private void eliminar() {
+        PlanEstudios seleccionado = tablaPlan.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Asignación de " + seleccionado.getMateria().getNombre() + " a " + seleccionado.getCarrera().getNombre())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            planDAO.eliminar(seleccionado.getCarrera().getId(), seleccionado.getMateria().getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

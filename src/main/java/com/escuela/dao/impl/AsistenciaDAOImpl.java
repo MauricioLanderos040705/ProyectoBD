@@ -130,4 +130,19 @@ public class AsistenciaDAOImpl implements AsistenciaDAO {
         consulta.setDate(2, Date.valueOf(asistencia.getFecha()));
         consulta.setBoolean(3, asistencia.isPresente());
     }
+
+    @Override
+    public void eliminar(int id) throws SQLException {
+        if (id < 1) {
+            throw new IllegalArgumentException("Selecciona un registro válido.");
+        }
+        String sql = "DELETE FROM asistencias WHERE id = ?";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, id);
+            if (consulta.executeUpdate() == 0) {
+                throw new IllegalArgumentException("El registro ya no existe. Actualiza el listado.");
+            }
+        }
+    }
 }

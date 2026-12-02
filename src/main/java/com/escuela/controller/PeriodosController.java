@@ -4,6 +4,7 @@ import com.escuela.dao.PeriodoDAO;
 import com.escuela.dao.impl.PeriodoDAOImpl;
 import com.escuela.model.Periodo;
 import com.escuela.util.TareasBD;
+import com.escuela.util.Dialogos;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -37,9 +38,11 @@ public class PeriodosController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaPeriodos.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaNombre.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getNombre()));
@@ -130,5 +133,21 @@ public class PeriodosController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando periodo...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Periodo seleccionado = tablaPeriodos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Periodo #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            periodoDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

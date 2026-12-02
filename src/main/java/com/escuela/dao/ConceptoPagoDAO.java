@@ -13,4 +13,6 @@ public interface ConceptoPagoDAO {
     void guardar(ConceptoPago conceptoPago) throws SQLException;
 
     void actualizar(ConceptoPago conceptoPago) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

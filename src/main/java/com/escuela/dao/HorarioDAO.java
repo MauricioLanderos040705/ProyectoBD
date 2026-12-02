@@ -13,4 +13,6 @@ public interface HorarioDAO {
     void guardar(Horario horario) throws SQLException;
 
     void actualizar(Horario horario) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

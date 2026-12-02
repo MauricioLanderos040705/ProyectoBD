@@ -13,4 +13,6 @@ public interface PlanEstudiosDAO {
     void guardar(PlanEstudios plan) throws SQLException;
 
     void actualizar(PlanEstudios anterior, PlanEstudios actual) throws SQLException;
+
+    void eliminar(int carreraId, int materiaId) throws SQLException;
 }

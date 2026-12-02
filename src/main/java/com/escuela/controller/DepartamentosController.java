@@ -30,9 +30,11 @@ public class DepartamentosController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaDepartamentos.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaNombre.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getNombre()));
@@ -95,5 +97,21 @@ public class DepartamentosController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando registro...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Departamento seleccionado = tablaDepartamentos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Departamento #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            departamentoDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

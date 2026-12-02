@@ -4,15 +4,14 @@ import com.escuela.dao.AlumnoDAO;
 import com.escuela.dao.CarreraDAO;
 import com.escuela.dao.impl.AlumnoDAOImpl;
 import com.escuela.dao.impl.CarreraDAOImpl;
+import com.escuela.util.TareasBD;
 import com.escuela.model.Alumno;
 import com.escuela.model.Carrera;
+import com.escuela.util.Dialogos;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
-import java.util.concurrent.Callable;
-import java.util.function.Consumer;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
-import javafx.concurrent.Task;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -27,6 +26,8 @@ public class AlumnosController {
 
     private final AlumnoDAO alumnoDAO = new AlumnoDAOImpl();
     private final CarreraDAO carreraDAO = new CarreraDAOImpl();
+    private TareasBD tareas;
+
     private int alumnoId;
 
     @FXML private VBox contenido;
@@ -47,9 +48,12 @@ public class AlumnosController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaAlumnos.getSelectionModel().selectedItemProperty().isNull());
+        tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaNombre.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getNombre()));
         columnaApellidos.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getApellidos()));
@@ -67,7 +71,7 @@ public class AlumnosController {
 
     @FXML
     private void cargarDatos() {
-        ejecutar(() -> carreraDAO.listar(), carreras -> {
+        tareas.ejecutar(() -> carreraDAO.listar(), carreras -> {
             nuevo();
             comboCarrera.getItems().setAll(carreras);
             buscar();
@@ -77,7 +81,7 @@ public class AlumnosController {
     @FXML
     private void buscar() {
         String filtro = campoBusqueda.getText().trim();
-        ejecutar(() -> alumnoDAO.buscar(filtro), alumnos -> {
+        tareas.ejecutar(() -> alumnoDAO.buscar(filtro), alumnos -> {
             tablaAlumnos.getItems().setAll(alumnos);
             estado.setText(alumnos.size() + " alumno(s) encontrados.");
             if (comboCarrera.getItems().isEmpty()) {
@@ -149,7 +153,7 @@ public class AlumnosController {
         }
 
         Alumno alumno = new Alumno(alumnoId, nombre, apellidos, fecha, correo, comboCarrera.getValue());
-        ejecutar(() -> {
+        tareas.ejecutar(() -> {
             if (alumno.getId() == 0) {
                 alumnoDAO.guardar(alumno);
             } else {
@@ -164,26 +168,20 @@ public class AlumnosController {
         }, "Guardando alumno...");
     }
 
-    // Centraliza las tareas JDBC y actualiza los controles en el hilo de JavaFX.
-    private <T> void ejecutar(Callable<T> operacion, Consumer<T> alTerminar, String mensaje) {
-        contenido.setDisable(true);
-        estado.setText(mensaje);
-        Task<T> tarea = new Task<>() {
-            @Override
-            protected T call() throws Exception {
-                return operacion.call();
-            }
-        };
-        tarea.setOnSucceeded(evento -> {
-            contenido.setDisable(false);
-            alTerminar.accept(tarea.getValue());
-        });
-        tarea.setOnFailed(evento -> {
-            contenido.setDisable(false);
-            estado.setText("No se pudo completar la operación. Revisa MySQL y vuelve a intentar.");
-        });
-        Thread hilo = new Thread(tarea);
-        hilo.setDaemon(true);
-        hilo.start();
+
+    @FXML
+    private void eliminar() {
+        Alumno seleccionado = tablaAlumnos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Alumno #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            alumnoDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

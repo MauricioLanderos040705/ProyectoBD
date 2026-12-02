@@ -13,4 +13,6 @@ public interface AulaDAO {
     void guardar(Aula aula) throws SQLException;
 
     void actualizar(Aula aula) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

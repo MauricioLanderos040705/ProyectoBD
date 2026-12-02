@@ -7,6 +7,7 @@ import com.escuela.dao.impl.HorarioDAOImpl;
 import com.escuela.model.Grupo;
 import com.escuela.model.Horario;
 import com.escuela.util.TareasBD;
+import com.escuela.util.Dialogos;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -45,9 +46,11 @@ public class HorariosController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaHorarios.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         comboDia.getItems().setAll("Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo");
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
@@ -146,5 +149,21 @@ public class HorariosController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando horario...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Horario seleccionado = tablaHorarios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Horario #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            horarioDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

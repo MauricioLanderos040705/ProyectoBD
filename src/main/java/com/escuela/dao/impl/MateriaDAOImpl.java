@@ -8,6 +8,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
@@ -80,5 +81,25 @@ public class MateriaDAOImpl implements MateriaDAO {
         consulta.setString(1, materia.getNombre());
         consulta.setInt(2, materia.getCreditos());
         consulta.setInt(3, materia.getDepartamento().getId());
+    }
+
+    @Override
+    public void eliminar(int id) throws SQLException {
+        if (id < 1) {
+            throw new IllegalArgumentException("Selecciona un registro válido.");
+        }
+        String sql = "DELETE FROM materias WHERE id = ?";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, id);
+            if (consulta.executeUpdate() == 0) {
+                throw new IllegalArgumentException("El registro ya no existe. Actualiza el listado.");
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            if (e.getErrorCode() == 1451) {
+                throw new IllegalArgumentException("No se puede eliminar la materia porque tiene grupos o asignaciones en planes de estudio.", e);
+            }
+            throw e;
+        }
     }
 }

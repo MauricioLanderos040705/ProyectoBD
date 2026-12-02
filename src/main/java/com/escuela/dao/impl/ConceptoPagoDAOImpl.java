@@ -8,6 +8,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
@@ -93,5 +94,25 @@ public class ConceptoPagoDAOImpl implements ConceptoPagoDAO {
     private void prepararDatos(PreparedStatement consulta, ConceptoPago conceptoPago) throws SQLException {
         consulta.setString(1, conceptoPago.getDescripcion());
         consulta.setBigDecimal(2, conceptoPago.getMontoBase());
+    }
+
+    @Override
+    public void eliminar(int id) throws SQLException {
+        if (id < 1) {
+            throw new IllegalArgumentException("Selecciona un registro válido.");
+        }
+        String sql = "DELETE FROM conceptos_pago WHERE id = ?";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, id);
+            if (consulta.executeUpdate() == 0) {
+                throw new IllegalArgumentException("El registro ya no existe. Actualiza el listado.");
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            if (e.getErrorCode() == 1451) {
+                throw new IllegalArgumentException("No se puede eliminar el concepto de pago porque tiene pagos relacionados.", e);
+            }
+            throw e;
+        }
     }
 }

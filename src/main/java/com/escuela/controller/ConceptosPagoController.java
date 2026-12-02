@@ -4,6 +4,7 @@ import com.escuela.dao.ConceptoPagoDAO;
 import com.escuela.dao.impl.ConceptoPagoDAOImpl;
 import com.escuela.model.ConceptoPago;
 import com.escuela.util.TareasBD;
+import com.escuela.util.Dialogos;
 import java.math.BigDecimal;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -33,9 +34,11 @@ public class ConceptosPagoController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaConceptos.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaDescripcion.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getDescripcion()));
@@ -116,5 +119,21 @@ public class ConceptosPagoController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando registro...");
+    }
+
+    @FXML
+    private void eliminar() {
+        ConceptoPago seleccionado = tablaConceptos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Concepto de pago #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            conceptoPagoDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

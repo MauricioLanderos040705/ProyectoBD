@@ -137,4 +137,24 @@ public class AulaDAOImpl implements AulaDAO {
         consulta.setString(2, aula.getNumero());
         consulta.setInt(3, aula.getCapacidad());
     }
+
+    @Override
+    public void eliminar(int id) throws SQLException {
+        if (id < 1) {
+            throw new IllegalArgumentException("Selecciona un registro válido.");
+        }
+        String sql = "DELETE FROM aulas WHERE id = ?";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, id);
+            if (consulta.executeUpdate() == 0) {
+                throw new IllegalArgumentException("El registro ya no existe. Actualiza el listado.");
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            if (e.getErrorCode() == 1451) {
+                throw new IllegalArgumentException("No se puede eliminar el aula porque tiene grupos relacionados.", e);
+            }
+            throw e;
+        }
+    }
 }

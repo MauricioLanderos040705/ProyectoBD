@@ -13,4 +13,6 @@ public interface AsistenciaDAO {
     void guardar(Asistencia asistencia) throws SQLException;
 
     void actualizar(Asistencia asistencia) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

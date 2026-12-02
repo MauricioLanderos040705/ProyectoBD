@@ -13,4 +13,6 @@ public interface PagoDAO {
     void guardar(Pago pago) throws SQLException;
 
     void actualizar(Pago pago) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

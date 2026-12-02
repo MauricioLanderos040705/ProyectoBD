@@ -87,4 +87,20 @@ public class PlanEstudiosDAOImpl implements PlanEstudiosDAO {
         consulta.setInt(2, plan.getMateria().getId());
         consulta.setInt(3, plan.getSemestre());
     }
+
+    @Override
+    public void eliminar(int carreraId, int materiaId) throws SQLException {
+        if (carreraId < 1 || materiaId < 1) {
+            throw new IllegalArgumentException("Selecciona una asignación del plan de estudios.");
+        }
+        String sql = "DELETE FROM plan_estudios WHERE carrera_id = ? AND materia_id = ?";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, carreraId);
+            consulta.setInt(2, materiaId);
+            if (consulta.executeUpdate() == 0) {
+                throw new IllegalArgumentException("El registro ya no existe. Actualiza el listado.");
+            }
+        }
+    }
 }

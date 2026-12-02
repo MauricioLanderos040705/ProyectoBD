@@ -7,6 +7,7 @@ import com.escuela.dao.impl.InscripcionDAOImpl;
 import com.escuela.model.Calificacion;
 import com.escuela.model.Inscripcion;
 import com.escuela.util.TareasBD;
+import com.escuela.util.Dialogos;
 import java.math.BigDecimal;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -43,9 +44,11 @@ public class CalificacionesController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaCalificaciones.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaInscripcion.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getInscripcion().getId()));
@@ -149,5 +152,21 @@ public class CalificacionesController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando calificación...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Calificacion seleccionado = tablaCalificaciones.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Calificación #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            calificacionDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

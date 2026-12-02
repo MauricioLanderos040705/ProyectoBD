@@ -13,4 +13,6 @@ public interface GrupoDAO {
     void guardar(Grupo grupo) throws SQLException;
 
     void actualizar(Grupo grupo) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

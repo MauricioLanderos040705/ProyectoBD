@@ -10,6 +10,7 @@ import com.escuela.model.Alumno;
 import com.escuela.model.Grupo;
 import com.escuela.model.Inscripcion;
 import com.escuela.util.TareasBD;
+import com.escuela.util.Dialogos;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import java.util.List;
@@ -49,12 +50,14 @@ public class InscripcionesController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     private record Catalogos(List<Alumno> alumnos, List<Grupo> grupos) {
     }
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaInscripciones.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaAlumno.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getAlumno().toString()));
@@ -150,5 +153,21 @@ public class InscripcionesController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando inscripción...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Inscripcion seleccionado = tablaInscripciones.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Inscripción #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            inscripcionDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

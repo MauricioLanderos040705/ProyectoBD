@@ -9,6 +9,7 @@ import java.sql.Date;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.SQLIntegrityConstraintViolationException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
@@ -95,5 +96,25 @@ public class AlumnoDAOImpl implements AlumnoDAO {
         consulta.setDate(3, Date.valueOf(alumno.getFechaNacimiento()));
         consulta.setString(4, alumno.getCorreo());
         consulta.setInt(5, alumno.getCarrera().getId());
+    }
+
+    @Override
+    public void eliminar(int id) throws SQLException {
+        if (id < 1) {
+            throw new IllegalArgumentException("Selecciona un registro válido.");
+        }
+        String sql = "DELETE FROM alumnos WHERE id = ?";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, id);
+            if (consulta.executeUpdate() == 0) {
+                throw new IllegalArgumentException("El registro ya no existe. Actualiza el listado.");
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            if (e.getErrorCode() == 1451) {
+                throw new IllegalArgumentException("No se puede eliminar el alumno porque tiene inscripciones o pagos relacionados.", e);
+            }
+            throw e;
+        }
     }
 }

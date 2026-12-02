@@ -13,4 +13,6 @@ public interface CalificacionDAO {
     void guardar(Calificacion calificacion) throws SQLException;
 
     void actualizar(Calificacion calificacion) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

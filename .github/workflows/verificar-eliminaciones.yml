@@ -1,0 +1,72 @@
+name: Verificar eliminaciones
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - src/main/java/**
+      - src/main/resources/**
+      - pom.xml
+      - sql/**
+      - verificacion/VerificarEliminaciones.java
+      - .github/workflows/verificar-eliminaciones.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  eliminaciones:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 --silent"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Crear la base vacía
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+        run: |
+          docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/esquema.sql
+          cp src/main/resources/config.example.properties src/main/resources/config.properties
+      - name: Compilar el proyecto y la verificación
+        run: |
+          mvn --batch-mode --no-transfer-progress clean package
+          python3 - <<'PY'
+          from pathlib import Path
+
+          repositorio = Path.home() / ".m2" / "repository"
+          familias = ("org/openjfx", "com/mysql", "com/google/protobuf")
+          bibliotecas = []
+          for familia in familias:
+              for archivo in (repositorio / familia).rglob("*.jar"):
+                  bibliotecas.append(str(archivo))
+          Path("target/classpath.txt").write_text(":".join(sorted(bibliotecas)), encoding="utf-8")
+          PY
+          mkdir -p target/verificacion
+          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion verificacion/VerificarEliminaciones.java
+      - name: Verificar eliminaciones en una base vacía
+        run: java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarEliminaciones vacia
+      - name: Cargar datos de prueba
+        env:
+          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
+        run: docker exec -i "$MYSQL_CONTAINER" mysql -uroot --default-character-set=utf8mb4 < sql/datos_prueba.sql
+      - name: Verificar eliminaciones y relaciones en los 15 módulos
+        run: xvfb-run -a java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarEliminaciones

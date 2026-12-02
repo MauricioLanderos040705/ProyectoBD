@@ -32,9 +32,11 @@ public class CarrerasController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaCarreras.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaNombre.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getNombre()));
@@ -111,5 +113,21 @@ public class CarrerasController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando carrera...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Carrera seleccionado = tablaCarreras.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Carrera #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            carreraDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

@@ -109,4 +109,24 @@ public class PeriodoDAOImpl implements PeriodoDAO {
         consulta.setDate(2, Date.valueOf(periodo.getInicio()));
         consulta.setDate(3, Date.valueOf(periodo.getFin()));
     }
+
+    @Override
+    public void eliminar(int id) throws SQLException {
+        if (id < 1) {
+            throw new IllegalArgumentException("Selecciona un registro válido.");
+        }
+        String sql = "DELETE FROM periodos WHERE id = ?";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, id);
+            if (consulta.executeUpdate() == 0) {
+                throw new IllegalArgumentException("El registro ya no existe. Actualiza el listado.");
+            }
+        } catch (SQLIntegrityConstraintViolationException e) {
+            if (e.getErrorCode() == 1451) {
+                throw new IllegalArgumentException("No se puede eliminar el periodo porque tiene grupos relacionados.", e);
+            }
+            throw e;
+        }
+    }
 }

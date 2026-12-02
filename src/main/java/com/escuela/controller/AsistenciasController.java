@@ -7,6 +7,7 @@ import com.escuela.dao.impl.InscripcionDAOImpl;
 import com.escuela.model.Asistencia;
 import com.escuela.model.Inscripcion;
 import com.escuela.util.TareasBD;
+import com.escuela.util.Dialogos;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -46,9 +47,11 @@ public class AsistenciasController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaAsistencias.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaInscripcion.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getInscripcion().getId()));
@@ -142,5 +145,21 @@ public class AsistenciasController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando asistencia...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Asistencia seleccionado = tablaAsistencias.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Asistencia #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            asistenciaDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

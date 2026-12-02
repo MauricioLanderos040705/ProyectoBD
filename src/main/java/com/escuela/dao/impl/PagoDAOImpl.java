@@ -123,4 +123,19 @@ public class PagoDAOImpl implements PagoDAO {
         consulta.setBigDecimal(3, pago.getMonto());
         consulta.setDate(4, Date.valueOf(pago.getFecha()));
     }
+
+    @Override
+    public void eliminar(int id) throws SQLException {
+        if (id < 1) {
+            throw new IllegalArgumentException("Selecciona un registro válido.");
+        }
+        String sql = "DELETE FROM pagos WHERE id = ?";
+        try (Connection conexion = ConexionBD.getConexion();
+             PreparedStatement consulta = conexion.prepareStatement(sql)) {
+            consulta.setInt(1, id);
+            if (consulta.executeUpdate() == 0) {
+                throw new IllegalArgumentException("El registro ya no existe. Actualiza el listado.");
+            }
+        }
+    }
 }

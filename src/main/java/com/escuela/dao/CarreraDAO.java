@@ -13,4 +13,6 @@ public interface CarreraDAO {
     void guardar(Carrera carrera) throws SQLException;
 
     void actualizar(Carrera carrera) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }

@@ -16,6 +16,7 @@ import com.escuela.model.Materia;
 import com.escuela.model.Periodo;
 import com.escuela.model.Profesor;
 import com.escuela.util.TareasBD;
+import com.escuela.util.Dialogos;
 import java.util.List;
 import javafx.beans.property.ReadOnlyObjectWrapper;
 import javafx.beans.property.ReadOnlyStringWrapper;
@@ -56,6 +57,7 @@ public class GruposController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     // Agrupa los datos que necesitan los cuatro selectores.
     private record Catalogos(List<Materia> materias, List<Profesor> profesores,
@@ -64,6 +66,7 @@ public class GruposController {
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaGrupos.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaMateria.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getMateria().getNombre()));
@@ -174,5 +177,21 @@ public class GruposController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando grupo...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Grupo seleccionado = tablaGrupos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Grupo #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            grupoDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

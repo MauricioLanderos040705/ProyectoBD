@@ -39,9 +39,11 @@ public class MateriasController {
     @FXML private Label mensajeFormulario;
     @FXML private Label estado;
     @FXML private Button botonGuardar;
+    @FXML private Button botonEliminar;
 
     @FXML
     private void initialize() {
+        botonEliminar.disableProperty().bind(tablaMaterias.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));
         columnaNombre.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getNombre()));
@@ -130,5 +132,21 @@ public class MateriasController {
             campoBusqueda.clear();
             buscar();
         }, "Guardando materia...");
+    }
+
+    @FXML
+    private void eliminar() {
+        Materia seleccionado = tablaMaterias.getSelectionModel().getSelectedItem();
+        if (seleccionado == null || !Dialogos.confirmarEliminacion(contenido, "Materia #" + seleccionado.getId())) {
+            return;
+        }
+        tareas.ejecutar(() -> {
+            materiaDAO.eliminar(seleccionado.getId());
+            return null;
+        }, resultado -> {
+            nuevo();
+            mensajeFormulario.setText("Registro eliminado correctamente.");
+            buscar();
+        }, "Eliminando registro...");
     }
 }

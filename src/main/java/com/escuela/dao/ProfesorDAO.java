@@ -13,4 +13,6 @@ public interface ProfesorDAO {
     void guardar(Profesor profesor) throws SQLException;
 
     void actualizar(Profesor profesor) throws SQLException;
+
+    void eliminar(int id) throws SQLException;
 }
