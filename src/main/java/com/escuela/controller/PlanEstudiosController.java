@@ -1,5 +1,6 @@
 package com.escuela.controller;
 
+import com.escuela.util.Dialogos;
 import com.escuela.dao.CarreraDAO;
 import com.escuela.dao.MateriaDAO;
 import com.escuela.dao.PlanEstudiosDAO;

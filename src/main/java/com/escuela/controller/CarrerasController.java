@@ -1,5 +1,6 @@
 package com.escuela.controller;
 
+import com.escuela.util.Dialogos;
 import com.escuela.dao.CarreraDAO;
 import com.escuela.dao.impl.CarreraDAOImpl;
 import com.escuela.model.Carrera;

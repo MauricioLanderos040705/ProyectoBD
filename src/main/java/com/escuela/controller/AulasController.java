@@ -1,5 +1,6 @@
 package com.escuela.controller;
 
+import com.escuela.util.Dialogos;
 import com.escuela.dao.AulaDAO;
 import com.escuela.dao.impl.AulaDAOImpl;
 import com.escuela.model.Aula;
