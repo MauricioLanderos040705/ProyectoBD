@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.util.Sesion;
+
 import com.escuela.dao.AsistenciaDAO;
 import com.escuela.dao.InscripcionDAO;
 import com.escuela.dao.impl.AsistenciaDAOImpl;
@@ -51,6 +53,7 @@ public class AsistenciasController {
 
     @FXML
     private void initialize() {
+        Sesion.exigirAdministrador();
         botonEliminar.disableProperty().bind(tablaAsistencias.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));

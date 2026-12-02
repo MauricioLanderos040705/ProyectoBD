@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.escuela.controller.InicioAlumnoController" spacing="18" styleClass="modulo">
+    <Label text="Acceso de alumno" styleClass="titulo"/>
+    <Label fx:id="saludo" wrapText="true"/>
+    <Label fx:id="identificacion" wrapText="true"/>
+    <Button fx:id="botonCerrarSesion" text="Cerrar sesión" onAction="#cerrarSesion"/>
+    <Label fx:id="estado" wrapText="true"/>
+</VBox>

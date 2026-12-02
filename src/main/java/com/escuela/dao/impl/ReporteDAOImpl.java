@@ -5,6 +5,7 @@ import com.escuela.model.AlumnoGrupo;
 import com.escuela.model.FilaBoleta;
 import com.escuela.model.PagoPendiente;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -16,6 +17,7 @@ public class ReporteDAOImpl implements ReporteDAO {
 
     @Override
     public List<FilaBoleta> obtenerBoleta(int alumnoId, int periodoId) throws SQLException {
+        Sesion.exigirAdministrador();
         if (alumnoId < 1 || periodoId < 1) {
             throw new IllegalArgumentException("Selecciona un alumno y un periodo.");
         }
@@ -48,6 +50,7 @@ public class ReporteDAOImpl implements ReporteDAO {
 
     @Override
     public List<AlumnoGrupo> obtenerListaGrupo(int grupoId) throws SQLException {
+        Sesion.exigirAdministrador();
         if (grupoId < 1) {
             throw new IllegalArgumentException("Selecciona un grupo.");
         }
@@ -78,6 +81,7 @@ public class ReporteDAOImpl implements ReporteDAO {
 
     @Override
     public List<PagoPendiente> obtenerPagosPendientes(int alumnoId) throws SQLException {
+        Sesion.exigirAdministrador();
         if (alumnoId < 0) {
             throw new IllegalArgumentException("Selecciona un alumno o todos los alumnos.");
         }

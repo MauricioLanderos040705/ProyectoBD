@@ -6,6 +6,7 @@ import com.escuela.model.Carrera;
 import com.escuela.model.ConceptoPago;
 import com.escuela.model.Pago;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.Date;
@@ -22,11 +23,13 @@ public class PagoDAOImpl implements PagoDAO {
 
     @Override
     public List<Pago> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Pago> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Pago> pagos = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -71,6 +74,7 @@ public class PagoDAOImpl implements PagoDAO {
 
     @Override
     public void guardar(Pago pago) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(pago);
         String sql = "INSERT INTO pagos (alumno_id, concepto_id, monto, fecha) VALUES (?, ?, ?, ?)";
         try (Connection conexion = ConexionBD.getConexion();
@@ -88,6 +92,7 @@ public class PagoDAOImpl implements PagoDAO {
 
     @Override
     public void actualizar(Pago pago) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(pago);
         String sql = "UPDATE pagos SET alumno_id = ?, concepto_id = ?, monto = ?, fecha = ? WHERE id = ?";
         try (Connection conexion = ConexionBD.getConexion();
@@ -126,6 +131,7 @@ public class PagoDAOImpl implements PagoDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

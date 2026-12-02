@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.util.Sesion;
+
 import com.escuela.util.Dialogos;
 import com.escuela.dao.DepartamentoDAO;
 import com.escuela.dao.impl.DepartamentoDAOImpl;
@@ -35,6 +37,7 @@ public class DepartamentosController {
 
     @FXML
     private void initialize() {
+        Sesion.exigirAdministrador();
         botonEliminar.disableProperty().bind(tablaDepartamentos.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));

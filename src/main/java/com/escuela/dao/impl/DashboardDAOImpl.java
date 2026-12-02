@@ -3,6 +3,7 @@ package com.escuela.dao.impl;
 import com.escuela.dao.DashboardDAO;
 import com.escuela.model.ResumenDashboard;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -12,6 +13,7 @@ public class DashboardDAOImpl implements DashboardDAO {
 
     @Override
     public ResumenDashboard obtenerResumen() throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = """
                 SELECT (SELECT COUNT(*) FROM alumnos) AS alumnos,
                        (SELECT COUNT(*) FROM profesores) AS profesores,

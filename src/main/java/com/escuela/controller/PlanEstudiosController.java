@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.util.Sesion;
+
 import com.escuela.util.Dialogos;
 import com.escuela.dao.CarreraDAO;
 import com.escuela.dao.MateriaDAO;
@@ -48,6 +50,7 @@ public class PlanEstudiosController {
 
     @FXML
     private void initialize() {
+        Sesion.exigirAdministrador();
         botonEliminar.disableProperty().bind(tablaPlan.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaCarrera.setCellValueFactory(fila -> new ReadOnlyStringWrapper(fila.getValue().getCarrera().getNombre()));

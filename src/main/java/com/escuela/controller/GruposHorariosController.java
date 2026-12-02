@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.util.Sesion;
+
 import javafx.fxml.FXML;
 import javafx.scene.control.TabPane;
 
@@ -11,6 +13,7 @@ public class GruposHorariosController {
 
     @FXML
     private void initialize() {
+        Sesion.exigirAdministrador();
         gruposController.recargar();
         pestanas.getSelectionModel().selectedIndexProperty().addListener((propiedad, anterior, indice) -> {
             if (indice.intValue() == 0) {

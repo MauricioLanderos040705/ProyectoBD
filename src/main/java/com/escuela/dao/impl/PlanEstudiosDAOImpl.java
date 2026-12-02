@@ -6,6 +6,7 @@ import com.escuela.model.Departamento;
 import com.escuela.model.Materia;
 import com.escuela.model.PlanEstudios;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -17,11 +18,13 @@ public class PlanEstudiosDAOImpl implements PlanEstudiosDAO {
 
     @Override
     public List<PlanEstudios> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<PlanEstudios> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<PlanEstudios> planes = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -57,6 +60,7 @@ public class PlanEstudiosDAOImpl implements PlanEstudiosDAO {
 
     @Override
     public void guardar(PlanEstudios plan) throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = "INSERT INTO plan_estudios (carrera_id, materia_id, semestre) VALUES (?, ?, ?)";
         try (Connection conexion = ConexionBD.getConexion();
              PreparedStatement consulta = conexion.prepareStatement(sql)) {
@@ -67,6 +71,7 @@ public class PlanEstudiosDAOImpl implements PlanEstudiosDAO {
 
     @Override
     public void actualizar(PlanEstudios anterior, PlanEstudios actual) throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = """
                 UPDATE plan_estudios SET carrera_id = ?, materia_id = ?, semestre = ?
                 WHERE carrera_id = ? AND materia_id = ?
@@ -90,6 +95,7 @@ public class PlanEstudiosDAOImpl implements PlanEstudiosDAO {
 
     @Override
     public void eliminar(int carreraId, int materiaId) throws SQLException {
+        Sesion.exigirAdministrador();
         if (carreraId < 1 || materiaId < 1) {
             throw new IllegalArgumentException("Selecciona una asignación del plan de estudios.");
         }

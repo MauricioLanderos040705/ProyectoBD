@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.escuela.controller.UsuariosController" spacing="16" styleClass="modulo">
+    <VBox fx:id="contenido" spacing="16" VBox.vgrow="ALWAYS">
+        <Label text="Cuentas de alumnos" styleClass="titulo"/>
+        <HBox spacing="10">
+            <TextField fx:id="campoBusqueda" promptText="ID del alumno o nombre" onAction="#buscar" HBox.hgrow="ALWAYS"/>
+            <Button fx:id="botonBuscar" text="Buscar" onAction="#buscar"/>
+            <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#recargar"/>
+            <Button fx:id="botonEliminar" text="Eliminar cuenta" onAction="#eliminar"/>
+        </HBox>
+        <HBox spacing="24" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaUsuarios" HBox.hgrow="ALWAYS">
+                <placeholder><Label text="No hay cuentas de alumnos para mostrar."/></placeholder>
+                <columns>
+                    <TableColumn fx:id="columnaId" text="ID cuenta" prefWidth="80"/>
+                    <TableColumn fx:id="columnaUsuario" text="Usuario" prefWidth="100"/>
+                    <TableColumn fx:id="columnaAlumnoId" text="ID alumno" prefWidth="80"/>
+                    <TableColumn fx:id="columnaAlumno" text="Alumno" prefWidth="330"/>
+                </columns>
+            </TableView>
+            <VBox spacing="8" prefWidth="310" minWidth="310">
+                <Label fx:id="tituloFormulario" text="Nueva cuenta de alumno" styleClass="subtitulo" wrapText="true"/>
+                <Label text="Alumno"/>
+                <ComboBox fx:id="comboAlumno" promptText="Selecciona un alumno" maxWidth="Infinity"/>
+                <Label text="Usuario de acceso (ID del alumno)"/>
+                <Label fx:id="nombreUsuario" text="Selecciona un alumno."/>
+                <Label text="Nueva contraseña"/>
+                <PasswordField fx:id="campoClave" promptText="Entre 8 y 128 caracteres"/>
+                <Label text="Confirmar contraseña"/>
+                <PasswordField fx:id="campoConfirmacion"/>
+                <VBox spacing="8">
+                    <Button fx:id="botonGuardar" text="Crear cuenta" onAction="#guardar"/>
+                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo"/>
+                </VBox>
+                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="310"/>
+            </VBox>
+        </HBox>
+    </VBox>
+    <Label fx:id="estado" wrapText="true"/>
+</VBox>

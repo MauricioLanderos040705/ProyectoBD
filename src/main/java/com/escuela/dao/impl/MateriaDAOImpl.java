@@ -4,6 +4,7 @@ import com.escuela.dao.MateriaDAO;
 import com.escuela.model.Departamento;
 import com.escuela.model.Materia;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -17,11 +18,13 @@ public class MateriaDAOImpl implements MateriaDAO {
 
     @Override
     public List<Materia> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Materia> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Materia> materias = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -50,6 +53,7 @@ public class MateriaDAOImpl implements MateriaDAO {
 
     @Override
     public void guardar(Materia materia) throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = "INSERT INTO materias (nombre, creditos, departamento_id) VALUES (?, ?, ?)";
         try (Connection conexion = ConexionBD.getConexion();
              PreparedStatement consulta = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -66,6 +70,7 @@ public class MateriaDAOImpl implements MateriaDAO {
 
     @Override
     public void actualizar(Materia materia) throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = "UPDATE materias SET nombre = ?, creditos = ?, departamento_id = ? WHERE id = ?";
         try (Connection conexion = ConexionBD.getConexion();
              PreparedStatement consulta = conexion.prepareStatement(sql)) {
@@ -85,6 +90,7 @@ public class MateriaDAOImpl implements MateriaDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

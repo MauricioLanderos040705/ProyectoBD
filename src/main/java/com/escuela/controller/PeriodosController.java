@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.util.Sesion;
+
 import com.escuela.dao.PeriodoDAO;
 import com.escuela.dao.impl.PeriodoDAOImpl;
 import com.escuela.model.Periodo;
@@ -42,6 +44,7 @@ public class PeriodosController {
 
     @FXML
     private void initialize() {
+        Sesion.exigirAdministrador();
         botonEliminar.disableProperty().bind(tablaPeriodos.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));

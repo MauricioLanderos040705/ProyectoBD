@@ -3,6 +3,7 @@ package com.escuela.dao.impl;
 import com.escuela.dao.AsistenciaDAO;
 import com.escuela.model.Asistencia;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Date;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,11 +18,13 @@ public class AsistenciaDAOImpl implements AsistenciaDAO {
 
     @Override
     public List<Asistencia> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Asistencia> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Asistencia> asistencias = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -76,6 +79,7 @@ public class AsistenciaDAOImpl implements AsistenciaDAO {
 
     @Override
     public void guardar(Asistencia asistencia) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(asistencia);
         String sql = "INSERT INTO asistencias (inscripcion_id, fecha, presente) VALUES (?, ?, ?)";
         try (Connection conexion = ConexionBD.getConexion();
@@ -98,6 +102,7 @@ public class AsistenciaDAOImpl implements AsistenciaDAO {
 
     @Override
     public void actualizar(Asistencia asistencia) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(asistencia);
         String sql = "UPDATE asistencias SET inscripcion_id = ?, fecha = ?, presente = ? WHERE id = ?";
         try (Connection conexion = ConexionBD.getConexion();
@@ -133,6 +138,7 @@ public class AsistenciaDAOImpl implements AsistenciaDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

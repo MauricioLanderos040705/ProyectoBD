@@ -16,7 +16,7 @@ Proyecto final de Base de Datos. Aplicación de escritorio con Java 17, JavaFX, 
 
 Desde la carpeta del proyecto, ejecuta `mvn clean javafx:run`.
 
-La ventana inicial permite probar la conexión con MySQL. Para compilar el proyecto, ejecuta `mvn clean package`.
+La ventana inicial solicita el usuario y la contraseña. Para compilar el proyecto, ejecuta `mvn clean package`.
 
 ## Organización
 
@@ -172,3 +172,28 @@ En plan de estudios, la asignación se identifica por carrera y materia. Elimina
 Los catálogos abiertos en otras ventanas se refrescan con su botón de actualización. Dashboard y reportes consultan los cambios al actualizar o volver a generar sus resultados.
 
 Esta entrega no requiere cambios en el esquema SQL. La verificación está en `verificacion/VerificarEliminaciones.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-eliminaciones.yml`.
+
+## Usuarios e inicio de sesión
+
+La base ahora tiene 16 tablas. Si ya usabas la aplicación, ejecuta `sql/actualizacion_usuarios.sql` en tu base `escuela` antes de abrir esta versión. El script agrega la tabla de usuarios y conserva los registros escolares. Para una instalación nueva basta `sql/esquema.sql`, que ya incluye la tabla.
+
+Cuando no existen usuarios, la pantalla de acceso permite crear el primer administrador. Su usuario es `admin` y tú defines y confirmas la contraseña. Después, la app muestra el inicio de sesión normal. No se incluye una contraseña de administrador predeterminada.
+
+El administrador conserva el dashboard y los módulos actuales. En `Cuentas de alumnos` puede:
+
+- Seleccionar un alumno registrado y crear su cuenta. El usuario se genera con el ID del alumno, por ejemplo `25`.
+- Buscar cuentas por ID del alumno o nombre.
+- Seleccionar una cuenta para restablecer su contraseña. El alumno vinculado se conserva.
+- Eliminar una cuenta con confirmación. Esto conserva al alumno y sus registros escolares.
+
+Cada alumno tiene una sola cuenta. La cuenta del administrador queda fuera de este listado y no puede eliminarse ni restablecerse desde las operaciones de alumnos. Para eliminar el registro escolar de un alumno, primero deben retirarse su cuenta y sus demás relaciones.
+
+Las contraseñas admiten de 8 a 128 caracteres y se guardan con PBKDF2-HMAC-SHA256, 600000 iteraciones y una sal aleatoria por contraseña. Los listados no incluyen contraseñas ni sus hashes.
+
+El alumno entra con su ID y la contraseña que le asignó el administrador. Esta entrega incluye su pantalla de bienvenida e identificación. Las materias, grupos, horarios y calificaciones de su portal se agregarán en las siguientes entregas del plan.
+
+Los controladores y DAO administrativos comprueban el rol. `Cerrar sesión` limpia la sesión, cierra las ventanas secundarias y vuelve al acceso. Los resultados de tareas iniciadas en una sesión anterior se descartan al cambiar de sesión.
+
+Los roles se aplican dentro de la aplicación. `config.properties` sigue usando una cuenta de MySQL para la conexión JDBC y debe conservarse en el equipo de administración.
+
+La verificación está en `verificacion/VerificarUsuarios.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-usuarios.yml`.

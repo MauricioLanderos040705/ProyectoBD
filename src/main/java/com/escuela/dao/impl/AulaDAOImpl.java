@@ -3,6 +3,7 @@ package com.escuela.dao.impl;
 import com.escuela.dao.AulaDAO;
 import com.escuela.model.Aula;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -16,11 +17,13 @@ public class AulaDAOImpl implements AulaDAO {
 
     @Override
     public List<Aula> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Aula> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Aula> aulas = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -50,6 +53,7 @@ public class AulaDAOImpl implements AulaDAO {
 
     @Override
     public void guardar(Aula aula) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(aula);
         String sql = "INSERT INTO aulas (edificio, numero, capacidad) VALUES (?, ?, ?)";
         try (Connection conexion = ConexionBD.getConexion();
@@ -72,6 +76,7 @@ public class AulaDAOImpl implements AulaDAO {
 
     @Override
     public void actualizar(Aula aula) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(aula);
         try (Connection conexion = ConexionBD.getConexion()) {
             conexion.setAutoCommit(false);
@@ -140,6 +145,7 @@ public class AulaDAOImpl implements AulaDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

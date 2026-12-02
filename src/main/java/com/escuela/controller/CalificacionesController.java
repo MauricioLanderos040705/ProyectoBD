@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.util.Sesion;
+
 import com.escuela.dao.CalificacionDAO;
 import com.escuela.dao.InscripcionDAO;
 import com.escuela.dao.impl.CalificacionDAOImpl;
@@ -48,6 +50,7 @@ public class CalificacionesController {
 
     @FXML
     private void initialize() {
+        Sesion.exigirAdministrador();
         botonEliminar.disableProperty().bind(tablaCalificaciones.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));

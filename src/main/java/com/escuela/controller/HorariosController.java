@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.util.Sesion;
+
 import com.escuela.dao.GrupoDAO;
 import com.escuela.dao.HorarioDAO;
 import com.escuela.dao.impl.GrupoDAOImpl;
@@ -50,6 +52,7 @@ public class HorariosController {
 
     @FXML
     private void initialize() {
+        Sesion.exigirAdministrador();
         botonEliminar.disableProperty().bind(tablaHorarios.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         comboDia.getItems().setAll("Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo");

@@ -4,6 +4,7 @@ import com.escuela.dao.AlumnoDAO;
 import com.escuela.model.Alumno;
 import com.escuela.model.Carrera;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -18,11 +19,13 @@ public class AlumnoDAOImpl implements AlumnoDAO {
 
     @Override
     public List<Alumno> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Alumno> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Alumno> alumnos = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         // Los signos de porcentaje y guion bajo se buscan como texto literal.
@@ -56,6 +59,7 @@ public class AlumnoDAOImpl implements AlumnoDAO {
 
     @Override
     public void guardar(Alumno alumno) throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = """
                 INSERT INTO alumnos (nombre, apellidos, fecha_nacimiento, correo, carrera_id)
                 VALUES (?, ?, ?, ?, ?)
@@ -75,6 +79,7 @@ public class AlumnoDAOImpl implements AlumnoDAO {
 
     @Override
     public void actualizar(Alumno alumno) throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = """
                 UPDATE alumnos
                 SET nombre = ?, apellidos = ?, fecha_nacimiento = ?, correo = ?, carrera_id = ?
@@ -100,6 +105,7 @@ public class AlumnoDAOImpl implements AlumnoDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }
@@ -112,7 +118,7 @@ public class AlumnoDAOImpl implements AlumnoDAO {
             }
         } catch (SQLIntegrityConstraintViolationException e) {
             if (e.getErrorCode() == 1451) {
-                throw new IllegalArgumentException("No se puede eliminar el alumno porque tiene inscripciones o pagos relacionados.", e);
+                throw new IllegalArgumentException("No se puede eliminar el alumno porque tiene inscripciones, pagos o una cuenta de usuario relacionados.", e);
             }
             throw e;
         }

@@ -16,6 +16,10 @@
                 <Label text="Sistema Escolar" styleClass="titulo"/>
                 <Button fx:id="botonActualizar" text="Actualizar totales" onAction="#actualizarTotales"/>
             </FlowPane>
+            <FlowPane hgap="15" vgap="10" alignment="CENTER_LEFT">
+                <Label fx:id="usuarioActual"/>
+                <Button fx:id="botonCerrarSesion" text="Cerrar sesión" onAction="#cerrarSesion"/>
+            </FlowPane>
             <TilePane prefColumns="3" hgap="12" vgap="12">
                 <VBox spacing="8" prefWidth="210" styleClass="tarjeta-total">
                     <Label text="Alumnos"/>
@@ -53,6 +57,7 @@
                 <Button fx:id="botonPagos" text="Pagos" onAction="#abrirPagos"/>
                 <Button fx:id="botonCatalogos" text="Catálogos" onAction="#abrirCatalogos"/>
                 <Button fx:id="botonReportes" text="Reportes" onAction="#abrirReportes"/>
+                <Button fx:id="botonUsuarios" text="Cuentas de alumnos" onAction="#abrirUsuarios"/>
             </FlowPane>
             <Button fx:id="botonConexion" text="Probar conexión con MySQL" onAction="#probarConexion"/>
             <Label fx:id="estadoConexion" text="Conexión pendiente de comprobar." wrapText="true"/>

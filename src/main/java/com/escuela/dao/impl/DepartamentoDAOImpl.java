@@ -3,6 +3,7 @@ package com.escuela.dao.impl;
 import com.escuela.dao.DepartamentoDAO;
 import com.escuela.model.Departamento;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -16,11 +17,13 @@ public class DepartamentoDAOImpl implements DepartamentoDAO {
 
     @Override
     public List<Departamento> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Departamento> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Departamento> departamentos = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -45,6 +48,7 @@ public class DepartamentoDAOImpl implements DepartamentoDAO {
 
     @Override
     public void guardar(Departamento departamento) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(departamento);
         String sql = "INSERT INTO departamentos (nombre) VALUES (?)";
         try (Connection conexion = ConexionBD.getConexion();
@@ -67,6 +71,7 @@ public class DepartamentoDAOImpl implements DepartamentoDAO {
 
     @Override
     public void actualizar(Departamento departamento) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(departamento);
         String sql = "UPDATE departamentos SET nombre = ? WHERE id = ?";
         try (Connection conexion = ConexionBD.getConexion();
@@ -97,6 +102,7 @@ public class DepartamentoDAOImpl implements DepartamentoDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

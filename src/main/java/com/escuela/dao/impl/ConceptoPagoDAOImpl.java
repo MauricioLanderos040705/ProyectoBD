@@ -3,6 +3,7 @@ package com.escuela.dao.impl;
 import com.escuela.dao.ConceptoPagoDAO;
 import com.escuela.model.ConceptoPago;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,11 +18,13 @@ public class ConceptoPagoDAOImpl implements ConceptoPagoDAO {
 
     @Override
     public List<ConceptoPago> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<ConceptoPago> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<ConceptoPago> conceptos = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -47,6 +50,7 @@ public class ConceptoPagoDAOImpl implements ConceptoPagoDAO {
 
     @Override
     public void guardar(ConceptoPago conceptoPago) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(conceptoPago);
         String sql = "INSERT INTO conceptos_pago (descripcion, monto_base) VALUES (?, ?)";
         try (Connection conexion = ConexionBD.getConexion();
@@ -64,6 +68,7 @@ public class ConceptoPagoDAOImpl implements ConceptoPagoDAO {
 
     @Override
     public void actualizar(ConceptoPago conceptoPago) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(conceptoPago);
         String sql = "UPDATE conceptos_pago SET descripcion = ?, monto_base = ? WHERE id = ?";
         try (Connection conexion = ConexionBD.getConexion();
@@ -98,6 +103,7 @@ public class ConceptoPagoDAOImpl implements ConceptoPagoDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

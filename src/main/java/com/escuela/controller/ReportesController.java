@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.util.Sesion;
+
 import com.escuela.dao.AlumnoDAO;
 import com.escuela.dao.GrupoDAO;
 import com.escuela.dao.PeriodoDAO;
@@ -73,6 +75,7 @@ public class ReportesController {
 
     @FXML
     private void initialize() {
+        Sesion.exigirAdministrador();
         tareas = new TareasBD(contenido, estado);
         boletaGrupo.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getGrupoId()));
         boletaMateria.setCellValueFactory(f -> new ReadOnlyStringWrapper(f.getValue().getMateria()));

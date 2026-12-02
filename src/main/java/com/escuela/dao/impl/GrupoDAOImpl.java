@@ -8,6 +8,7 @@ import com.escuela.model.Materia;
 import com.escuela.model.Periodo;
 import com.escuela.model.Profesor;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -21,11 +22,13 @@ public class GrupoDAOImpl implements GrupoDAO {
 
     @Override
     public List<Grupo> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Grupo> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Grupo> grupos = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -68,11 +71,13 @@ public class GrupoDAOImpl implements GrupoDAO {
 
     @Override
     public void guardar(Grupo grupo) throws SQLException {
+        Sesion.exigirAdministrador();
         guardarCambios(grupo, true);
     }
 
     @Override
     public void actualizar(Grupo grupo) throws SQLException {
+        Sesion.exigirAdministrador();
         guardarCambios(grupo, false);
     }
 
@@ -192,6 +197,7 @@ public class GrupoDAOImpl implements GrupoDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

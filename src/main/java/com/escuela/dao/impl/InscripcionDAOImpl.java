@@ -5,6 +5,7 @@ import com.escuela.model.Alumno;
 import com.escuela.model.Carrera;
 import com.escuela.model.Inscripcion;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.Date;
 import java.sql.PreparedStatement;
@@ -19,11 +20,13 @@ public class InscripcionDAOImpl implements InscripcionDAO {
 
     @Override
     public List<Inscripcion> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Inscripcion> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Inscripcion> inscripciones = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -74,11 +77,13 @@ public class InscripcionDAOImpl implements InscripcionDAO {
 
     @Override
     public void guardar(Inscripcion inscripcion) throws SQLException {
+        Sesion.exigirAdministrador();
         guardarCambios(inscripcion, true);
     }
 
     @Override
     public void actualizar(Inscripcion inscripcion) throws SQLException {
+        Sesion.exigirAdministrador();
         guardarCambios(inscripcion, false);
     }
 
@@ -218,6 +223,7 @@ public class InscripcionDAOImpl implements InscripcionDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

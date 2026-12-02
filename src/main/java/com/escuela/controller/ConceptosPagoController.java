@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.util.Sesion;
+
 import com.escuela.dao.ConceptoPagoDAO;
 import com.escuela.dao.impl.ConceptoPagoDAOImpl;
 import com.escuela.model.ConceptoPago;
@@ -38,6 +40,7 @@ public class ConceptosPagoController {
 
     @FXML
     private void initialize() {
+        Sesion.exigirAdministrador();
         botonEliminar.disableProperty().bind(tablaConceptos.getSelectionModel().selectedItemProperty().isNull());
         tareas = new TareasBD(contenido, estado);
         columnaId.setCellValueFactory(fila -> new ReadOnlyObjectWrapper<>(fila.getValue().getId()));

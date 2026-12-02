@@ -18,6 +18,11 @@ public class VerificarReportes {
     private static Parent vista;
 
     public static void main(String[] args) throws Exception {
+        com.escuela.service.AutenticacionService acceso = new com.escuela.service.AutenticacionService();
+        if (!acceso.hayUsuarios()) {
+            acceso.crearPrimerAdministrador("PruebaAdmin2026!");
+        }
+        com.escuela.util.Sesion.iniciar(acceso.autenticar("admin", "PruebaAdmin2026!"));
         if (args.length > 0 && args[0].equals("vacia")) {
             comprobar(dao.obtenerBoleta(1, 1).isEmpty(), "Boleta vacía.");
             comprobar(dao.obtenerListaGrupo(1).isEmpty(), "Lista vacía.");
@@ -121,7 +126,7 @@ public class VerificarReportes {
         try {
             enFx(() -> {
                 Stage principal = new Stage();
-                new App().start(principal);
+                com.escuela.util.Ventanas.mostrarInicio(principal);
                 Parent inicio = principal.getScene().getRoot();
                 ((Button) inicio.lookup("#botonReportes")).fire();
                 ((Button) inicio.lookup("#botonReportes")).fire();

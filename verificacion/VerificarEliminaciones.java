@@ -90,6 +90,11 @@ public class VerificarEliminaciones {
     private static Stage ventana;
 
     public static void main(String[] args) throws Exception {
+        com.escuela.service.AutenticacionService acceso = new com.escuela.service.AutenticacionService();
+        if (!acceso.hayUsuarios()) {
+            acceso.crearPrimerAdministrador("PruebaAdmin2026!");
+        }
+        com.escuela.util.Sesion.iniciar(acceso.autenticar("admin", "PruebaAdmin2026!"));
         if (args.length > 0 && args[0].equals("vacia")) {
             for (Caso caso : casos) {
                 esperarRechazo(caso.invalida(), "Selecciona");

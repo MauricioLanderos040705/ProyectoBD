@@ -3,6 +3,7 @@ package com.escuela.dao.impl;
 import com.escuela.dao.CarreraDAO;
 import com.escuela.model.Carrera;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -16,11 +17,13 @@ public class CarreraDAOImpl implements CarreraDAO {
 
     @Override
     public List<Carrera> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Carrera> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Carrera> carreras = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -45,6 +48,7 @@ public class CarreraDAOImpl implements CarreraDAO {
 
     @Override
     public void guardar(Carrera carrera) throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = "INSERT INTO carreras (nombre, duracion_semestres) VALUES (?, ?)";
         try (Connection conexion = ConexionBD.getConexion();
              PreparedStatement consulta = conexion.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
@@ -62,6 +66,7 @@ public class CarreraDAOImpl implements CarreraDAO {
 
     @Override
     public void actualizar(Carrera carrera) throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = "UPDATE carreras SET nombre = ?, duracion_semestres = ? WHERE id = ?";
         try (Connection conexion = ConexionBD.getConexion();
              PreparedStatement consulta = conexion.prepareStatement(sql)) {
@@ -76,6 +81,7 @@ public class CarreraDAOImpl implements CarreraDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

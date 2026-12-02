@@ -23,6 +23,7 @@ public class TareasBD {
         if (ocupada) {
             return;
         }
+        long versionSesion = Sesion.getVersion();
         ocupada = true;
         contenido.setDisable(true);
         estado.setText(mensaje);
@@ -35,13 +36,20 @@ public class TareasBD {
         };
         tarea.setOnSucceeded(evento -> {
             ocupada = false;
+            if (Sesion.getVersion() != versionSesion) {
+                return;
+            }
             contenido.setDisable(false);
             alTerminar.accept(tarea.getValue());
         });
         tarea.setOnFailed(evento -> {
             ocupada = false;
+            if (Sesion.getVersion() != versionSesion) {
+                return;
+            }
             contenido.setDisable(false);
-            if (tarea.getException() instanceof IllegalArgumentException) {
+            if (tarea.getException() instanceof IllegalArgumentException
+                    || tarea.getException() instanceof SecurityException) {
                 estado.setText(tarea.getException().getMessage());
             } else if (tarea.getException() instanceof SQLIntegrityConstraintViolationException) {
                 estado.setText("Revisa los datos relacionados. Ya existe un registro con esos datos o falta una relación.");

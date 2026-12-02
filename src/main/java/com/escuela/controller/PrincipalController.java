@@ -1,5 +1,8 @@
 package com.escuela.controller;
 
+import com.escuela.util.Sesion;
+import com.escuela.util.Ventanas;
+
 import com.escuela.dao.DashboardDAO;
 import com.escuela.dao.impl.DashboardDAOImpl;
 import com.escuela.util.ConexionBD;
@@ -29,6 +32,7 @@ public class PrincipalController {
     private Stage ventanaPagos;
     private Stage ventanaCatalogos;
     private Stage ventanaReportes;
+    private Stage ventanaUsuarios;
 
     @FXML
     private Button botonConexion;
@@ -36,6 +40,7 @@ public class PrincipalController {
     @FXML
     private Label estadoConexion;
 
+    @FXML private Label usuarioActual;
     @FXML private Button botonActualizar;
     @FXML private Label totalAlumnos;
     @FXML private Label totalProfesores;
@@ -47,12 +52,15 @@ public class PrincipalController {
 
     @FXML
     private void initialize() {
+        Sesion.exigirAdministrador();
+        usuarioActual.setText("Administrador: " + Sesion.getUsuario().getNombreUsuario());
         tareasDashboard = new TareasBD(botonActualizar, estadoDashboard);
         actualizarTotales();
     }
 
     @FXML
     private void actualizarTotales() {
+        Sesion.exigirAdministrador();
         tareasDashboard.ejecutar(() -> dashboardDAO.obtenerResumen(), resumen -> {
             totalAlumnos.setText(String.valueOf(resumen.getAlumnos()));
             totalProfesores.setText(String.valueOf(resumen.getProfesores()));
@@ -66,6 +74,7 @@ public class PrincipalController {
 
     @FXML
     private void abrirAlumnos() {
+        Sesion.exigirAdministrador();
         if (ventanaAlumnos != null && ventanaAlumnos.isShowing()) {
             ventanaAlumnos.toFront();
             return;
@@ -90,6 +99,7 @@ public class PrincipalController {
 
     @FXML
     private void abrirProfesores() {
+        Sesion.exigirAdministrador();
         if (ventanaProfesores != null && ventanaProfesores.isShowing()) {
             ventanaProfesores.toFront();
             return;
@@ -114,6 +124,7 @@ public class PrincipalController {
 
     @FXML
     private void abrirAcademico() {
+        Sesion.exigirAdministrador();
         if (ventanaAcademico != null && ventanaAcademico.isShowing()) {
             ventanaAcademico.toFront();
             return;
@@ -138,6 +149,7 @@ public class PrincipalController {
 
     @FXML
     private void abrirGruposHorarios() {
+        Sesion.exigirAdministrador();
         if (ventanaGruposHorarios != null && ventanaGruposHorarios.isShowing()) {
             ventanaGruposHorarios.toFront();
             return;
@@ -162,6 +174,7 @@ public class PrincipalController {
 
     @FXML
     private void abrirInscripciones() {
+        Sesion.exigirAdministrador();
         if (ventanaInscripciones != null && ventanaInscripciones.isShowing()) {
             ventanaInscripciones.toFront();
             return;
@@ -186,6 +199,7 @@ public class PrincipalController {
 
     @FXML
     private void abrirEvaluaciones() {
+        Sesion.exigirAdministrador();
         if (ventanaEvaluaciones != null && ventanaEvaluaciones.isShowing()) {
             ventanaEvaluaciones.toFront();
             return;
@@ -210,6 +224,7 @@ public class PrincipalController {
 
     @FXML
     private void abrirPagos() {
+        Sesion.exigirAdministrador();
         if (ventanaPagos != null && ventanaPagos.isShowing()) {
             ventanaPagos.toFront();
             return;
@@ -234,6 +249,7 @@ public class PrincipalController {
 
     @FXML
     private void abrirCatalogos() {
+        Sesion.exigirAdministrador();
         if (ventanaCatalogos != null && ventanaCatalogos.isShowing()) {
             ventanaCatalogos.toFront();
             return;
@@ -258,6 +274,7 @@ public class PrincipalController {
 
     @FXML
     private void abrirReportes() {
+        Sesion.exigirAdministrador();
         if (ventanaReportes != null && ventanaReportes.isShowing()) {
             ventanaReportes.toFront();
             return;
@@ -282,6 +299,7 @@ public class PrincipalController {
 
     @FXML
     private void probarConexion() {
+        Sesion.exigirAdministrador();
         botonConexion.setDisable(true);
         estadoConexion.setText("Conectando con MySQL...");
 
@@ -312,4 +330,37 @@ public class PrincipalController {
         hilo.setDaemon(true);
         hilo.start();
     }
+
+    @FXML
+    private void abrirUsuarios() {
+        Sesion.exigirAdministrador();
+        if (ventanaUsuarios != null && ventanaUsuarios.isShowing()) {
+            ventanaUsuarios.toFront();
+            return;
+        }
+        try {
+            FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/usuarios.fxml"));
+            Scene escena = new Scene(cargador.load(), 1100, 650);
+            escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
+            ventanaUsuarios = new Stage();
+            ventanaUsuarios.initOwner(botonConexion.getScene().getWindow());
+            ventanaUsuarios.setTitle("Cuentas de alumnos");
+            ventanaUsuarios.setMinWidth(1000);
+            ventanaUsuarios.setMinHeight(620);
+            ventanaUsuarios.setScene(escena);
+            ventanaUsuarios.show();
+        } catch (IOException e) {
+            estadoConexion.setText("No se pudo abrir la gestión de cuentas.");
+        }
+    }
+
+    @FXML
+    private void cerrarSesion() {
+        try {
+            Ventanas.cerrarSesion((Stage) botonConexion.getScene().getWindow());
+        } catch (IOException e) {
+            estadoConexion.setText("No se pudo abrir el inicio de sesión. Cierra la aplicación y vuelve a entrar.");
+        }
+    }
+
 }

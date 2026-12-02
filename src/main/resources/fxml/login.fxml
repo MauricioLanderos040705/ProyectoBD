@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.escuela.controller.LoginController" spacing="16" styleClass="modulo">
+    <VBox fx:id="contenido" spacing="12">
+        <Label fx:id="titulo" text="Acceso al Sistema Escolar" styleClass="titulo"/>
+        <Label fx:id="indicaciones" wrapText="true"/>
+        <Label text="Usuario"/>
+        <TextField fx:id="campoUsuario" promptText="admin o ID del alumno" onAction="#ingresar"/>
+        <Label text="Contraseña"/>
+        <PasswordField fx:id="campoClave" promptText="Contraseña" onAction="#ingresar"/>
+        <VBox fx:id="confirmacion" spacing="8" visible="false" managed="false">
+            <Label text="Confirmar contraseña"/>
+            <PasswordField fx:id="campoConfirmacion" promptText="Entre 8 y 128 caracteres" onAction="#ingresar"/>
+        </VBox>
+        <HBox spacing="10">
+            <Button fx:id="botonIngresar" text="Entrar" onAction="#ingresar" disable="true"/>
+            <Button fx:id="botonActualizar" text="Actualizar conexión" onAction="#actualizar"/>
+        </HBox>
+    </VBox>
+    <Label fx:id="estado" wrapText="true"/>
+</VBox>

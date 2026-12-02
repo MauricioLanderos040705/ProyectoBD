@@ -3,6 +3,7 @@ package com.escuela.dao.impl;
 import com.escuela.dao.CalificacionDAO;
 import com.escuela.model.Calificacion;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,11 +18,13 @@ public class CalificacionDAOImpl implements CalificacionDAO {
 
     @Override
     public List<Calificacion> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Calificacion> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Calificacion> calificaciones = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -76,6 +79,7 @@ public class CalificacionDAOImpl implements CalificacionDAO {
 
     @Override
     public void guardar(Calificacion calificacion) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(calificacion);
         String sql = "INSERT INTO calificaciones (inscripcion_id, parcial, nota) VALUES (?, ?, ?)";
         try (Connection conexion = ConexionBD.getConexion();
@@ -98,6 +102,7 @@ public class CalificacionDAOImpl implements CalificacionDAO {
 
     @Override
     public void actualizar(Calificacion calificacion) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(calificacion);
         String sql = "UPDATE calificaciones SET inscripcion_id = ?, parcial = ?, nota = ? WHERE id = ?";
         try (Connection conexion = ConexionBD.getConexion();
@@ -139,6 +144,7 @@ public class CalificacionDAOImpl implements CalificacionDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

@@ -4,6 +4,7 @@ import com.escuela.dao.ProfesorDAO;
 import com.escuela.model.Departamento;
 import com.escuela.model.Profesor;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -17,11 +18,13 @@ public class ProfesorDAOImpl implements ProfesorDAO {
 
     @Override
     public List<Profesor> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Profesor> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Profesor> profesores = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         // Los signos de porcentaje y guion bajo se buscan como texto literal.
@@ -54,6 +57,7 @@ public class ProfesorDAOImpl implements ProfesorDAO {
 
     @Override
     public void guardar(Profesor profesor) throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = """
                 INSERT INTO profesores (nombre, apellidos, correo, departamento_id)
                 VALUES (?, ?, ?, ?)
@@ -73,6 +77,7 @@ public class ProfesorDAOImpl implements ProfesorDAO {
 
     @Override
     public void actualizar(Profesor profesor) throws SQLException {
+        Sesion.exigirAdministrador();
         String sql = """
                 UPDATE profesores
                 SET nombre = ?, apellidos = ?, correo = ?, departamento_id = ?
@@ -97,6 +102,7 @@ public class ProfesorDAOImpl implements ProfesorDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }

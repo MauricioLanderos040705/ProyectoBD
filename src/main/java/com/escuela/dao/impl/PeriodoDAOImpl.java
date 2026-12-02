@@ -3,6 +3,7 @@ package com.escuela.dao.impl;
 import com.escuela.dao.PeriodoDAO;
 import com.escuela.model.Periodo;
 import com.escuela.util.ConexionBD;
+import com.escuela.util.Sesion;
 import java.sql.Date;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -17,11 +18,13 @@ public class PeriodoDAOImpl implements PeriodoDAO {
 
     @Override
     public List<Periodo> listar() throws SQLException {
+        Sesion.exigirAdministrador();
         return buscar("");
     }
 
     @Override
     public List<Periodo> buscar(String texto) throws SQLException {
+        Sesion.exigirAdministrador();
         List<Periodo> periodos = new ArrayList<>();
         String filtro = texto == null ? "" : texto.trim();
         String patron = "%" + filtro.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
@@ -50,6 +53,7 @@ public class PeriodoDAOImpl implements PeriodoDAO {
 
     @Override
     public void guardar(Periodo periodo) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(periodo);
         String sql = "INSERT INTO periodos (nombre, inicio, fin) VALUES (?, ?, ?)";
         try (Connection conexion = ConexionBD.getConexion();
@@ -72,6 +76,7 @@ public class PeriodoDAOImpl implements PeriodoDAO {
 
     @Override
     public void actualizar(Periodo periodo) throws SQLException {
+        Sesion.exigirAdministrador();
         validar(periodo);
         String sql = "UPDATE periodos SET nombre = ?, inicio = ?, fin = ? WHERE id = ?";
         try (Connection conexion = ConexionBD.getConexion();
@@ -112,6 +117,7 @@ public class PeriodoDAOImpl implements PeriodoDAO {
 
     @Override
     public void eliminar(int id) throws SQLException {
+        Sesion.exigirAdministrador();
         if (id < 1) {
             throw new IllegalArgumentException("Selecciona un registro válido.");
         }
