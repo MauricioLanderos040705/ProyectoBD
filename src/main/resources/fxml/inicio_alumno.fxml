@@ -2,19 +2,27 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import com.escuela.ui.Insignia?>
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.escuela.controller.InicioAlumnoController" spacing="12" styleClass="modulo">
-    <FlowPane hgap="20" vgap="10" alignment="CENTER_LEFT">
-        <Label text="Portal del alumno" styleClass="titulo"/>
-        <Button fx:id="botonCerrarSesion" text="Cerrar sesión" onAction="#cerrarSesion"/>
-    </FlowPane>
-    <Label fx:id="saludo" wrapText="true"/>
-    <Label fx:id="identificacion" wrapText="true"/>
-    <VBox fx:id="contenido" spacing="12" VBox.vgrow="ALWAYS">
+      fx:controller="com.escuela.controller.InicioAlumnoController" spacing="0">
+    <HBox styleClass="portal-cabecera" alignment="CENTER_LEFT" spacing="16">
+        <Insignia prefWidth="70" prefHeight="70" maxWidth="70" maxHeight="70"/>
+        <VBox spacing="5">
+            <Label text="LINCES / TECNM EN CELAYA" styleClass="ceja"/>
+            <Label text="Portal del alumno" styleClass="titulo"/>
+            <Label fx:id="saludo" wrapText="true"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <VBox alignment="CENTER_RIGHT" spacing="8">
+            <Label fx:id="identificacion" wrapText="true"/>
+            <Button fx:id="botonCerrarSesion" text="Cerrar sesión" onAction="#cerrarSesion" styleClass="secundario"/>
+        </VBox>
+    </HBox>
+    <VBox fx:id="contenido" spacing="16" styleClass="portal-contenido" VBox.vgrow="ALWAYS">
         <FlowPane hgap="20" vgap="10" alignment="CENTER_LEFT">
-            <Label fx:id="carrera" text="Consultando carrera..."/>
-            <Button fx:id="botonActualizar" text="Actualizar" onAction="#actualizar"/>
+            <Label fx:id="carrera" text="Consultando carrera..." styleClass="subtitulo"/>
+            <Button fx:id="botonActualizar" text="Actualizar" onAction="#actualizar" styleClass="secundario"/>
         </FlowPane>
         <TabPane fx:id="pestanasPortal" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
             <Tab text="Materias">
@@ -116,5 +124,5 @@
             </Tab>
         </TabPane>
     </VBox>
-    <Label fx:id="estado" wrapText="true"/>
+    <Label fx:id="estado" wrapText="true" styleClass="estado, portal-pie"/>
 </VBox>

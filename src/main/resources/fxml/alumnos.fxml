@@ -7,13 +7,14 @@
       fx:controller="com.escuela.controller.AlumnosController"
       spacing="16" styleClass="modulo">
     <VBox fx:id="contenido" spacing="16" VBox.vgrow="ALWAYS">
+        <Label text="CONTROL ESCOLAR / LINCES" styleClass="ceja"/>
         <Label text="Alumnos" styleClass="titulo"/>
         <HBox spacing="10">
             <TextField fx:id="campoBusqueda" promptText="Buscar por nombre, apellidos o correo"
                        onAction="#buscar" HBox.hgrow="ALWAYS"/>
             <Button fx:id="botonBuscar" text="Buscar" onAction="#buscar"/>
-            <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#cargarDatos"/>
-            <Button fx:id="botonEliminar" text="Eliminar seleccionado" onAction="#eliminar"/>
+            <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#cargarDatos" styleClass="secundario"/>
+            <Button fx:id="botonEliminar" text="Eliminar seleccionado" onAction="#eliminar" styleClass="peligro"/>
         </HBox>
         <HBox spacing="24" VBox.vgrow="ALWAYS">
             <TableView fx:id="tablaAlumnos" HBox.hgrow="ALWAYS">
@@ -29,7 +30,8 @@
                     <TableColumn fx:id="columnaCarrera" text="Carrera" prefWidth="170"/>
                 </columns>
             </TableView>
-            <VBox spacing="8" prefWidth="290" minWidth="290">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="340" minWidth="340" maxWidth="340" styleClass="panel-formulario">
+                <content><VBox spacing="8" styleClass="formulario">
                 <Label fx:id="tituloFormulario" text="Nuevo alumno" styleClass="subtitulo"/>
                 <Label text="Nombre"/>
                 <TextField fx:id="campoNombre"/>
@@ -41,13 +43,14 @@
                 <TextField fx:id="campoCorreo"/>
                 <Label text="Carrera"/>
                 <ComboBox fx:id="comboCarrera" promptText="Selecciona una carrera" maxWidth="Infinity"/>
-                <HBox spacing="8">
+                <FlowPane hgap="8" vgap="8">
                     <Button fx:id="botonGuardar" text="Guardar alumno" onAction="#guardar"/>
-                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo"/>
-                </HBox>
-                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="290"/>
-            </VBox>
+                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
+                </FlowPane>
+                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="290" styleClass="mensaje-formulario"/>
+            </VBox></content>
+            </ScrollPane>
         </HBox>
     </VBox>
-    <Label fx:id="estado" wrapText="true"/>
+    <Label fx:id="estado" wrapText="true" styleClass="estado"/>
 </VBox>

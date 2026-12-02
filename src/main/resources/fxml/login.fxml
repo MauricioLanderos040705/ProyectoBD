@@ -2,24 +2,45 @@
 
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import com.escuela.ui.Insignia?>
 
-<VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.escuela.controller.LoginController" spacing="16" styleClass="modulo">
-    <VBox fx:id="contenido" spacing="12">
-        <Label fx:id="titulo" text="Acceso al Sistema Escolar" styleClass="titulo"/>
-        <Label fx:id="indicaciones" wrapText="true"/>
-        <Label text="Usuario"/>
-        <TextField fx:id="campoUsuario" promptText="admin o ID del alumno" onAction="#ingresar"/>
-        <Label text="Contraseña"/>
-        <PasswordField fx:id="campoClave" promptText="Contraseña" onAction="#ingresar"/>
-        <VBox fx:id="confirmacion" spacing="8" visible="false" managed="false">
-            <Label text="Confirmar contraseña"/>
-            <PasswordField fx:id="campoConfirmacion" promptText="Entre 8 y 128 caracteres" onAction="#ingresar"/>
+<ScrollPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.escuela.controller.LoginController" fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER">
+    <HBox minHeight="620">
+        <VBox prefWidth="390" minWidth="350" maxWidth="390" spacing="18" styleClass="acceso-marca">
+            <Label text="TECNM EN CELAYA" styleClass="ceja"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Insignia prefWidth="210" prefHeight="210" maxWidth="210" maxHeight="210"/>
+            <VBox spacing="5">
+                <Label text="Linces" styleClass="marca"/>
+                <Label text="Sistema Escolar" styleClass="lema"/>
+            </VBox>
+            <Region prefHeight="14"/>
+            <Region styleClass="separador" maxWidth="54"/>
+            <Label text="El espacio de tu&#10;comunidad académica." styleClass="texto-secundario" wrapText="true"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="CONTROL ESCOLAR  /  CELAYA" styleClass="marca-detalle"/>
         </VBox>
-        <HBox spacing="10">
-            <Button fx:id="botonIngresar" text="Entrar" onAction="#ingresar" disable="true"/>
-            <Button fx:id="botonActualizar" text="Actualizar conexión" onAction="#actualizar"/>
-        </HBox>
-    </VBox>
-    <Label fx:id="estado" wrapText="true"/>
-</VBox>
+        <VBox alignment="CENTER_LEFT" spacing="20" minWidth="450" HBox.hgrow="ALWAYS" styleClass="acceso-formulario">
+            <Label text="BIENVENIDO A TU CAMPUS" styleClass="ceja"/>
+            <VBox fx:id="contenido" spacing="12" maxWidth="440">
+                <Label fx:id="titulo" text="Acceso al Sistema Escolar" styleClass="titulo" wrapText="true"/>
+                <Label fx:id="indicaciones" styleClass="texto-secundario" wrapText="true"/>
+                <Region prefHeight="8"/>
+                <Label text="Usuario"/>
+                <TextField fx:id="campoUsuario" promptText="admin o ID del alumno" onAction="#ingresar"/>
+                <Label text="Contraseña"/>
+                <PasswordField fx:id="campoClave" promptText="Escribe tu contraseña" onAction="#ingresar"/>
+                <VBox fx:id="confirmacion" spacing="8" visible="false" managed="false">
+                    <Label text="Confirmar contraseña"/>
+                    <PasswordField fx:id="campoConfirmacion" promptText="Entre 8 y 128 caracteres" onAction="#ingresar"/>
+                </VBox>
+                <Region prefHeight="4"/>
+                <Button fx:id="botonIngresar" text="Entrar" onAction="#ingresar" disable="true" maxWidth="Infinity" defaultButton="true"/>
+                <Button fx:id="botonActualizar" text="Actualizar conexión" onAction="#actualizar" styleClass="secundario" maxWidth="Infinity"/>
+            </VBox>
+            <Label fx:id="estado" wrapText="true" maxWidth="440" styleClass="estado"/>
+            <Label text="Usa la cuenta asignada por tu administrador." wrapText="true" styleClass="texto-secundario"/>
+        </VBox>
+    </HBox>
+</ScrollPane>

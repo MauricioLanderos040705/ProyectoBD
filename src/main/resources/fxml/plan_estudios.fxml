@@ -6,12 +6,13 @@
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.escuela.controller.PlanEstudiosController" spacing="16" styleClass="modulo">
     <VBox fx:id="contenido" spacing="16" VBox.vgrow="ALWAYS">
+        <Label text="CONTROL ESCOLAR / LINCES" styleClass="ceja"/>
         <Label text="Plan de estudios" styleClass="titulo"/>
         <HBox spacing="10">
             <TextField fx:id="campoBusqueda" promptText="Buscar por carrera o materia" onAction="#buscar" HBox.hgrow="ALWAYS"/>
             <Button fx:id="botonBuscar" text="Buscar" onAction="#buscar"/>
-            <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#recargar"/>
-            <Button fx:id="botonEliminar" text="Eliminar seleccionado" onAction="#eliminar"/>
+            <Button fx:id="botonActualizar" text="Actualizar listado" onAction="#recargar" styleClass="secundario"/>
+            <Button fx:id="botonEliminar" text="Eliminar seleccionado" onAction="#eliminar" styleClass="peligro"/>
         </HBox>
         <HBox spacing="24" VBox.vgrow="ALWAYS">
             <TableView fx:id="tablaPlan" HBox.hgrow="ALWAYS">
@@ -23,7 +24,8 @@
                     <TableColumn fx:id="columnaSemestre" text="Semestre" prefWidth="80"/>
                 </columns>
             </TableView>
-            <VBox spacing="8" prefWidth="300" minWidth="300">
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="340" minWidth="340" maxWidth="340" styleClass="panel-formulario">
+                <content><VBox spacing="8" styleClass="formulario">
                 <Label fx:id="tituloFormulario" text="Nueva asignación" styleClass="subtitulo"/>
                 <Label text="Carrera"/>
                 <ComboBox fx:id="comboCarrera" promptText="Selecciona una carrera" maxWidth="Infinity"/>
@@ -31,13 +33,14 @@
                 <ComboBox fx:id="comboMateria" promptText="Selecciona una materia" maxWidth="Infinity"/>
                 <Label text="Semestre"/>
                 <TextField fx:id="campoSemestre"/>
-                <HBox spacing="8">
+                <FlowPane hgap="8" vgap="8">
                     <Button fx:id="botonGuardar" text="Guardar asignación" onAction="#guardar"/>
-                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo"/>
-                </HBox>
-                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="300"/>
-            </VBox>
+                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
+                </FlowPane>
+                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="300" styleClass="mensaje-formulario"/>
+            </VBox></content>
+            </ScrollPane>
         </HBox>
     </VBox>
-    <Label fx:id="estado" wrapText="true"/>
+    <Label fx:id="estado" wrapText="true" styleClass="estado"/>
 </VBox>

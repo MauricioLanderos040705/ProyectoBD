@@ -10,6 +10,7 @@ on:
       - pom.xml
       - sql/**
       - verificacion/VerificarDatosPrueba.java
+      - verificacion/CapturasInterfaz.java
       - .github/workflows/verificar-datos-prueba.yml
   workflow_dispatch:
 
@@ -61,7 +62,7 @@ jobs:
           Path("target/classpath.txt").write_text(":".join(sorted(bibliotecas)), encoding="utf-8")
           PY
           mkdir -p target/verificacion
-          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion verificacion/VerificarDatosPrueba.java
+          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion verificacion/CapturasInterfaz.java verificacion/VerificarDatosPrueba.java
       - name: Cargar ejemplos y comprobar que el esquema conserva los datos
         env:
           MYSQL_CONTAINER: ${{ job.services.mysql.id }}
@@ -70,3 +71,11 @@ jobs:
           docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/esquema.sql
       - name: Verificar datos, cuentas, reportes y portal con JavaFX
         run: xvfb-run -a java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarDatosPrueba
+      - name: Guardar capturas de la interfaz
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: interfaz-linces
+          path: target/capturas
+          if-no-files-found: ignore
+          retention-days: 7

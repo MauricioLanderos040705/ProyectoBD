@@ -82,14 +82,14 @@ public class PrincipalController {
 
         try {
             FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/alumnos.fxml"));
-            Scene escena = new Scene(cargador.load(), 1100, 650);
+            Scene escena = new Scene(cargador.load(), 1180, 760);
             escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
 
             ventanaAlumnos = new Stage();
             ventanaAlumnos.initOwner(botonConexion.getScene().getWindow());
             ventanaAlumnos.setTitle("Alumnos");
-            ventanaAlumnos.setMinWidth(1000);
-            ventanaAlumnos.setMinHeight(620);
+            ventanaAlumnos.setMinWidth(1060);
+            ventanaAlumnos.setMinHeight(680);
             ventanaAlumnos.setScene(escena);
             ventanaAlumnos.show();
         } catch (IOException e) {
@@ -107,14 +107,14 @@ public class PrincipalController {
 
         try {
             FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/profesores.fxml"));
-            Scene escena = new Scene(cargador.load(), 1100, 650);
+            Scene escena = new Scene(cargador.load(), 1180, 760);
             escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
 
             ventanaProfesores = new Stage();
             ventanaProfesores.initOwner(botonConexion.getScene().getWindow());
             ventanaProfesores.setTitle("Profesores");
-            ventanaProfesores.setMinWidth(1000);
-            ventanaProfesores.setMinHeight(620);
+            ventanaProfesores.setMinWidth(1060);
+            ventanaProfesores.setMinHeight(680);
             ventanaProfesores.setScene(escena);
             ventanaProfesores.show();
         } catch (IOException e) {
@@ -132,13 +132,13 @@ public class PrincipalController {
 
         try {
             FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/academico.fxml"));
-            Scene escena = new Scene(cargador.load(), 1100, 700);
+            Scene escena = new Scene(cargador.load(), 1180, 760);
             escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
 
             ventanaAcademico = new Stage();
             ventanaAcademico.initOwner(botonConexion.getScene().getWindow());
             ventanaAcademico.setTitle("Carreras y materias");
-            ventanaAcademico.setMinWidth(1000);
+            ventanaAcademico.setMinWidth(1060);
             ventanaAcademico.setMinHeight(650);
             ventanaAcademico.setScene(escena);
             ventanaAcademico.show();
@@ -340,13 +340,13 @@ public class PrincipalController {
         }
         try {
             FXMLLoader cargador = new FXMLLoader(getClass().getResource("/fxml/usuarios.fxml"));
-            Scene escena = new Scene(cargador.load(), 1100, 650);
+            Scene escena = new Scene(cargador.load(), 1180, 760);
             escena.getStylesheets().add(getClass().getResource("/css/estilos.css").toExternalForm());
             ventanaUsuarios = new Stage();
             ventanaUsuarios.initOwner(botonConexion.getScene().getWindow());
             ventanaUsuarios.setTitle("Cuentas de alumnos");
-            ventanaUsuarios.setMinWidth(1000);
-            ventanaUsuarios.setMinHeight(620);
+            ventanaUsuarios.setMinWidth(1060);
+            ventanaUsuarios.setMinHeight(680);
             ventanaUsuarios.setScene(escena);
             ventanaUsuarios.show();
         } catch (IOException e) {

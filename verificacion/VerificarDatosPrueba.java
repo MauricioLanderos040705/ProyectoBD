@@ -132,9 +132,26 @@ public class VerificarDatosPrueba {
         try {
             enFx(() -> { principal = new Stage(); new App().start(principal); return null; });
             esperarLogin();
+            capturar("01-acceso");
             ingresar("admin", CLAVE_ADMIN);
             esperar(() -> enFx(() -> raiz().lookup("#botonAlumnos") != null
                     && !boton("botonCerrarSesion").isDisabled()));
+            esperar(() -> enFx(() -> texto("estadoDashboard").equals("Totales actualizados.")));
+            capturar("02-dashboard");
+            enFx(() -> {
+                boton("botonAlumnos").fire();
+                return null;
+            });
+            esperar(() -> enFx(() -> {
+                Stage alumnos = ventana("Alumnos");
+                return alumnos != null && alumnos.getScene().getRoot().lookup("#tablaAlumnos") != null
+                        && !alumnos.getScene().getRoot().lookup("#contenido").isDisabled();
+            }));
+            enFx(() -> {
+                CapturasInterfaz.guardar(ventana("Alumnos"), "03-alumnos");
+                ventana("Alumnos").hide();
+                return null;
+            });
             enFx(() -> {
                 comprobar(raiz().lookup("#botonReportes") != null, "El administrador ve reportes.");
                 boton("botonCerrarSesion").fire();
@@ -145,6 +162,7 @@ public class VerificarDatosPrueba {
                 ingresar(String.valueOf(alumno), CLAVE_ALUMNO);
                 esperarPortal();
                 verificarPestanas(new int[]{3, 2, 3, alumno == 3 ? 3 : 4, alumno == 2 ? 2 : 3, alumno == 2 ? 2 : 3});
+                if (alumno == 1) { capturar("04-calificaciones-alumno"); }
                 enFx(() -> {
                     comprobar(raiz().lookup("#botonAlumnos") == null && raiz().lookup("#botonGuardar") == null
                             && raiz().lookup("#botonEliminar") == null, "Portal de consulta.");
@@ -161,6 +179,16 @@ public class VerificarDatosPrueba {
             });
             Platform.exit();
         }
+    }
+
+
+    private static Stage ventana(String titulo) {
+        return (Stage) Window.getWindows().stream()
+                .filter(w -> w instanceof Stage && ((Stage) w).getTitle().equals(titulo)).findFirst().orElse(null);
+    }
+
+    private static void capturar(String nombre) throws Exception {
+        enFx(() -> { CapturasInterfaz.guardar(principal, nombre); return null; });
     }
 
     private static void ingresar(String usuario, String clave) throws Exception {

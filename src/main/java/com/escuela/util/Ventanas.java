@@ -13,7 +13,9 @@ public final class Ventanas {
     }
 
     public static void mostrarLogin(Stage ventana) throws IOException {
-        cargar(ventana, "login.fxml", 560, 560);
+        cargar(ventana, "login.fxml", 1020, 700);
+        ventana.setMinWidth(920);
+        ventana.setMinHeight(640);
     }
 
     public static void mostrarInicio(Stage ventana) throws IOException {
@@ -21,11 +23,13 @@ public final class Ventanas {
             throw new SecurityException("Inicia sesión para continuar.");
         }
         if (Sesion.getUsuario().getRol() == Rol.ADMIN) {
-            cargar(ventana, "principal.fxml", 800, 650);
+            cargar(ventana, "principal.fxml", 1200, 780);
+            ventana.setMinWidth(1080);
+            ventana.setMinHeight(700);
         } else {
-            cargar(ventana, "inicio_alumno.fxml", 1200, 750);
-            ventana.setMinWidth(1000);
-            ventana.setMinHeight(620);
+            cargar(ventana, "inicio_alumno.fxml", 1240, 780);
+            ventana.setMinWidth(1100);
+            ventana.setMinHeight(700);
         }
     }
 
@@ -49,7 +53,7 @@ public final class Ventanas {
         escena.getStylesheets().add(Ventanas.class.getResource("/css/estilos.css").toExternalForm());
         ventana.setMinWidth(0);
         ventana.setMinHeight(0);
-        ventana.setTitle("Sistema Escolar");
+        ventana.setTitle("Linces · Sistema Escolar");
         ventana.setScene(escena);
         ventana.show();
     }

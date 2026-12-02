@@ -7,8 +7,9 @@
       fx:controller="com.escuela.controller.ReportesController" spacing="16" styleClass="modulo">
     <VBox fx:id="contenido" spacing="16" VBox.vgrow="ALWAYS">
         <HBox spacing="20" alignment="CENTER_LEFT">
-            <Label text="Reportes" styleClass="titulo"/>
-            <Button fx:id="botonActualizar" text="Actualizar catálogos" onAction="#recargar"/>
+            <Label text="CONTROL ESCOLAR / LINCES" styleClass="ceja"/>
+        <Label text="Reportes" styleClass="titulo"/>
+            <Button fx:id="botonActualizar" text="Actualizar catálogos" onAction="#recargar" styleClass="secundario"/>
         </HBox>
         <TabPane fx:id="pestanasReportes" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
             <Tab text="Boleta">
@@ -85,5 +86,5 @@
             </Tab>
         </TabPane>
     </VBox>
-    <Label fx:id="estado" wrapText="true"/>
+    <Label fx:id="estado" wrapText="true" styleClass="estado"/>
 </VBox>

@@ -1,66 +1,132 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.layout.FlowPane?>
-<?import javafx.scene.layout.TilePane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.escuela.ui.Insignia?>
+<?import javafx.scene.shape.SVGPath?>
 
-<ScrollPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.escuela.controller.PrincipalController"
-            fitToWidth="true" fitToHeight="true" hbarPolicy="NEVER">
-    <content>
-        <VBox spacing="18" styleClass="inicio">
-            <FlowPane hgap="20" vgap="10" alignment="CENTER_LEFT">
-                <Label text="Sistema Escolar" styleClass="titulo"/>
-                <Button fx:id="botonActualizar" text="Actualizar totales" onAction="#actualizarTotales"/>
-            </FlowPane>
-            <FlowPane hgap="15" vgap="10" alignment="CENTER_LEFT">
-                <Label fx:id="usuarioActual"/>
-                <Button fx:id="botonCerrarSesion" text="Cerrar sesión" onAction="#cerrarSesion"/>
-            </FlowPane>
-            <TilePane prefColumns="3" hgap="12" vgap="12">
-                <VBox spacing="8" prefWidth="210" styleClass="tarjeta-total">
-                    <Label text="Alumnos"/>
-                    <Label fx:id="totalAlumnos" text="—" styleClass="valor-total"/>
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.escuela.controller.PrincipalController">
+    <left>
+        <VBox prefWidth="240" minWidth="240" maxWidth="240" styleClass="barra-lateral">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Insignia prefWidth="60" prefHeight="60" maxWidth="60" maxHeight="60"/>
+                <VBox spacing="3"><Label text="Linces" styleClass="marca"/><Label text="TECNM EN CELAYA" styleClass="marca-detalle"/></VBox>
+            </HBox>
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS">
+                <VBox spacing="2">
+                    <Label text="CONTROL ESCOLAR" styleClass="seccion-nav"/>
+                    <Label text="Vista general" styleClass="nav, nav-activo" maxWidth="Infinity"/>
+                    <Label text="COMUNIDAD" styleClass="seccion-nav"/>
+                <Button fx:id="botonAlumnos" text="Alumnos" onAction="#abrirAlumnos" styleClass="nav" wrapText="true" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><SVGPath content="M5 21 V18 Q5 14 12 14 Q19 14 19 18 V21 M12 11 A4 4 0 1 0 12 3 A4 4 0 1 0 12 11" fill="TRANSPARENT" strokeWidth="1.5" styleClass="icono"/></graphic>
+                </Button>
+                <Button fx:id="botonProfesores" text="Profesores" onAction="#abrirProfesores" styleClass="nav" wrapText="true" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><SVGPath content="M3 4 H21 V16 H15 M7 9 A3 3 0 1 0 7 3 A3 3 0 1 0 7 9 M2 21 V16 Q2 12 7 12 Q12 12 12 16 V21 M12 13 L17 8" fill="TRANSPARENT" strokeWidth="1.5" styleClass="icono"/></graphic>
+                </Button>
+                    <Label text="GESTIÓN ACADÉMICA" styleClass="seccion-nav"/>
+                <Button fx:id="botonAcademico" text="Carreras y materias" onAction="#abrirAcademico" styleClass="nav" wrapText="true" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><SVGPath content="M12 5 Q7 2 2 4 V20 Q7 18 12 21 Q17 18 22 20 V4 Q17 2 12 5 V21" fill="TRANSPARENT" strokeWidth="1.5" styleClass="icono"/></graphic>
+                </Button>
+                <Button fx:id="botonGruposHorarios" text="Grupos y horarios" onAction="#abrirGruposHorarios" styleClass="nav" wrapText="true" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><SVGPath content="M5 3 V7 M19 3 V7 M3 10 H21 M3 5 H21 V22 H3 Z M8 14 H10 M14 14 H16 M8 18 H10 M14 18 H16" fill="TRANSPARENT" strokeWidth="1.5" styleClass="icono"/></graphic>
+                </Button>
+                <Button fx:id="botonInscripciones" text="Inscripciones" onAction="#abrirInscripciones" styleClass="nav" wrapText="true" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><SVGPath content="M7 3 H17 V6 H7 Z M7 4 H4 V22 H20 V4 H17 M8 12 L10 14 L16 10 M8 18 H16" fill="TRANSPARENT" strokeWidth="1.5" styleClass="icono"/></graphic>
+                </Button>
+                <Button fx:id="botonEvaluaciones" text="Calificaciones y asistencias" onAction="#abrirEvaluaciones" styleClass="nav" wrapText="true" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><SVGPath content="M4 3 H16 L20 7 V22 H4 Z M16 3 V8 H20 M8 12 H16 M8 16 H12 M8 19 H16" fill="TRANSPARENT" strokeWidth="1.5" styleClass="icono"/></graphic>
+                </Button>
+                    <Label text="ADMINISTRACIÓN" styleClass="seccion-nav"/>
+                <Button fx:id="botonPagos" text="Pagos" onAction="#abrirPagos" styleClass="nav" wrapText="true" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><SVGPath content="M3 5 H21 V21 H3 Z M3 10 H21 M7 15 H12 M16 15 H18 M7 18 H10" fill="TRANSPARENT" strokeWidth="1.5" styleClass="icono"/></graphic>
+                </Button>
+                <Button fx:id="botonCatalogos" text="Catálogos" onAction="#abrirCatalogos" styleClass="nav" wrapText="true" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><SVGPath content="M3 3 H10 V10 H3 Z M14 3 H21 V10 H14 Z M3 14 H10 V21 H3 Z M14 14 H21 V21 H14 Z" fill="TRANSPARENT" strokeWidth="1.5" styleClass="icono"/></graphic>
+                </Button>
+                <Button fx:id="botonReportes" text="Reportes" onAction="#abrirReportes" styleClass="nav" wrapText="true" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><SVGPath content="M3 3 V21 H22 M7 17 V12 H10 V17 M13 17 V8 H16 V17 M19 17 V4 H22 V17" fill="TRANSPARENT" strokeWidth="1.5" styleClass="icono"/></graphic>
+                </Button>
+                <Button fx:id="botonUsuarios" text="Cuentas de alumnos" onAction="#abrirUsuarios" styleClass="nav" wrapText="true" maxWidth="Infinity" graphicTextGap="12">
+                    <graphic><SVGPath content="M9 12 A4 4 0 1 0 9 4 A4 4 0 1 0 9 12 M3 22 V19 Q3 15 9 15 Q13 15 14 17 M18 13 A3 3 0 1 0 18 7 A3 3 0 1 0 18 13 M18 13 V21 M18 18 H22" fill="TRANSPARENT" strokeWidth="1.5" styleClass="icono"/></graphic>
+                </Button>
                 </VBox>
-                <VBox spacing="8" prefWidth="210" styleClass="tarjeta-total">
-                    <Label text="Profesores"/>
-                    <Label fx:id="totalProfesores" text="—" styleClass="valor-total"/>
-                </VBox>
-                <VBox spacing="8" prefWidth="210" styleClass="tarjeta-total">
-                    <Label text="Grupos"/>
-                    <Label fx:id="totalGrupos" text="—" styleClass="valor-total"/>
-                </VBox>
-                <VBox spacing="8" prefWidth="210" styleClass="tarjeta-total">
-                    <Label text="Inscripciones"/>
-                    <Label fx:id="totalInscripciones" text="—" styleClass="valor-total"/>
-                </VBox>
-                <VBox spacing="8" prefWidth="210" styleClass="tarjeta-total">
-                    <Label text="Pagos registrados"/>
-                    <Label fx:id="totalPagos" text="—" styleClass="valor-total"/>
-                </VBox>
-                <VBox spacing="8" prefWidth="210" styleClass="tarjeta-total">
-                    <Label text="Importe recibido"/>
-                    <Label fx:id="importeRecibido" text="—" styleClass="valor-total"/>
-                </VBox>
-            </TilePane>
-            <Label fx:id="estadoDashboard" wrapText="true"/>
-            <FlowPane hgap="10" vgap="10">
-                <Button fx:id="botonAlumnos" text="Alumnos" onAction="#abrirAlumnos"/>
-                <Button fx:id="botonProfesores" text="Profesores" onAction="#abrirProfesores"/>
-                <Button fx:id="botonAcademico" text="Carreras y materias" onAction="#abrirAcademico"/>
-                <Button fx:id="botonGruposHorarios" text="Grupos y horarios" onAction="#abrirGruposHorarios"/>
-                <Button fx:id="botonInscripciones" text="Inscripciones" onAction="#abrirInscripciones"/>
-                <Button fx:id="botonEvaluaciones" text="Calificaciones y asistencias" onAction="#abrirEvaluaciones"/>
-                <Button fx:id="botonPagos" text="Pagos" onAction="#abrirPagos"/>
-                <Button fx:id="botonCatalogos" text="Catálogos" onAction="#abrirCatalogos"/>
-                <Button fx:id="botonReportes" text="Reportes" onAction="#abrirReportes"/>
-                <Button fx:id="botonUsuarios" text="Cuentas de alumnos" onAction="#abrirUsuarios"/>
-            </FlowPane>
-            <Button fx:id="botonConexion" text="Probar conexión con MySQL" onAction="#probarConexion"/>
-            <Label fx:id="estadoConexion" text="Conexión pendiente de comprobar." wrapText="true"/>
+            </ScrollPane>
+            <Label fx:id="usuarioActual" styleClass="usuario-lateral" wrapText="true"/>
+            <Button fx:id="botonCerrarSesion" text="Cerrar sesión" onAction="#cerrarSesion" styleClass="nav" wrapText="true" maxWidth="Infinity"/>
         </VBox>
-    </content>
-</ScrollPane>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER">
+            <VBox spacing="22" styleClass="inicio">
+                <VBox spacing="8" styleClass="cabecera">
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="LINCES / CONTROL ESCOLAR" styleClass="ceja"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="ADMINISTRADOR" styleClass="etiqueta-rol"/>
+                    </HBox>
+                    <Label text="Vista general" styleClass="titulo"/>
+                    <Label text="La actividad de tu comunidad, en un solo lugar." styleClass="texto-secundario"/>
+                </VBox>
+                <HBox alignment="CENTER_LEFT" spacing="12">
+                    <Label text="Resumen de la escuela" styleClass="subtitulo"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="botonActualizar" text="Actualizar totales" onAction="#actualizarTotales" styleClass="secundario"/>
+                </HBox>
+                <TilePane prefColumns="3" hgap="12" vgap="12">
+                        <VBox prefWidth="248" spacing="9" styleClass="tarjeta-total">
+                            <Label text="01 / COMUNIDAD" styleClass="numero-total"/>
+                            <Label fx:id="totalAlumnos" text="—" styleClass="valor-total"/>
+                            <Label text="Alumnos registrados"/>
+                        </VBox>
+                        <VBox prefWidth="248" spacing="9" styleClass="tarjeta-total">
+                            <Label text="02 / DOCENCIA" styleClass="numero-total"/>
+                            <Label fx:id="totalProfesores" text="—" styleClass="valor-total"/>
+                            <Label text="Profesores"/>
+                        </VBox>
+                        <VBox prefWidth="248" spacing="9" styleClass="tarjeta-total">
+                            <Label text="03 / OFERTA" styleClass="numero-total"/>
+                            <Label fx:id="totalGrupos" text="—" styleClass="valor-total"/>
+                            <Label text="Grupos"/>
+                        </VBox>
+                        <VBox prefWidth="248" spacing="9" styleClass="tarjeta-total">
+                            <Label text="04 / TRAYECTORIA" styleClass="numero-total"/>
+                            <Label fx:id="totalInscripciones" text="—" styleClass="valor-total"/>
+                            <Label text="Inscripciones"/>
+                        </VBox>
+                        <VBox prefWidth="248" spacing="9" styleClass="tarjeta-total">
+                            <Label text="05 / MOVIMIENTOS" styleClass="numero-total"/>
+                            <Label fx:id="totalPagos" text="—" styleClass="valor-total"/>
+                            <Label text="Pagos registrados"/>
+                        </VBox>
+                        <VBox prefWidth="248" spacing="9" styleClass="tarjeta-total, tarjeta-importe">
+                            <Label text="06 / TESORERÍA" styleClass="numero-total"/>
+                            <Label fx:id="importeRecibido" text="—" styleClass="valor-total"/>
+                            <Label text="Importe recibido · MXN"/>
+                        </VBox>
+                </TilePane>
+                <Label fx:id="estadoDashboard" wrapText="true" styleClass="estado"/>
+                <VBox spacing="12">
+                    <Label text="Accesos directos" styleClass="subtitulo"/>
+                    <FlowPane hgap="10" vgap="10">
+                        <Button text="Inscribir un alumno  →" onAction="#abrirInscripciones" styleClass="acceso-rapido"/>
+                        <Button text="Capturar calificaciones  →" onAction="#abrirEvaluaciones" styleClass="acceso-rapido"/>
+                        <Button text="Consultar reportes  →" onAction="#abrirReportes" styleClass="acceso-rapido"/>
+                    </FlowPane>
+                </VBox>
+                <VBox spacing="7" styleClass="nota-campus">
+                    <Label text="UN MISMO CAMPUS. CADA TRAYECTORIA." styleClass="ceja"/>
+                    <Label text="Administra la información escolar desde el menú lateral. Cada alumno consulta su carrera, sus materias y su avance desde su propio portal." wrapText="true"/>
+                </VBox>
+                <VBox spacing="6" styleClass="pie-inicio">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <Label text="Sistema Escolar · TecNM en Celaya" styleClass="texto-secundario"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="botonConexion" text="Comprobar conexión" onAction="#probarConexion" styleClass="enlace"/>
+                    </HBox>
+                    <Label fx:id="estadoConexion" text="Conexión pendiente de comprobar." wrapText="true" styleClass="estado"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>
