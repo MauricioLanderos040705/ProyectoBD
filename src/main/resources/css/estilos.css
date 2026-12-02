@@ -10,7 +10,7 @@
 }
 .label { -fx-text-fill: #183E30; }
 .titulo {
-    -fx-font-family: "Georgia";
+    -fx-font-family: "Serif";
     -fx-font-size: 30px;
     -fx-text-fill: #002B20;
 }
@@ -120,15 +120,15 @@
 .estado { -fx-font-size: 12px; -fx-text-fill: #4E6755; -fx-padding: 6 0 0 0; }
 .mensaje-formulario { -fx-font-size: 12px; -fx-text-fill: #835A26; }
 .barra-lateral { -fx-background-color: #002B20; -fx-padding: 24 18; -fx-border-color: transparent #C9AA71 transparent transparent; -fx-border-width: 0 1 0 0; }
-.marca { -fx-text-fill: #F5F0DF; -fx-font-family: "Georgia"; -fx-font-size: 25px; }
+.marca { -fx-text-fill: #F5F0DF; -fx-font-family: "Serif"; -fx-font-size: 25px; }
 .marca-detalle { -fx-text-fill: #CAB994; -fx-font-size: 10px; }
-.seccion-nav { -fx-text-fill: #BDAF88; -fx-font-size: 10px; -fx-padding: 20 12 7 12; -fx-font-weight: bold; }
+.seccion-nav { -fx-text-fill: #BDAF88; -fx-font-size: 10px; -fx-padding: 12 12 5 12; -fx-font-weight: bold; }
 .nav {
     -fx-background-color: transparent;
     -fx-text-fill: #E3E8D8;
     -fx-alignment: CENTER_LEFT;
     -fx-font-weight: normal;
-    -fx-padding: 10 12;
+    -fx-padding: 8 12;
     -fx-background-radius: 4;
     -fx-font-size: 12px;
     -fx-max-width: Infinity;
@@ -141,7 +141,7 @@
 .etiqueta-rol { -fx-text-fill: #4D624E; -fx-font-size: 10px; -fx-font-weight: bold; -fx-background-color: #E5E9DA; -fx-padding: 6 10; -fx-background-radius: 3; }
 .tarjeta-total { -fx-padding: 20; -fx-background-color: #FFFDFA; -fx-border-color: #D5DACA; -fx-border-radius: 5; -fx-background-radius: 5; }
 .tarjeta-total .label { -fx-text-fill: #65735E; -fx-font-size: 12px; }
-.tarjeta-total .valor-total { -fx-font-family: "Georgia"; -fx-font-size: 38px; -fx-text-fill: #002B20; }
+.tarjeta-total .valor-total { -fx-font-family: "Serif"; -fx-font-size: 38px; -fx-text-fill: #002B20; }
 .tarjeta-total .numero-total { -fx-text-fill: #A68C5A; -fx-font-size: 10px; -fx-font-weight: bold; }
 .tarjeta-importe { -fx-background-color: #002B20; -fx-border-color: #002B20; }
 .tarjeta-importe .label { -fx-text-fill: #CAB994; }
@@ -155,7 +155,7 @@
 .enlace:hover { -fx-background-color: transparent; -fx-text-fill: #002B20; -fx-underline: true; }
 .acceso-marca { -fx-background-color: #002B20; -fx-padding: 40; -fx-border-color: transparent #C9AA71 transparent transparent; -fx-border-width: 0 2 0 0; }
 .acceso-marca .marca { -fx-font-size: 42px; }
-.acceso-marca .lema { -fx-text-fill: #E0D5B9; -fx-font-family: "Georgia"; -fx-font-size: 22px; }
+.acceso-marca .lema { -fx-text-fill: #E0D5B9; -fx-font-family: "Serif"; -fx-font-size: 22px; }
 .acceso-marca .ceja { -fx-text-fill: #C9AA71; }
 .acceso-marca .texto-secundario { -fx-text-fill: #AABCAA; }
 .acceso-formulario { -fx-padding: 40 46; -fx-background-color: #F5F2E9; }
@@ -177,3 +177,8 @@
 .dialog-pane { -fx-background-color: #F5F2E9; -fx-padding: 20; }
 .dialog-pane:header .header-panel { -fx-background-color: #E9EBDD; }
 .tooltip { -fx-background-color: #002B20; -fx-text-fill: #FFFDFA; -fx-font-size: 12px; }
+
+/* El texto conserva el significado, además del color. */
+.table-view .table-cell.estado-aprobada { -fx-text-fill: #1D6A42; -fx-font-weight: bold; }
+.table-view .table-cell.estado-reprobada { -fx-text-fill: #A44135; -fx-font-weight: bold; }
+.table-view .table-cell.estado-pendiente { -fx-text-fill: #88631E; -fx-font-weight: bold; }

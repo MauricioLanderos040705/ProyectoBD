@@ -28,22 +28,24 @@
                 </columns>
             </TableView>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="340" minWidth="340" maxWidth="340" styleClass="panel-formulario">
-                <content><VBox spacing="8" styleClass="formulario">
-                <Label fx:id="tituloFormulario" text="Nuevo horario" styleClass="subtitulo"/>
-                <Label text="Grupo"/>
-                <ComboBox fx:id="comboGrupo" promptText="Selecciona un grupo" maxWidth="Infinity"/>
-                <Label text="Día"/>
-                <ComboBox fx:id="comboDia" promptText="Selecciona un día" maxWidth="Infinity"/>
-                <Label text="Hora de inicio"/>
-                <TextField fx:id="campoInicio" promptText="HH:mm"/>
-                <Label text="Hora de fin"/>
-                <TextField fx:id="campoFin" promptText="HH:mm"/>
-                <FlowPane hgap="8" vgap="8">
-                    <Button fx:id="botonGuardar" text="Guardar horario" onAction="#guardar"/>
-                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
-                </FlowPane>
-                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="310" styleClass="mensaje-formulario"/>
-            </VBox></content>
+                <content>
+                    <VBox spacing="8" styleClass="formulario">
+                        <Label fx:id="tituloFormulario" text="Nuevo horario" styleClass="subtitulo"/>
+                        <Label text="Grupo"/>
+                        <ComboBox fx:id="comboGrupo" promptText="Selecciona un grupo" maxWidth="Infinity"/>
+                        <Label text="Día"/>
+                        <ComboBox fx:id="comboDia" promptText="Selecciona un día" maxWidth="Infinity"/>
+                        <Label text="Hora de inicio"/>
+                        <TextField fx:id="campoInicio" promptText="HH:mm"/>
+                        <Label text="Hora de fin"/>
+                        <TextField fx:id="campoFin" promptText="HH:mm"/>
+                        <FlowPane hgap="8" vgap="8">
+                            <Button fx:id="botonGuardar" text="Guardar horario" onAction="#guardar"/>
+                            <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
+                        </FlowPane>
+                        <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="310" styleClass="mensaje-formulario"/>
+                    </VBox>
+                </content>
             </ScrollPane>
         </HBox>
     </VBox>

@@ -25,20 +25,22 @@
                 </columns>
             </TableView>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="340" minWidth="340" maxWidth="340" styleClass="panel-formulario">
-                <content><VBox spacing="8" styleClass="formulario">
-                <Label fx:id="tituloFormulario" text="Nuevo periodo" styleClass="subtitulo"/>
-                <Label text="Nombre"/>
-                <TextField fx:id="campoNombre"/>
-                <Label text="Inicio"/>
-                <DatePicker fx:id="fechaInicio" maxWidth="Infinity"/>
-                <Label text="Fin"/>
-                <DatePicker fx:id="fechaFin" maxWidth="Infinity"/>
-                <FlowPane hgap="8" vgap="8">
-                    <Button fx:id="botonGuardar" text="Guardar periodo" onAction="#guardar"/>
-                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
-                </FlowPane>
-                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="310" styleClass="mensaje-formulario"/>
-            </VBox></content>
+                <content>
+                    <VBox spacing="8" styleClass="formulario">
+                        <Label fx:id="tituloFormulario" text="Nuevo periodo" styleClass="subtitulo"/>
+                        <Label text="Nombre"/>
+                        <TextField fx:id="campoNombre"/>
+                        <Label text="Inicio"/>
+                        <DatePicker fx:id="fechaInicio" maxWidth="Infinity"/>
+                        <Label text="Fin"/>
+                        <DatePicker fx:id="fechaFin" maxWidth="Infinity"/>
+                        <FlowPane hgap="8" vgap="8">
+                            <Button fx:id="botonGuardar" text="Guardar periodo" onAction="#guardar"/>
+                            <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
+                        </FlowPane>
+                        <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="310" styleClass="mensaje-formulario"/>
+                    </VBox>
+                </content>
             </ScrollPane>
         </HBox>
     </VBox>

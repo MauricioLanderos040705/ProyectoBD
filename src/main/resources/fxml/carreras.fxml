@@ -24,18 +24,20 @@
                 </columns>
             </TableView>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="340" minWidth="340" maxWidth="340" styleClass="panel-formulario">
-                <content><VBox spacing="8" styleClass="formulario">
-                <Label fx:id="tituloFormulario" text="Nueva carrera" styleClass="subtitulo"/>
-                <Label text="Nombre"/>
-                <TextField fx:id="campoNombre"/>
-                <Label text="Duración en semestres"/>
-                <TextField fx:id="campoDuracion"/>
-                <FlowPane hgap="8" vgap="8">
-                    <Button fx:id="botonGuardar" text="Guardar carrera" onAction="#guardar"/>
-                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
-                </FlowPane>
-                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="300" styleClass="mensaje-formulario"/>
-            </VBox></content>
+                <content>
+                    <VBox spacing="8" styleClass="formulario">
+                        <Label fx:id="tituloFormulario" text="Nueva carrera" styleClass="subtitulo"/>
+                        <Label text="Nombre"/>
+                        <TextField fx:id="campoNombre"/>
+                        <Label text="Duración en semestres"/>
+                        <TextField fx:id="campoDuracion"/>
+                        <FlowPane hgap="8" vgap="8">
+                            <Button fx:id="botonGuardar" text="Guardar carrera" onAction="#guardar"/>
+                            <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
+                        </FlowPane>
+                        <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="300" styleClass="mensaje-formulario"/>
+                    </VBox>
+                </content>
             </ScrollPane>
         </HBox>
     </VBox>

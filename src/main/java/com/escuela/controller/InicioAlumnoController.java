@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.ui.EstilosTabla;
+
 import com.escuela.dao.PortalAlumnoDAO;
 import com.escuela.dao.impl.PortalAlumnoDAOImpl;
 import com.escuela.model.Grupo;
@@ -122,6 +124,7 @@ public class InicioAlumnoController {
         calificacionParcial4.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getCalificaciones().getParcial4()));
         calificacionPromedio.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getCalificaciones().getPromedio()));
         calificacionEstado.setCellValueFactory(f -> new ReadOnlyStringWrapper(f.getValue().getCalificaciones().getEstado()));
+        EstilosTabla.mostrarEstado(calificacionEstado);
         tablaMaterias.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         tablaProfesores.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
         tablaGrupos.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);

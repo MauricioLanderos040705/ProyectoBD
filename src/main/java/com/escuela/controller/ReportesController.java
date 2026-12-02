@@ -1,5 +1,7 @@
 package com.escuela.controller;
 
+import com.escuela.ui.EstilosTabla;
+
 import com.escuela.util.Sesion;
 
 import com.escuela.dao.AlumnoDAO;
@@ -88,6 +90,7 @@ public class ReportesController {
         boletaParcial4.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getParcial4()));
         boletaPromedio.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getPromedio()));
         boletaEstado.setCellValueFactory(f -> new ReadOnlyStringWrapper(f.getValue().getEstado()));
+        EstilosTabla.mostrarEstado(boletaEstado);
         grupoInscripcion.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getInscripcionId()));
         grupoAlumnoId.setCellValueFactory(f -> new ReadOnlyObjectWrapper<>(f.getValue().getAlumnoId()));
         grupoAlumno.setCellValueFactory(f -> new ReadOnlyStringWrapper(f.getValue().getAlumno()));

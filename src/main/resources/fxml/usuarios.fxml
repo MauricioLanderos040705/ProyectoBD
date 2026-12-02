@@ -25,22 +25,24 @@
                 </columns>
             </TableView>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="340" minWidth="340" maxWidth="340" styleClass="panel-formulario">
-                <content><VBox spacing="8" styleClass="formulario">
-                <Label fx:id="tituloFormulario" text="Nueva cuenta de alumno" styleClass="subtitulo" wrapText="true"/>
-                <Label text="Alumno"/>
-                <ComboBox fx:id="comboAlumno" promptText="Selecciona un alumno" maxWidth="Infinity"/>
-                <Label text="Usuario de acceso (ID del alumno)"/>
-                <Label fx:id="nombreUsuario" text="Selecciona un alumno."/>
-                <Label text="Nueva contraseña"/>
-                <PasswordField fx:id="campoClave" promptText="Entre 8 y 128 caracteres"/>
-                <Label text="Confirmar contraseña"/>
-                <PasswordField fx:id="campoConfirmacion"/>
-                <VBox spacing="8">
-                    <Button fx:id="botonGuardar" text="Crear cuenta" onAction="#guardar"/>
-                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
-                </VBox>
-                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="310" styleClass="mensaje-formulario"/>
-            </VBox></content>
+                <content>
+                    <VBox spacing="8" styleClass="formulario">
+                        <Label fx:id="tituloFormulario" text="Nueva cuenta de alumno" styleClass="subtitulo" wrapText="true"/>
+                        <Label text="Alumno"/>
+                        <ComboBox fx:id="comboAlumno" promptText="Selecciona un alumno" maxWidth="Infinity"/>
+                        <Label text="Usuario de acceso (ID del alumno)"/>
+                        <Label fx:id="nombreUsuario" text="Selecciona un alumno."/>
+                        <Label text="Nueva contraseña"/>
+                        <PasswordField fx:id="campoClave" promptText="Entre 8 y 128 caracteres"/>
+                        <Label text="Confirmar contraseña"/>
+                        <PasswordField fx:id="campoConfirmacion"/>
+                        <VBox spacing="8">
+                            <Button fx:id="botonGuardar" text="Crear cuenta" onAction="#guardar"/>
+                            <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
+                        </VBox>
+                        <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="310" styleClass="mensaje-formulario"/>
+                    </VBox>
+                </content>
             </ScrollPane>
         </HBox>
     </VBox>

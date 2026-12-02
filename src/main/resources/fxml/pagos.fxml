@@ -27,22 +27,24 @@
                 </columns>
             </TableView>
             <ScrollPane fitToWidth="true" hbarPolicy="NEVER" prefWidth="340" minWidth="340" maxWidth="340" styleClass="panel-formulario">
-                <content><VBox spacing="8" styleClass="formulario">
-                <Label fx:id="tituloFormulario" text="Nuevo pago" styleClass="subtitulo"/>
-                <Label text="Alumno"/>
-                <ComboBox fx:id="comboAlumno" promptText="Selecciona un alumno" maxWidth="Infinity"/>
-                <Label text="Concepto de pago"/>
-                <ComboBox fx:id="comboConcepto" promptText="Selecciona un concepto" maxWidth="Infinity"/>
-                <Label text="Monto recibido"/>
-                <TextField fx:id="campoMonto" promptText="Ejemplo 1500.00"/>
-                <Label text="Fecha"/>
-                <DatePicker fx:id="fechaPago" maxWidth="Infinity"/>
-                <FlowPane hgap="8" vgap="8">
-                    <Button fx:id="botonGuardar" text="Guardar pago" onAction="#guardar"/>
-                    <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
-                </FlowPane>
-                <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="310" styleClass="mensaje-formulario"/>
-            </VBox></content>
+                <content>
+                    <VBox spacing="8" styleClass="formulario">
+                        <Label fx:id="tituloFormulario" text="Nuevo pago" styleClass="subtitulo"/>
+                        <Label text="Alumno"/>
+                        <ComboBox fx:id="comboAlumno" promptText="Selecciona un alumno" maxWidth="Infinity"/>
+                        <Label text="Concepto de pago"/>
+                        <ComboBox fx:id="comboConcepto" promptText="Selecciona un concepto" maxWidth="Infinity"/>
+                        <Label text="Monto recibido"/>
+                        <TextField fx:id="campoMonto" promptText="Ejemplo 1500.00"/>
+                        <Label text="Fecha"/>
+                        <DatePicker fx:id="fechaPago" maxWidth="Infinity"/>
+                        <FlowPane hgap="8" vgap="8">
+                            <Button fx:id="botonGuardar" text="Guardar pago" onAction="#guardar"/>
+                            <Button fx:id="botonNuevo" text="Nuevo" onAction="#nuevo" styleClass="secundario"/>
+                        </FlowPane>
+                        <Label fx:id="mensajeFormulario" wrapText="true" maxWidth="310" styleClass="mensaje-formulario"/>
+                    </VBox>
+                </content>
             </ScrollPane>
         </HBox>
     </VBox>
