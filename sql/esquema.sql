@@ -1,4 +1,4 @@
--- 1. Crear la base completa del Sistema Escolar (MySQL 8.0.16 o posterior).
+-- Base de datos del Sistema Escolar (MySQL 8.0.16 o posterior).
 -- Incluye 16 tablas, restricciones, usuarios y 3 vistas.
 -- Ejecutar completo después de eliminar la base anterior si se desea empezar de cero.
 -- Este archivo no elimina datos ni necesita otros scripts.
@@ -133,8 +133,8 @@ CREATE TABLE IF NOT EXISTS calificaciones (
     nota DECIMAL(5, 2) NOT NULL,
     FOREIGN KEY (inscripcion_id) REFERENCES inscripciones (id),
     UNIQUE (inscripcion_id, parcial),
-    CONSTRAINT chk_calificaciones_parcial CHECK (parcial BETWEEN 1 AND 4),
-    CONSTRAINT chk_calificaciones_nota CHECK (nota BETWEEN 0 AND 100)
+    CHECK (parcial BETWEEN 1 AND 4),
+    CHECK (nota BETWEEN 0 AND 100)
 ) ENGINE = InnoDB;
 
 CREATE TABLE IF NOT EXISTS asistencias (
@@ -174,7 +174,7 @@ CREATE TABLE IF NOT EXISTS usuarios (
     )
 ) ENGINE = InnoDB;
 
--- Consultas compartidas del portal y la boleta. Los DAO aplican los filtros de sesión.
+-- Vistas para el portal y la boleta (los DAO aplican los filtros de sesión).
 
 CREATE OR REPLACE SQL SECURITY INVOKER VIEW v_materias_carrera AS
 SELECT pe.carrera_id, pe.semestre,
