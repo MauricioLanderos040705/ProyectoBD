@@ -207,7 +207,7 @@ public class VerificarEliminaciones {
     }
 
     private static void prepararDatos() throws Exception {
-        // Base nueva del workflow: esquema.sql y datos_prueba.sql.
+        // Base nueva del workflow con los datos mínimos de DatosVerificacion.
         try (Connection conexion = ConexionBD.getConexion(); Statement sql = conexion.createStatement()) {
             sql.executeUpdate("INSERT INTO carreras VALUES (2, 'Carrera conservada', 8)");
             sql.executeUpdate("INSERT INTO departamentos VALUES (2, 'Departamento conservado')");

@@ -51,7 +51,7 @@ public class PortalAlumnoDAOImpl implements PortalAlumnoDAO {
                 }
                 if (error instanceof SQLException sql
                         && (sql.getErrorCode() == 1146 || sql.getErrorCode() == 1356)) {
-                    throw new IllegalArgumentException("Ejecuta sql/vistas_alumno.sql y vuelve a actualizar.", error);
+                    throw new IllegalArgumentException("La base está incompleta. Revisa su creación con sql/esquema.sql y vuelve a actualizar.", error);
                 }
                 throw error;
             }

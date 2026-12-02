@@ -1,4 +1,7 @@
--- Esquema del sistema escolar para MySQL 8.0.16 o posterior.
+-- 1. Crear la base completa del Sistema Escolar (MySQL 8.0.16 o posterior).
+-- Incluye 16 tablas, restricciones, usuarios y 3 vistas.
+-- Ejecutar completo después de eliminar la base anterior si se desea empezar de cero.
+-- Este archivo no elimina datos ni necesita otros scripts.
 
 CREATE DATABASE IF NOT EXISTS escuela
     CHARACTER SET utf8mb4

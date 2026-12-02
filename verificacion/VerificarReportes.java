@@ -43,7 +43,7 @@ public class VerificarReportes {
     }
 
     private static void prepararDatos() throws Exception {
-        // La verificación usa una base nueva creada por el workflow y el archivo datos_prueba.sql.
+        // La verificación usa una base nueva y los datos mínimos de DatosVerificacion.
         try (Connection conexion = ConexionBD.getConexion(); Statement consulta = conexion.createStatement()) {
             consulta.executeUpdate("""
                     INSERT INTO alumnos (id, nombre, apellidos, fecha_nacimiento, correo, carrera_id)

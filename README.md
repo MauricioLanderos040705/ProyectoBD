@@ -40,42 +40,28 @@ JavaFX y el conector JDBC ya están definidos en `pom.xml`; Maven descarga esas 
 4. Revisa **Action Output** y continúa con el siguiente archivo cuando termine correctamente.
 5. Actualiza el panel **SCHEMAS** para ver la base `escuela`.
 
-Cada archivo incluye `USE escuela`. Ejecuta también las líneas `DELIMITER` cuando formen parte del script. Workbench distingue entre ejecutar el script y ejecutar únicamente la instrucción donde está el cursor. [Referencia de Workbench](https://dev.mysql.com/doc/workbench/en/wb-sql-editor-toolbar.html).
+Cada archivo incluye `USE escuela`. Workbench distingue entre ejecutar el script completo y ejecutar únicamente la instrucción donde está el cursor. [Referencia de Workbench](https://dev.mysql.com/doc/workbench/en/wb-sql-editor-toolbar.html).
 
-Elige el procedimiento que corresponda a tu base.
-
-### A. Instalación nueva
+La carpeta `sql` contiene únicamente estos dos archivos:
 
 | Orden | Archivo | Uso |
 | --- | --- | --- |
-| 1 | [sql/esquema.sql](sql/esquema.sql) | Crea `escuela`, las 16 tablas, los usuarios, las calificaciones de 0 a 100 y las tres vistas. |
-| 2, opcional | [sql/datos_prueba.sql](sql/datos_prueba.sql) | Agrega datos ficticios para comenzar. Ejecútalo una sola vez en una base de pruebas nueva. |
+| 1 | [sql/esquema.sql](sql/esquema.sql) | Crea la base completa: 16 tablas, relaciones, restricciones, usuarios y tres vistas. |
+| 2, opcional | [sql/datos_prueba.sql](sql/datos_prueba.sql) | Inserta ejemplos en las 16 tablas y cuentas para probar ambos roles. |
 
-El esquema actual ya incluye las actualizaciones. Puedes comenzar con una base vacía y capturar los datos desde la app.
+Para reemplazar tu base anterior, cierra la app y elimina la base `escuela` desde Workbench. Esto elimina sus registros; conserva primero cualquier dato que necesites. Después ejecuta `esquema.sql` y, si quieres los ejemplos, `datos_prueba.sql`.
 
-Los datos de prueba incluyen a Sofía Rivera Luna, al profesor Daniel Torres Vega, una carrera, una materia en su plan, un grupo, una inscripción y dos conceptos de pago. Las cuentas de acceso, horarios, notas, asistencias y pagos recibidos se capturan desde la aplicación.
+`esquema.sql` construye la versión actual desde cero y no incluye un `DROP DATABASE`. No convierte estructuras antiguas. El segundo archivo se ejecuta **una sola vez sobre una base recién creada y vacía**, para evitar duplicados.
 
-### B. Actualizar una base que ya utilizabas
+Los ejemplos incluyen dos carreras, tres alumnos, tres profesores, cinco materias y grupos, seis horarios y ocho inscripciones. Matemáticas pertenece a las dos carreras. Hay notas aprobadas, reprobadas y pendientes, asistencias y siete pagos recibidos por un total de **5400.00**.
 
-Cierra la app y actualiza `main` en IntelliJ. Ejecuta estos archivos completos, en este orden:
-
-| Orden | Archivo | Uso |
+| Alumno | Carrera | Saldo pendiente |
 | --- | --- | --- |
-| 1 | [sql/actualizacion_usuarios.sql](sql/actualizacion_usuarios.sql) | Agrega la tabla de usuarios conservando los registros escolares. |
-| 2 | [sql/actualizacion_calificaciones.sql](sql/actualizacion_calificaciones.sql) | Adapta las notas anteriores a cuatro parciales de 0 a 100. |
-| 3 | [sql/vistas_alumno.sql](sql/vistas_alumno.sql) | Crea o reemplaza las consultas del portal y de la boleta. |
+| Sofía Rivera Luna, ID 1 | Ingeniería en Sistemas Computacionales | 700.00 |
+| Luis Hernández Soto, ID 2 | Ingeniería en Sistemas Computacionales | 0.00 |
+| Ana Martínez Díaz, ID 3 | Administración | 2300.00 |
 
-Estos scripts admiten repetición sobre el esquema del proyecto. La actualización de calificaciones detecta si la escala ya está aplicada y conserva las notas actuales. `datos_prueba.sql` se reserva para cargar ejemplos una sola vez en una base de pruebas.
-
-La conversión de notas antiguas multiplica por diez: `8.50 → 85.00` y `10.00 → 100.00`. Conserva IDs e inscripciones. Si encuentra parciales fuera del rango 1 a 4, se detiene para que los revises. Puedes identificarlos con:
-
-```sql
-SELECT id, inscripcion_id, parcial, nota
-FROM calificaciones
-WHERE parcial NOT BETWEEN 1 AND 4;
-```
-
-Corrige esos registros y vuelve a ejecutar el script. La actualización requiere permisos para crear un procedimiento temporal y modificar la tabla; el script de vistas requiere permisos para crear vistas.
+Las inscripciones usan el periodo `2026-2`. Los horarios, notas y cuentas ya están listos para consultar desde la app. Para comenzar sin ejemplos, ejecuta solamente `esquema.sql` y captura los datos como administrador.
 
 ## 4. Configurar la conexión
 
@@ -93,7 +79,7 @@ db.password=TU_CONTRASEÑA_MYSQL
 
 Sustituye el usuario y la contraseña por los de tu instalación. Si tu cuenta tiene contraseña vacía, deja `db.password=`. Si usas otro puerto, ajusta la URL.
 
-Esta cuenta de MySQL se utiliza para la conexión JDBC. Las cuentas `admin` y de alumnos se crean dentro de la app. `config.properties` está excluido de Git porque contiene las credenciales.
+Esta cuenta de MySQL se utiliza para la conexión JDBC. Las cuentas `admin` y de alumnos pertenecen a la app; puedes usar las de demostración o crearlas desde el primer acceso. `config.properties` está excluido de Git porque contiene las credenciales.
 
 ## 5. Ejecutar desde IntelliJ
 
@@ -112,7 +98,18 @@ mvn clean javafx:run
 
 ## 6. Primer acceso y cuentas
 
-Cuando no existen usuarios, aparece **Crear administrador**. El usuario será `admin`; escribe y confirma una contraseña de 8 a 128 caracteres. Después inicia sesión con esos datos.
+Si ejecutaste `datos_prueba.sql`, usa estas cuentas ficticias:
+
+| Rol | Usuario | Contraseña |
+| --- | --- | --- |
+| Administrador | `admin` | `AdminPrueba2026!` |
+| Alumna Sofía | `1` | `AlumnoPrueba2026!` |
+| Alumno Luis | `2` | `AlumnoPrueba2026!` |
+| Alumna Ana | `3` | `AlumnoPrueba2026!` |
+
+Con estas cuentas puedes entrar directamente y cambiar de rol usando **Cerrar sesión**. Las contraseñas de ejemplo se insertan como hashes PBKDF2 con una sal diferente por cuenta.
+
+Si ejecutaste solo el esquema, cuando no existen usuarios aparece **Crear administrador**. El usuario será `admin`; escribe y confirma una contraseña de 8 a 128 caracteres. Después inicia sesión con esos datos.
 
 Si ya creaste el administrador, utiliza su contraseña existente. La aplicación guarda las contraseñas mediante hash con sal.
 
@@ -215,8 +212,8 @@ Si falta una materia o inscripción, pide al administrador que revise la carrera
 | No aparece el panel Maven | Abre `pom.xml` como proyecto Maven y sincronízalo. |
 | JavaFX no inicia | Usa el objetivo `javafx:run`, confirma JDK 17 en el proyecto y en Maven Runner y revisa la descarga de dependencias. |
 | No conecta con MySQL | Servidor encendido, puerto, base `escuela` y valores de `config.properties`. Comprueba la misma conexión desde Workbench. |
-| La app solicita un script SQL | Sigue el orden de actualización de una base existente. |
-| La conversión rechaza un parcial | Revisa los registros fuera del rango 1 a 4 y corrígelos antes de repetir el script. |
+| La app indica que la base está incompleta o tiene otra escala | Comprueba que usas la base actual creada con `esquema.sql`. Para reemplazar una base antigua, sigue el paso 3. |
+| Los datos de prueba marcan IDs duplicados | El archivo se carga una sola vez en una base recién creada y vacía. |
 | El portal muestra materias vacías | Asigna materias a la carrera en **Carreras y materias → Plan de estudios**. |
 | No aparecen materias cargadas | Revisa que el alumno esté inscrito y que la materia pertenezca a su plan actual. |
 | No se puede eliminar un registro | Revisa el mensaje sobre las relaciones que todavía lo utilizan. |
@@ -230,10 +227,14 @@ Si falta una materia o inscripción, pide al administrador que revise la carrera
 - `controller`: controladores JavaFX.
 - `util`: conexión, sesión, tareas y diálogos.
 - `src/main/resources`: FXML, CSS y configuración.
-- `sql`: esquema, actualizaciones y vistas.
+- `sql`: solo `esquema.sql` y `datos_prueba.sql`.
 
 Las vistas son `v_materias_carrera`, `v_grupos_carrera` y `v_boleta_alumno`. Los DAO aplican los filtros de la sesión; la boleta administrativa y el portal comparten el cálculo de calificaciones. Los roles se validan dentro de la app y la conexión JDBC usa la cuenta configurada de MySQL.
 
 Las pruebas están en [verificacion](verificacion) y sus ejecuciones en [GitHub Actions](https://github.com/MauricioLanderos040705/ProyectoBD/actions). Cubren dashboard, CRUD, relaciones, usuarios, reportes, calificaciones y portal.
 
 La [prueba integral](verificacion/VerificarIntegracion.java), definida en [verificar-integracion.yml](.github/workflows/verificar-integracion.yml), usa una base nueva sin datos de ejemplo. Crea catálogos con los DAO y realiza operaciones mediante controles JavaFX, comprobando inscripciones concurrentes, historial, abonos, reportes, roles, portal y bajas por relaciones. Se verifica con JDK 17, MySQL 8.4 y JavaFX en Linux con Xvfb.
+
+La [verificación de los dos scripts](verificacion/VerificarDatosPrueba.java), definida en [verificar-datos-prueba.yml](.github/workflows/verificar-datos-prueba.yml), carga el esquema y los ejemplos en MySQL. Comprueba las 16 tablas, las tres vistas, los totales, las boletas, los saldos, las cuatro cuentas y el acceso por JavaFX a ambos roles. También repite el esquema para comprobar que conserva los datos actuales.
+
+Las verificaciones de cada módulo preparan sus casos pequeños con [DatosVerificacion.java](verificacion/DatosVerificacion.java). Estos registros son independientes de los ejemplos que cargas para usar la app.

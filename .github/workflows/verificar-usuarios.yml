@@ -10,6 +10,7 @@ on:
       - pom.xml
       - sql/**
       - verificacion/VerificarUsuarios.java
+      - verificacion/DatosVerificacion.java
       - .github/workflows/verificar-usuarios.yml
   workflow_dispatch:
 
@@ -61,14 +62,8 @@ jobs:
           Path("target/classpath.txt").write_text(":".join(sorted(bibliotecas)), encoding="utf-8")
           PY
           mkdir -p target/verificacion
-          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion verificacion/VerificarUsuarios.java
-      - name: Probar actualización sobre una base escolar existente
-        env:
-          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
-        run: |
-          docker exec -i "$MYSQL_CONTAINER" mysql -uroot --default-character-set=utf8mb4 < sql/datos_prueba.sql
-          docker exec -i "$MYSQL_CONTAINER" mysql -uroot escuela -e "DROP TABLE usuarios"
-          docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/actualizacion_usuarios.sql
-          docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/actualizacion_usuarios.sql
+          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion verificacion/DatosVerificacion.java verificacion/VerificarUsuarios.java
+      - name: Cargar datos mínimos de verificación
+        run: java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" DatosVerificacion
       - name: Verificar usuarios, cuentas, permisos e inicio de sesión
         run: xvfb-run -a java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarUsuarios

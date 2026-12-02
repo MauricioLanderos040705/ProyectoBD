@@ -24,7 +24,7 @@ public class UsuarioDAOImpl implements UsuarioDAO {
             return resultado.getBoolean(1);
         } catch (SQLException e) {
             if (e.getErrorCode() == 1146) {
-                throw new IllegalArgumentException("Ejecuta sql/actualizacion_usuarios.sql en MySQL y pulsa Actualizar conexión.", e);
+                throw new IllegalArgumentException("Falta la tabla de usuarios. Crea la base completa con sql/esquema.sql y pulsa Actualizar conexión.", e);
             }
             throw e;
         }

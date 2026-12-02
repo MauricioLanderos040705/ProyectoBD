@@ -76,9 +76,9 @@ public class VerificarPortalAlumno {
             portal.obtenerDatos();
             throw new AssertionError("Una vista faltante debe informarse.");
         } catch (IllegalArgumentException e) {
-            comprobar(e.getMessage().contains("vistas_alumno.sql"), "Instrucción para actualizar vistas.");
+            comprobar(e.getMessage().contains("esquema.sql"), "Instrucción para actualizar vistas.");
         }
-        restaurarVistas();
+        restaurarEsquema();
         comprobar(portal.obtenerDatos().getMaterias().size() == 3, "Se puede reintentar después de crear las vistas.");
         permiso(() -> new AlumnoDAOImpl().listar());
         permiso(() -> new UsuarioDAOImpl().eliminar(1));
@@ -316,9 +316,9 @@ public class VerificarPortalAlumno {
         return datos.getCargadas().stream().filter(m -> m.getInscripcion().getId() == id).findFirst().orElseThrow();
     }
 
-    private static void restaurarVistas() throws Exception {
+    private static void restaurarEsquema() throws Exception {
         try (Connection c = ConexionBD.getConexion(); Statement s = c.createStatement()) {
-            for (String sentencia : Files.readString(Path.of("sql/vistas_alumno.sql")).split(";")) {
+            for (String sentencia : Files.readString(Path.of("sql/esquema.sql")).split(";")) {
                 if (!sentencia.isBlank()) { s.execute(sentencia); }
             }
         }

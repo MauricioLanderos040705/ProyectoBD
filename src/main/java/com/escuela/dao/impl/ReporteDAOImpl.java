@@ -40,7 +40,7 @@ public class ReporteDAOImpl implements ReporteDAO {
             }
         } catch (SQLException error) {
             if (error.getErrorCode() == 1146 || error.getErrorCode() == 1356) {
-                throw new IllegalArgumentException("Ejecuta sql/vistas_alumno.sql para actualizar las consultas.", error);
+                throw new IllegalArgumentException("Faltan las consultas de la base. Revisa su creación con sql/esquema.sql.", error);
             }
             throw error;
         }

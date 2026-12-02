@@ -32,65 +32,14 @@ public class VerificarCalificaciones {
         }
         Sesion.iniciar(acceso.autenticar("admin", "PruebaAdmin2026!"));
         inscripcion = new InscripcionDAOImpl().listar().get(0);
-        if (args.length > 0) {
-            switch (args[0]) {
-                case "preparar" -> preparar();
-                case "corregir" -> corregir();
-                case "migrada" -> migrada();
-                default -> throw new IllegalArgumentException("Modo desconocido.");
-            }
-            return;
+        String[] iniciales = {"8.00", "70.00", "90.10", "100.00"};
+        for (int parcial = 1; parcial <= 4; parcial++) {
+            notas.guardar(new Calificacion(0, inscripcion, parcial, new BigDecimal(iniciales[parcial - 1])));
         }
         importe(leerNota(1), "8.00");
         verificarDAO();
         verificarPantalla();
         System.out.println("CALIFICACIONES VERIFICADAS CON MYSQL.");
-    }
-
-    private static void preparar() throws Exception {
-        ejecutar("DROP TABLE calificaciones");
-        ejecutar("""
-                CREATE TABLE calificaciones (
-                    id INT AUTO_INCREMENT PRIMARY KEY, inscripcion_id INT NOT NULL,
-                    parcial TINYINT UNSIGNED NOT NULL, nota DECIMAL(4,2) NOT NULL,
-                    FOREIGN KEY(inscripcion_id) REFERENCES inscripciones(id),
-                    UNIQUE(inscripcion_id,parcial), CHECK(parcial>0), CHECK(nota BETWEEN 0 AND 10)
-                ) ENGINE=InnoDB
-                """);
-        ejecutar("INSERT INTO calificaciones VALUES (1,1,1,0),(2,1,2,7),(3,1,3,9.01),(4,1,4,10),(5,1,5,3.33)");
-        rechazar(() -> notas.listar(), "actualizacion_calificaciones.sql");
-        rechazar(() -> reportes.obtenerBoleta(1, 1), "actualizacion_calificaciones.sql");
-        rechazar(() -> notas.guardar(new Calificacion(0, inscripcion, 1, new BigDecimal("100"))),
-                "actualizacion_calificaciones.sql");
-        System.out.println("La app rechaza la escala anterior para evitar mezclar calificaciones.");
-    }
-
-    private static void corregir() throws Exception {
-        comprobar(precision() == 4 && contar() == 5, "El rechazo conserva estructura y registros.");
-        String[] originales = {"0", "7", "9.01", "10", "3.33"};
-        for (int i = 0; i < originales.length; i++) { importe(leerNota(i + 1), originales[i]); }
-        ejecutar("DELETE FROM calificaciones WHERE id=5");
-        // Simula una conversion interrumpida antes del cambio final.
-        ejecutar("ALTER TABLE calificaciones ADD COLUMN nota_100 DECIMAL(5,2)");
-        ejecutar("UPDATE calificaciones SET nota_100=1");
-        System.out.println("Un parcial fuera de rango detiene la actualización conservando los datos.");
-    }
-
-    private static void migrada() throws Exception {
-        comprobar(precision() == 5 && contar() == 4, "Nueva escala y cuatro registros originales.");
-        String[] convertidas = {"0", "70", "90.10", "100"};
-        for (int i = 0; i < convertidas.length; i++) { importe(leerNota(i + 1), convertidas[i]); }
-        try (Connection c = ConexionBD.getConexion(); Statement s = c.createStatement();
-             ResultSet r = s.executeQuery("SELECT id,inscripcion_id,parcial FROM calificaciones ORDER BY id")) {
-            int id = 1;
-            while (r.next()) {
-                comprobar(r.getInt(1) == id && r.getInt(2) == 1 && r.getInt(3) == id, "IDs y relaciones conservados.");
-                id++;
-            }
-        }
-        comprobar(notas.listar().size() == 4, "El DAO acepta la tabla actualizada.");
-        ejecutar("UPDATE calificaciones SET nota=8.00 WHERE id=1");
-        System.out.println("Conversión, reanudación e IDs verificados. Una nota nueva de 8 debe conservarse al repetir.");
     }
 
     private static void verificarDAO() throws Exception {
@@ -267,10 +216,6 @@ public class VerificarCalificaciones {
                 return r.getBigDecimal(1);
             }
         }
-    }
-
-    private static int precision() throws Exception {
-        return numero("SELECT NUMERIC_PRECISION FROM information_schema.COLUMNS WHERE TABLE_SCHEMA=DATABASE() AND TABLE_NAME='calificaciones' AND COLUMN_NAME='nota'");
     }
 
     private static int contar() throws Exception { return numero("SELECT COUNT(*) FROM calificaciones"); }

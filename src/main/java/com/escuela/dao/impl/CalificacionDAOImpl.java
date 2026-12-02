@@ -164,7 +164,7 @@ public class CalificacionDAOImpl implements CalificacionDAO {
              ResultSet resultado = consulta.executeQuery()) {
             if (!resultado.next() || resultado.getInt("NUMERIC_PRECISION") != 5
                     || resultado.getInt("NUMERIC_SCALE") != 2) {
-                throw new IllegalArgumentException("Ejecuta sql/actualizacion_calificaciones.sql antes de usar calificaciones o boletas.");
+                throw new IllegalArgumentException("La escala de MySQL no corresponde a la app. Recrea la base con sql/esquema.sql.");
             }
         }
     }

@@ -10,6 +10,7 @@ on:
       - pom.xml
       - sql/**
       - verificacion/VerificarEliminaciones.java
+      - verificacion/DatosVerificacion.java
       - .github/workflows/verificar-eliminaciones.yml
   workflow_dispatch:
 
@@ -61,12 +62,10 @@ jobs:
           Path("target/classpath.txt").write_text(":".join(sorted(bibliotecas)), encoding="utf-8")
           PY
           mkdir -p target/verificacion
-          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion verificacion/VerificarEliminaciones.java
+          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion verificacion/DatosVerificacion.java verificacion/VerificarEliminaciones.java
       - name: Verificar eliminaciones en una base vacía
         run: java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarEliminaciones vacia
-      - name: Cargar datos de prueba
-        env:
-          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
-        run: docker exec -i "$MYSQL_CONTAINER" mysql -uroot --default-character-set=utf8mb4 < sql/datos_prueba.sql
+      - name: Cargar datos mínimos de verificación
+        run: java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" DatosVerificacion
       - name: Verificar eliminaciones y relaciones en los 15 módulos
         run: xvfb-run -a java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarEliminaciones

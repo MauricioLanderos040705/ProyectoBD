@@ -10,6 +10,7 @@ on:
       - pom.xml
       - sql/**
       - verificacion/VerificarCalificaciones.java
+      - verificacion/DatosVerificacion.java
       - .github/workflows/verificar-calificaciones.yml
   workflow_dispatch:
 
@@ -61,29 +62,8 @@ jobs:
           Path("target/classpath.txt").write_text(":".join(sorted(bibliotecas)), encoding="utf-8")
           PY
           mkdir -p target/verificacion
-          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion verificacion/VerificarCalificaciones.java
-      - name: Preparar base anterior con datos escolares
-        env:
-          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
-        run: |
-          docker exec -i "$MYSQL_CONTAINER" mysql -uroot --default-character-set=utf8mb4 < sql/datos_prueba.sql
-          java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarCalificaciones preparar
-      - name: Comprobar rechazo de parciales fuera de rango
-        env:
-          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
-        run: |
-          if docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/actualizacion_calificaciones.sql > target/migracion-rechazada.txt 2>&1; then
-            exit 1
-          fi
-          cat target/migracion-rechazada.txt
-          java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarCalificaciones corregir
-      - name: Convertir, reanudar y repetir la actualización
-        env:
-          MYSQL_CONTAINER: ${{ job.services.mysql.id }}
-        run: |
-          docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/actualizacion_calificaciones.sql
-          docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/actualizacion_calificaciones.sql
-          java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarCalificaciones migrada
-          docker exec -i "$MYSQL_CONTAINER" mysql -uroot < sql/actualizacion_calificaciones.sql
+          javac -encoding UTF-8 -cp "target/classes:$(cat target/classpath.txt)" -d target/verificacion verificacion/DatosVerificacion.java verificacion/VerificarCalificaciones.java
+      - name: Cargar datos mínimos de verificación
+        run: java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" DatosVerificacion
       - name: Verificar cuatro parciales, estados y pantalla de calificaciones
         run: xvfb-run -a java -cp "target/classes:target/verificacion:$(cat target/classpath.txt)" VerificarCalificaciones
