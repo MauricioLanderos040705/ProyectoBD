@@ -43,6 +43,9 @@ INSERT INTO materias (nombre, creditos, departamento_id)
 VALUES ('Bases de Datos', 5, @departamento_id);
 SET @materia_id = LAST_INSERT_ID();
 
+INSERT INTO plan_estudios (carrera_id, materia_id, semestre)
+VALUES (@carrera_id, @materia_id, 1);
+
 INSERT INTO grupos (materia_id, profesor_id, periodo_id, aula_id, cupo)
 VALUES (@materia_id, @profesor_id, @periodo_id, @aula_id, 25);
 SET @grupo_id = LAST_INSERT_ID();

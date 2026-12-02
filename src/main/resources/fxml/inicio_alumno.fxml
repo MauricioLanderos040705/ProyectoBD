@@ -4,10 +4,117 @@
 <?import javafx.scene.layout.*?>
 
 <VBox xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.escuela.controller.InicioAlumnoController" spacing="18" styleClass="modulo">
-    <Label text="Acceso de alumno" styleClass="titulo"/>
+      fx:controller="com.escuela.controller.InicioAlumnoController" spacing="12" styleClass="modulo">
+    <FlowPane hgap="20" vgap="10" alignment="CENTER_LEFT">
+        <Label text="Portal del alumno" styleClass="titulo"/>
+        <Button fx:id="botonCerrarSesion" text="Cerrar sesión" onAction="#cerrarSesion"/>
+    </FlowPane>
     <Label fx:id="saludo" wrapText="true"/>
     <Label fx:id="identificacion" wrapText="true"/>
-    <Button fx:id="botonCerrarSesion" text="Cerrar sesión" onAction="#cerrarSesion"/>
+    <VBox fx:id="contenido" spacing="12" VBox.vgrow="ALWAYS">
+        <FlowPane hgap="20" vgap="10" alignment="CENTER_LEFT">
+            <Label fx:id="carrera" text="Consultando carrera..."/>
+            <Button fx:id="botonActualizar" text="Actualizar" onAction="#actualizar"/>
+        </FlowPane>
+        <TabPane fx:id="pestanasPortal" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <Tab text="Materias">
+                <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                    <Label text="Materias de tu plan de estudios, ordenadas por semestre." wrapText="true"/>
+                    <TableView fx:id="tablaMaterias" editable="false" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No hay materias en el plan de tu carrera." wrapText="true"/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="materiaId" text="ID" prefWidth="65"/>
+                            <TableColumn fx:id="materiaNombre" text="Materia" prefWidth="320"/>
+                            <TableColumn fx:id="materiaSemestre" text="Semestre" prefWidth="90"/>
+                            <TableColumn fx:id="materiaCreditos" text="Créditos" prefWidth="90"/>
+                            <TableColumn fx:id="materiaDepartamento" text="Departamento" prefWidth="250"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            <Tab text="Profesores">
+                <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                    <Label text="Profesores que imparten grupos de las materias de tu carrera." wrapText="true"/>
+                    <TableView fx:id="tablaProfesores" editable="false" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No hay profesores con grupos de tu carrera." wrapText="true"/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="profesorId" text="ID" prefWidth="65"/>
+                            <TableColumn fx:id="profesorNombre" text="Profesor" prefWidth="300"/>
+                            <TableColumn fx:id="profesorCorreo" text="Correo" prefWidth="300"/>
+                            <TableColumn fx:id="profesorDepartamento" text="Departamento" prefWidth="250"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            <Tab text="Grupos">
+                <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                    <Label text="Grupos de las materias de tu carrera. Revisa el periodo de cada uno." wrapText="true"/>
+                    <TableView fx:id="tablaGrupos" editable="false" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No hay grupos de tu carrera para mostrar." wrapText="true"/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="grupoId" text="Grupo" prefWidth="65"/>
+                            <TableColumn fx:id="grupoMateria" text="Materia" prefWidth="260"/>
+                            <TableColumn fx:id="grupoProfesor" text="Profesor" prefWidth="250"/>
+                            <TableColumn fx:id="grupoPeriodo" text="Periodo" prefWidth="130"/>
+                            <TableColumn fx:id="grupoAula" text="Aula" prefWidth="130"/>
+                            <TableColumn fx:id="grupoCupo" text="Cupo" prefWidth="70"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            <Tab text="Horarios">
+                <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                    <Label text="Horarios registrados para los grupos de tu carrera." wrapText="true"/>
+                    <TableView fx:id="tablaHorarios" editable="false" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No hay horarios registrados para grupos de tu carrera." wrapText="true"/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="horarioGrupo" text="Grupo" prefWidth="65"/>
+                            <TableColumn fx:id="horarioMateria" text="Materia" prefWidth="270"/>
+                            <TableColumn fx:id="horarioPeriodo" text="Periodo" prefWidth="120"/>
+                            <TableColumn fx:id="horarioAula" text="Aula" prefWidth="110"/>
+                            <TableColumn fx:id="horarioDia" text="Día" prefWidth="130"/>
+                            <TableColumn fx:id="horarioInicio" text="Inicio" prefWidth="110"/>
+                            <TableColumn fx:id="horarioFin" text="Fin" prefWidth="110"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            <Tab text="Mis materias">
+                <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                    <Label text="Tus inscripciones en materias del plan actual de tu carrera." wrapText="true"/>
+                    <TableView fx:id="tablaCargadas" editable="false" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No tienes inscripciones de tu carrera para mostrar." wrapText="true"/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="cargadaId" text="Inscripción" prefWidth="90"/>
+                            <TableColumn fx:id="cargadaGrupo" text="Grupo" prefWidth="65"/>
+                            <TableColumn fx:id="cargadaMateria" text="Materia" prefWidth="250"/>
+                            <TableColumn fx:id="cargadaProfesor" text="Profesor" prefWidth="220"/>
+                            <TableColumn fx:id="cargadaPeriodo" text="Periodo" prefWidth="120"/>
+                            <TableColumn fx:id="cargadaFecha" text="Inscripción" prefWidth="130"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+            <Tab text="Mis calificaciones">
+                <VBox spacing="10" style="-fx-padding: 12 0 0 0;">
+                    <Label text="Aprobada con los cuatro parciales de al menos 70. Pendiente si falta alguno. El promedio usa las notas capturadas." wrapText="true"/>
+                    <TableView fx:id="tablaCalificaciones" editable="false" VBox.vgrow="ALWAYS">
+                        <placeholder><Label text="No tienes inscripciones de tu carrera para consultar calificaciones." wrapText="true"/></placeholder>
+                        <columns>
+                            <TableColumn fx:id="calificacionGrupo" text="Grupo" prefWidth="60"/>
+                            <TableColumn fx:id="calificacionMateria" text="Materia" prefWidth="230"/>
+                            <TableColumn fx:id="calificacionPeriodo" text="Periodo" prefWidth="100"/>
+                            <TableColumn fx:id="calificacionParcial1" text="Parcial 1" prefWidth="80"/>
+                            <TableColumn fx:id="calificacionParcial2" text="Parcial 2" prefWidth="80"/>
+                            <TableColumn fx:id="calificacionParcial3" text="Parcial 3" prefWidth="80"/>
+                            <TableColumn fx:id="calificacionParcial4" text="Parcial 4" prefWidth="80"/>
+                            <TableColumn fx:id="calificacionPromedio" text="Promedio" prefWidth="95"/>
+                            <TableColumn fx:id="calificacionEstado" text="Estado" prefWidth="110"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </Tab>
+        </TabPane>
+    </VBox>
     <Label fx:id="estado" wrapText="true"/>
 </VBox>

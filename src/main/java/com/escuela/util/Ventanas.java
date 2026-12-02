@@ -23,7 +23,9 @@ public final class Ventanas {
         if (Sesion.getUsuario().getRol() == Rol.ADMIN) {
             cargar(ventana, "principal.fxml", 800, 650);
         } else {
-            cargar(ventana, "inicio_alumno.fxml", 650, 420);
+            cargar(ventana, "inicio_alumno.fxml", 1200, 750);
+            ventana.setMinWidth(1000);
+            ventana.setMinHeight(620);
         }
     }
 

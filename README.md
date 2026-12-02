@@ -190,7 +190,7 @@ Cada alumno tiene una sola cuenta. La cuenta del administrador queda fuera de es
 
 Las contraseñas admiten de 8 a 128 caracteres y se guardan con PBKDF2-HMAC-SHA256, 600000 iteraciones y una sal aleatoria por contraseña. Los listados no incluyen contraseñas ni sus hashes.
 
-El alumno entra con su ID y la contraseña que le asignó el administrador. Esta entrega incluye su pantalla de bienvenida e identificación. Las materias, grupos, horarios y calificaciones de su portal se agregarán en las siguientes entregas del plan.
+El alumno entra con su ID y la contraseña que le asignó el administrador. Su portal muestra información de su carrera y sus propias inscripciones y calificaciones.
 
 Los controladores y DAO administrativos comprueban el rol. `Cerrar sesión` limpia la sesión, cierra las ventanas secundarias y vuelve al acceso. Los resultados de tareas iniciadas en una sesión anterior se descartan al cambiar de sesión.
 
@@ -223,3 +223,29 @@ La conversión usa una columna auxiliar para conservar los originales hasta el c
 La aplicación informa cuando la tabla todavía usa la escala anterior e impide consultar o guardar calificaciones y boletas con escalas mezcladas.
 
 La verificación está en `verificacion/VerificarCalificaciones.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-calificaciones.yml`.
+
+## Vistas SQL y portal del alumno
+
+Con la app cerrada y las actualizaciones de usuarios y calificaciones aplicadas, ejecuta `sql/vistas_alumno.sql` completo en MySQL Workbench. Se puede repetir y conserva los registros escolares. Para una instalación nueva, `sql/esquema.sql` ya crea las tres vistas. La base conserva sus 16 tablas.
+
+- `v_materias_carrera` relaciona materias y semestres con el plan de cada carrera.
+- `v_grupos_carrera` relaciona esos planes con grupos, profesores, periodos y aulas.
+- `v_boleta_alumno` reúne cada inscripción con cuatro parciales, promedio y estado. La boleta administrativa y el portal comparten esta consulta.
+
+Al entrar como alumno se cargan seis pestañas de consulta:
+
+- `Materias` muestra todo su plan, incluyendo materias que todavía no tienen grupos.
+- `Profesores` muestra una sola vez a cada profesor que imparte grupos de las materias de su carrera.
+- `Grupos` y `Horarios` muestran la oferta de su carrera, identificando el periodo. Se incluyen los periodos registrados.
+- `Mis materias` muestra únicamente sus inscripciones en materias del plan actual de su carrera.
+- `Mis calificaciones` muestra esas mismas inscripciones con los cuatro parciales, promedio y estado. Las notas pendientes quedan vacías.
+
+El filtro utiliza la identidad de la sesión y consulta en MySQL la carrera actual del alumno. Una materia compartida aparece en las carreras que la incluyen en su plan. El departamento no determina la carrera. Las inscripciones fuera del plan actual quedan fuera del portal; el administrador conserva su consulta completa en reportes.
+
+El DAO comprueba que la cuenta siga vinculada al alumno y carga los datos con una conexión en una transacción de lectura. Los permisos administrativos permanecen restringidos. Las vistas se usan junto con los filtros del DAO; los roles de la app siguen siendo diferentes de la cuenta JDBC de MySQL.
+
+Pulsa `Actualizar` para cargar cambios de materias, grupos, horarios, inscripciones, carrera o notas. Al actualizar se limpian las tablas y, si ocurre un error, se informa el motivo y se permite reintentar. Cerrar sesión permanece disponible durante la carga.
+
+En una base existente, completa los planes desde el módulo administrativo de carreras y materias. Las vistas no agregan asignaciones automáticamente. Los datos de prueba nuevos ya asignan Bases de Datos al primer semestre de Sistemas.
+
+La verificación está en `verificacion/VerificarPortalAlumno.java` y se ejecuta con MySQL y JavaFX mediante `.github/workflows/verificar-portal-alumno.yml`.

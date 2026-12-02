@@ -22,24 +22,10 @@ public class ReporteDAOImpl implements ReporteDAO {
             throw new IllegalArgumentException("Selecciona un alumno y un periodo.");
         }
         String sql = """
-                SELECT g.id AS grupo_id, m.nombre AS materia,
-                       MAX(CASE WHEN cal.parcial = 1 THEN cal.nota END) AS parcial_1,
-                       MAX(CASE WHEN cal.parcial = 2 THEN cal.nota END) AS parcial_2,
-                       MAX(CASE WHEN cal.parcial = 3 THEN cal.nota END) AS parcial_3,
-                       MAX(CASE WHEN cal.parcial = 4 THEN cal.nota END) AS parcial_4,
-                       ROUND(AVG(cal.nota), 2) AS promedio,
-                       CASE
-                           WHEN COUNT(cal.id) < 4 THEN 'Pendiente'
-                           WHEN MIN(cal.nota) >= 70 THEN 'Aprobada'
-                           ELSE 'Reprobada'
-                       END AS estado
-                FROM inscripciones i
-                JOIN grupos g ON g.id = i.grupo_id
-                JOIN materias m ON m.id = g.materia_id
-                LEFT JOIN calificaciones cal ON cal.inscripcion_id = i.id
-                WHERE i.alumno_id = ? AND g.periodo_id = ?
-                GROUP BY i.id, g.id, m.nombre
-                ORDER BY m.nombre, g.id
+                SELECT grupo_id, materia, parcial_1, parcial_2, parcial_3, parcial_4, promedio, estado
+                FROM v_boleta_alumno
+                WHERE alumno_id = ? AND periodo_id = ?
+                ORDER BY materia, grupo_id
                 """;
         List<FilaBoleta> filas = new ArrayList<>();
         try (Connection conexion = ConexionBD.getConexion();
@@ -49,12 +35,14 @@ public class ReporteDAOImpl implements ReporteDAO {
             consulta.setInt(2, periodoId);
             try (ResultSet resultado = consulta.executeQuery()) {
                 while (resultado.next()) {
-                    filas.add(new FilaBoleta(resultado.getInt("grupo_id"), resultado.getString("materia"),
-                            resultado.getBigDecimal("parcial_1"), resultado.getBigDecimal("parcial_2"),
-                            resultado.getBigDecimal("parcial_3"), resultado.getBigDecimal("parcial_4"),
-                            resultado.getBigDecimal("promedio"), resultado.getString("estado")));
+                    filas.add(leerBoleta(resultado));
                 }
             }
+        } catch (SQLException error) {
+            if (error.getErrorCode() == 1146 || error.getErrorCode() == 1356) {
+                throw new IllegalArgumentException("Ejecuta sql/vistas_alumno.sql para actualizar las consultas.", error);
+            }
+            throw error;
         }
         return filas;
     }
@@ -128,5 +116,12 @@ public class ReporteDAOImpl implements ReporteDAO {
             }
         }
         return filas;
+    }
+
+    static FilaBoleta leerBoleta(ResultSet resultado) throws SQLException {
+        return new FilaBoleta(resultado.getInt("grupo_id"), resultado.getString("materia"),
+                resultado.getBigDecimal("parcial_1"), resultado.getBigDecimal("parcial_2"),
+                resultado.getBigDecimal("parcial_3"), resultado.getBigDecimal("parcial_4"),
+                resultado.getBigDecimal("promedio"), resultado.getString("estado"));
     }
 }

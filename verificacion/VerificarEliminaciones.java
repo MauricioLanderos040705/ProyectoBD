@@ -217,7 +217,7 @@ public class VerificarEliminaciones {
             sql.executeUpdate("INSERT INTO alumnos VALUES (2, 'Alumno', 'Conservado', '2005-01-01', 'conservado@example.com', 2)");
             sql.executeUpdate("INSERT INTO profesores VALUES (2, 'Profesor', 'Conservado', 'profesor.conservado@example.com', 2)");
             sql.executeUpdate("INSERT INTO materias VALUES (2, 'Materia conservada', 5, 2)");
-            sql.executeUpdate("INSERT INTO plan_estudios VALUES (1, 1, 1), (2, 2, 1), (1, 2, 2), (2, 1, 2)");
+            sql.executeUpdate("INSERT INTO plan_estudios VALUES (2, 2, 1), (1, 2, 2), (2, 1, 2)");
             sql.executeUpdate("INSERT INTO grupos VALUES (2, 2, 2, 2, 2, 20)");
             sql.executeUpdate("INSERT INTO horarios VALUES (1, 1, 1, '08:00:00', '09:00:00'), (2, 2, 2, '09:00:00', '10:00:00')");
             sql.executeUpdate("INSERT INTO inscripciones VALUES (2, 2, 2, '2027-01-02')");
